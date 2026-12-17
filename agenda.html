@@ -1,0 +1,317 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Agenda | EAO Agropecuária</title>
+    <meta name="description" content="Confira a agenda de leilões e eventos da EAO Agropecuária e entre em contato para obter informações.">
+
+    <link rel="stylesheet" href="style.css">
+
+    <link rel="stylesheet"
+          href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&family=Open+Sans:wght@400;500;600;700&display=swap"
+          rel="stylesheet">
+
+
+
+
+    <style>
+        .agenda-main { background: #fff; padding: 72px 24px 88px; }
+        .agenda-main .container { max-width: 960px; text-align: center; }
+        .agenda-main h1 { color: var(--primary-color); font-size: clamp(28px, 4vw, 40px); line-height: 1.25; }
+        .agenda-main h1::after { content: ""; display: block; width: 76px; height: 3px; margin: 22px auto 0; background: var(--secondary-color); }
+        @media (max-width: 768px) { .agenda-main { padding: 48px 20px 60px; } }
+
+        /* Agenda de leilões inspirada nos cartões de EAO em números. */
+        .agenda-main { background:#fff; padding:64px 20px 84px; }
+        .agenda-main .container { max-width:1200px; }
+        .agenda-intro { margin:20px auto 34px; max-width:760px; color:#42536a; line-height:1.6; }
+        .agenda-tabela-wrap { border:1px solid #dbe3ed; border-top:4px solid var(--secondary-color, #bc8b45); border-radius:12px; overflow-x:auto; box-shadow:0 8px 25px rgba(0,25,55,.08); background:#fff; }
+        .agenda-tabela { width:100%; border-collapse:collapse; min-width:1000px; text-align:left; color:#153150; font-size:14px; }
+        .agenda-tabela caption { position:absolute; width:1px; height:1px; padding:0; overflow:hidden; clip:rect(0,0,0,0); white-space:nowrap; }
+        .agenda-tabela th { background:#0b2545; color:#fff; padding:16px 13px; font:700 12px Montserrat,sans-serif; line-height:1.5; text-transform:uppercase; letter-spacing:.04em; }
+        .agenda-tabela td { vertical-align:middle; padding:20px 13px; border-bottom:1px solid #e5ebf3; line-height:1.6; }
+        .agenda-tabela tbody tr:nth-child(odd) { background:#f4f7fb; }
+        .agenda-tabela tbody tr:last-child td { border-bottom:0; }
+        .agenda-logo { display:block; object-fit:contain; width:183px; height:127.5px; border-radius:6px; background:#fff; }
+        .agenda-data { display:block; white-space:nowrap; font-weight:800; }
+        .agenda-dia { display:block; font-size:12px; color:#53687f; font-weight:500; }
+        .agenda-hora { white-space:nowrap; font-weight:700; }
+        .agenda-nome { display:block; min-width:155px; font-weight:800; font-family:Montserrat,sans-serif; }
+        .agenda-status { display:inline-block; margin-top:7px; font-size:11px; padding:4px 9px; border-radius:99px; background:#e4eaf1; color:#294764; font-weight:700; }
+        .agenda-tabela a { color:#07558e; text-decoration:underline; text-underline-offset:3px; font-weight:700; }
+        .agenda-tabela a:hover { color:#00375b; }
+        .agenda-tabela a:focus-visible { outline:3px solid #07558e; outline-offset:3px; }
+        .agenda-nota { text-align:left; font-size:13px; line-height:1.6; color:#596c7e; margin-top:16px; }
+        @media(max-width:768px) { .agenda-main { padding:48px 16px 60px; } .agenda-tabela-wrap { margin:0 -4px; } }
+    </style>
+</head>
+
+<body>
+
+<header class="navbar">
+
+    <div class="container nav-container">
+
+        <a href="index.html" class="logo">
+
+            <img src="imagens/logo_eao.png"
+                 alt="EAO Agropecuária"
+                 class="logo-img">
+
+        </a>
+
+        <button type="button" class="menu-mobile-toggle" aria-controls="menu-principal"
+                aria-expanded="false" aria-label="Abrir menu">MENU</button>
+
+        <nav class="nav-menu" aria-label="Navegação principal">
+
+            <ul class="nav-links" id="menu-principal">
+
+                <li class="dropdown">
+
+                    <a href="pecuaria.html">
+                        PECUÁRIA ▾
+                    </a>
+
+                    <ul class="dropdown-menu">
+                        <li><a href="pecuaria.html#nelore-po">NELORE PO</a></li>
+                        <li><a href="pecuaria.html#matrizes">PROJETO PA e PC</a></li>
+                        <li><a href="pecuaria.html#melhoramento">EAO EM NÚMEROS</a></li>
+                    </ul>
+
+                </li>
+
+                <li>
+                    <a href="touros.html">
+					TOUROS DE CENTRAL</a>
+                </li>
+
+                <li>
+                    <a href="agenda.html" class="nav-highlight" aria-current="page">
+                        AGENDA
+                    </a>
+                </li>
+
+                <li>
+                    <a href="haras.html">
+                        HARAS BAVIERA
+                    </a>
+                </li>
+
+                <li class="dropdown">
+
+					<a href="agronegocio.html">
+						AGRONEGÓCIO E DIVERSIFICAÇÃO ▾
+					</a>
+
+                    <ul class="dropdown-menu">
+                        <li><a href="agronegocio.html#aves">AVES</a></li>
+                        <li><a href="agronegocio.html#cacau">CACAU</a></li>
+						<li><a href="agronegocio.html#caes">CÃES</a></li>
+                        <li><a href="agronegocio.html#coco">COCO</a></li>
+                        <li><a href="agronegocio.html#eucalipto">EUCALIPTO</a></li>
+                        <li><a href="agronegocio.html#madeira">MADEIRA</a></li>
+                    </ul>
+
+                </li>
+
+                <li>
+                    <a href="sustentabilidade.html">
+                        SUSTENTABILIDADE
+                    </a>
+                </li>
+
+               <li class="dropdown">
+
+                    <a href="aeao.html">
+                        A EAO ▾
+                    </a>
+
+                    <ul class="dropdown-menu">
+
+                        <li><a href="aeao.html#conformidade">CONFORMIDADE</a></li>
+                        <li><a href="aeao.html#transparencia">TRANSPARÊNCIA</a></li>
+
+                    </ul>
+
+                </li>
+
+                <li class="mobile-contact-link"><a href="contato.html">CONTATO</a></li>
+            </ul>
+
+        </nav>
+
+        <a href="contato.html" class="btn-contato">
+            CONTATO
+        </a>
+
+    </div>
+
+</header>
+
+
+<main>
+    <section id="agenda" class="agenda-main" aria-labelledby="titulo-agenda">
+        <div class="container">
+			<h1 id="titulo-agenda">AGENDA DE LEILÕES E EVENTOS</h1>
+            <div class="agenda-tabela-wrap" role="region" aria-label="Tabela de leilões; role horizontalmente em telas pequenas" tabindex="0">
+                <table class="agenda-tabela">
+                    <caption>Agenda de leilões da EAO Agropecuária</caption>
+                    <thead><tr>
+                        <th scope="col">Logo do leilão</th>
+                        <th scope="col">Data</th>
+                        <th scope="col">Horário</th>
+                        <th scope="col">Nome do leilão</th>
+                        <th scope="col">Local</th>
+                        <th scope="col">Realização</th>
+                        <th scope="col">Transmissão</th>
+                        <th scope="col">Catálogo</th>
+                    </tr></thead>
+                    <tbody>
+
+                        <tr>
+                            <td><img class="agenda-logo" src="imagens/leiloes/imagens/expozebu2027.jpg" alt="Logo do Leilão Mega Base EAO" width="183" height="128" loading="lazy"></td>
+                            <td><time datetime="2027-05-01" class="agenda-data">01/05/2027</time><span class="agenda-dia">sábado</span></td>
+                            <td><time class="agenda-hora" datetime="09:00">09:00</time></td>
+                            <td><span class="agenda-nome">7º Mega EAO - EXPOZEBU.</span></td>
+                            <td>Fazenda Reunidas - Uberaba - MG</td>
+                            <td><a href="https://www.centralleiloes.com.br/leilao-2332-6ao-mega-eao--expozebu" target="_blank" rel="noopener noreferrer">Programa Leilões | Central Leilões</a></td>
+                            <td>Canal Rural, CTV</td>
+                            <td><a href="imagens/leiloes/docs/expozebu2027.pdf" target="_blank" rel="noopener noreferrer" aria-label="Abrir catálogo em PDF do Mega Base EAO">Ver catálogo (PDF)</a></td>
+                        </tr>
+
+                        <tr>
+                            <td><img class="agenda-logo" src="imagens/leiloes/imagens/megabase2026.jpg" alt="Logo do Leilão Mega Base EAO" width="183" height="128" loading="lazy"></td>
+                            <td><time datetime="2026-10-18" class="agenda-data">18/10/2026</time><span class="agenda-dia">domingo</span></td>
+                            <td><time class="agenda-hora" datetime="09:00">09:00</time></td>
+                            <td><span class="agenda-nome">Mega Base EAO - Jovens Reprodutores.</span><span class="agenda-status">Evento realizado</span></td>
+                            <td>Virtual</td>
+                            <td><a href="https://www.centralleiloes.com.br/leilao-2557-leilao-mega-base-eao--jovens-reprodutores" target="_blank" rel="noopener noreferrer">Programa Leilões | Central Leilões</a></td>
+                            <td>Canal Rural, CTV</td>
+                            <td><a href="imagens/leiloes/docs/megabase20261.pdf" target="_blank" rel="noopener noreferrer" aria-label="Abrir catálogo em PDF do Mega Base EAO">Ver catálogo (PDF)</a></td>
+                        </tr>
+
+                        <tr>
+                            <td><img class="agenda-logo" src="imagens/leiloes/imagens/megabase2026.jpg" alt="Logo do Leilão Mega Base EAO" width="183" height="128" loading="lazy"></td>
+                            <td><time datetime="2026-10-19" class="agenda-data">19/10/2026</time><span class="agenda-dia">segunda-feira</span></td>
+                            <td><time class="agenda-hora" datetime="09:00">20:00</time></td>
+                            <td><span class="agenda-nome">Mega Base EAO - Bezerras PC.</span><span class="agenda-status">Evento realizado</span></td>
+                            <td>Virtual</td>
+                            <td><a href="https://www.centralleiloes.com.br/leilao-2558-leilao-mega-base-eao--bezerras-pc" target="_blank" rel="noopener noreferrer">Programa Leilões | Central Leilões</a></td>
+                            <td>Canal Rural, CTV</td>
+                            <td><a href="imagens/leiloes/docs/megabase2026.pdf" target="_blank" rel="noopener noreferrer" aria-label="Abrir catálogo em PDF do Mega Base EAO">Ver catálogo (PDF)</a></td>
+                        </tr>
+
+                        <tr>
+                            <td><img class="agenda-logo" src="imagens/leiloes/imagens/expogenetica2026.jpg" alt="Logo do Leilão Mega Base EAO" width="183" height="128" loading="lazy"></td>
+                            <td><time datetime="2026-08-14" class="agenda-data">14/08/2026</time><span class="agenda-dia">sexta-feira</span></td>
+                            <td><time class="agenda-hora" datetime="09:00">12:00</time></td>
+                            <td><span class="agenda-nome">Mega Genética EAO - Aspirações - Bezerras - Touro de Central.</span><span class="agenda-status">Evento realizado</span></td>
+                            <td>Virtual</td>
+                            <td><a href="https://programaleiloes.com/agenda/leilao/90792-leilao-mega-genetica-eao-expogenetica-2026" target="_blank" rel="noopener noreferrer">Programa Leilões | Central Leilões</a></td>
+                            <td>Lance Rural | Canal do Criador | Remate Web</td>
+                            <td><a href="imagens/leiloes/docs/expogenetica2026.pdf" target="_blank" rel="noopener noreferrer" aria-label="Abrir catálogo em PDF do Mega Base EAO">Ver catálogo (PDF)</a></td>
+                        </tr>
+
+                        <tr>
+                            <td><img class="agenda-logo" src="imagens/leiloes/imagens/megabase2025.jpg" alt="Logo do Leilão Mega Base EAO" width="183" height="128" loading="lazy"></td>
+                            <td><time datetime="2025-10-19" class="agenda-data">19/10/2025</time><span class="agenda-dia">domingo</span></td>
+                            <td><time class="agenda-hora" datetime="09:00">09:00</time></td>
+                            <td><span class="agenda-nome">Mega Base EAO</span><span class="agenda-status">Evento realizado</span></td>
+                            <td>Online</td>
+                            <td><a href="https://programaleiloes.com/agenda/leilao/87817-leilao-mega-base-eao-jovens-reprodutores-pc-e-po" target="_blank" rel="noopener noreferrer">Programa Leilões</a></td>
+                            <td>Canal Rural, Remate Web e Lance Rural</td>
+                            <td><a href="imagens/leiloes/docs/megabase2025.pdf" target="_blank" rel="noopener noreferrer" aria-label="Abrir catálogo em PDF do Mega Base EAO">Ver catálogo (PDF)</a></td>
+                        </tr>
+
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </section>
+
+</main>
+
+<footer class="footer-eao">
+
+    <div class="container footer-container">
+
+        <div class="footer-logo">
+
+            <img src="imagens/logo_eao.png"
+                 alt="EAO Agropecuária">
+
+        </div>
+
+        <div class="footer-social">
+
+            <a href="https://www.instagram.com/eao.agropecuaria/"
+               target="_blank" rel="noopener noreferrer" aria-label="Instagram">
+
+                <i class="fa-brands fa-instagram"></i>
+
+            </a>
+
+            <a href="https://www.facebook.com/eao.agropecuaria/"
+               target="_blank" rel="noopener noreferrer" aria-label="Facebook">
+
+                <i class="fa-brands fa-facebook-f"></i>
+
+            </a>
+
+            <a href="https://www.youtube.com/channel/UC2bHvuBqR527YN-UnPn_tdQ"
+               target="_blank" rel="noopener noreferrer" aria-label="YouTube">
+
+                <i class="fa-brands fa-youtube"></i>
+
+            </a>
+
+        </div>
+
+        <a href="https://wa.me/5534999649107"
+           target="_blank"
+           class="footer-whatsapp" rel="noopener noreferrer" aria-label="WhatsApp: (34) 99964-9107">
+
+            <i class="fa-brands fa-whatsapp"></i>
+
+            <span>(34) 99964-9107</span>
+
+        </a>
+
+    </div>
+
+</footer>
+
+
+<script>
+const menuToggle = document.querySelector('.menu-mobile-toggle');
+const menuPrincipal = document.getElementById('menu-principal');
+function fecharMenu() {
+    menuPrincipal.classList.remove('is-open');
+    menuToggle.setAttribute('aria-expanded', 'false');
+    menuToggle.setAttribute('aria-label', 'Abrir menu');
+}
+menuToggle.addEventListener('click', () => {
+    const aberto = menuPrincipal.classList.toggle('is-open');
+    menuToggle.setAttribute('aria-expanded', String(aberto));
+    menuToggle.setAttribute('aria-label', aberto ? 'Fechar menu' : 'Abrir menu');
+});
+menuPrincipal.addEventListener('click', (e) => {
+    if (e.target.closest('a')) fecharMenu();
+});
+document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape') fecharMenu();
+});
+</script>
+</body>
+
+</html>

@@ -1,0 +1,590 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>EAO Agropecuária</title>
+
+    <meta name="description"
+          content="Conheça a EAO Agropecuária: pecuária, genética, agronegócio, diversificação e sustentabilidade.">
+
+    <link rel="stylesheet" href="style.css">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&family=Open+Sans:wght@400;500;600;700&display=swap"
+          rel="stylesheet">
+
+    <link rel="stylesheet"
+          href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+
+
+    <style>
+        .hero-carousel .slide { pointer-events: none; }
+        .hero-carousel .slide.active { pointer-events: auto; }
+        .link-primeiro-banner { position: absolute; inset: 0; display: block; cursor: pointer; z-index: 1; }
+        .link-primeiro-banner:focus-visible { outline: 4px solid #fff; outline-offset: -7px; }
+    </style>
+</head>
+
+<body>
+
+<!-- ==========================
+     CABEÇALHO
+========================== -->
+
+<header class="navbar">
+
+    <div class="container nav-container">
+
+        <a href="index.html" class="logo">
+
+            <img src="imagens/logo_eao.png"
+                 alt="EAO Agropecuária"
+                 class="logo-img">
+
+        </a>
+
+        <button type="button"
+                class="menu-mobile-toggle"
+                aria-controls="menu-principal"
+                aria-expanded="false"
+                aria-label="Abrir menu">
+            MENU
+        </button>
+
+        <nav class="nav-menu" aria-label="Navegação principal">
+
+            <ul class="nav-links" id="menu-principal">
+
+                <!-- PECUÁRIA -->
+
+                <li class="dropdown">
+
+                    <a href="pecuaria.html">
+                        PECUÁRIA ▾
+                    </a>
+
+                    <ul class="dropdown-menu">
+
+                        <li>
+                            <a href="pecuaria.html#nelore-po">
+                                NELORE PO
+                            </a>
+                        </li>
+
+                        <li>
+                            <a href="pecuaria.html#matrizes">
+                                PROJETO PA e PC
+                            </a>
+                        </li>
+
+                        <li>
+                            <a href="pecuaria.html#melhoramento">
+                                EAO EM NÚMEROS
+                            </a>
+                        </li>
+
+                    </ul>
+
+                </li>
+
+                <!-- TOUROS DE CENTRAL -->
+
+                <li>
+                    <a href="touros.html">
+                        TOUROS DE CENTRAL
+                    </a>
+                </li>
+
+                <!-- AGENDA -->
+
+                <li>
+                    <a href="agenda.html">
+                        AGENDA
+                    </a>
+                </li>
+
+                <!-- HARAS BAVIERA -->
+
+                <li>
+                    <a href="haras.html">
+                        HARAS BAVIERA
+                    </a>
+                </li>
+
+                <!-- AGRONEGÓCIO -->
+
+                <li class="dropdown">
+
+                    <a href="agronegocio.html">
+                        AGRONEGÓCIO E DIVERSIFICAÇÃO ▾
+                    </a>
+
+                    <ul class="dropdown-menu">
+
+                        <li>
+                            <a href="agronegocio.html#aves">
+                                AVES
+                            </a>
+                        </li>
+
+                        <li>
+                            <a href="agronegocio.html#cacau">
+                                CACAU
+                            </a>
+                        </li>
+
+                        <li>
+                            <a href="agronegocio.html#caes">
+                                CÃES
+                            </a>
+                        </li>
+
+                        <li>
+                            <a href="agronegocio.html#coco">
+                                COCO
+                            </a>
+                        </li>
+
+                        <li>
+                            <a href="agronegocio.html#eucalipto">
+                                EUCALIPTO
+                            </a>
+                        </li>
+
+                        <li>
+                            <a href="agronegocio.html#madeira">
+                                MADEIRA
+                            </a>
+                        </li>
+
+                    </ul>
+
+                </li>
+
+                <!-- SUSTENTABILIDADE -->
+
+                <li>
+                    <a href="sustentabilidade.html">
+                        SUSTENTABILIDADE
+                    </a>
+                </li>
+
+                <!-- A EAO -->
+
+                <li class="dropdown">
+
+                    <a href="aeao.html">
+                        A EAO ▾
+                    </a>
+
+                    <ul class="dropdown-menu">
+
+                        <li>
+                            <a href="aeao.html#conformidade">
+                                CONFORMIDADE
+                            </a>
+                        </li>
+
+                        <li>
+                            <a href="aeao.html#transparencia">
+                                TRANSPARÊNCIA
+                            </a>
+                        </li>
+
+                    </ul>
+
+                </li>
+
+                <li class="mobile-contact-link"><a href="contato.html">CONTATO</a></li>
+            </ul>
+
+        </nav>
+
+        <!-- CONTATO -->
+
+        <a href="contato.html" class="btn-contato">
+            CONTATO
+        </a>
+
+    </div>
+
+</header>
+
+
+<main>
+
+<!-- ==========================
+     CARROSSEL PRINCIPAL
+========================== -->
+
+<section id="inicio" class="hero-carousel">
+
+    <div class="carousel-slides">
+
+        <div class="slide active"
+             aria-hidden="false"
+             style="background-image:url('imagens/banner1.png');">
+            <a class="link-primeiro-banner" href="agenda.html" aria-label="Ver agenda de leilões e eventos"></a>
+        </div>
+
+        <div class="slide"
+             aria-hidden="true"
+             style="background-image:url('imagens/banner2.png');"></div>
+
+        <div class="slide"
+             aria-hidden="true"
+             style="background-image:url('imagens/banner3.png');"></div>
+
+        <div class="slide"
+             aria-hidden="true"
+             style="background-image:url('imagens/banner4.png');"></div>
+
+        <div class="slide"
+             aria-hidden="true"
+             style="background-image:url('imagens/banner5.png');"></div>
+
+        <div class="slide"
+             aria-hidden="true"
+             style="background-image:url('imagens/banner6.png');"></div>
+
+    </div>
+
+    <button type="button" class="carousel-btn prev"
+            aria-label="Banner anterior">
+        &#10094;
+    </button>
+
+    <button type="button" class="carousel-btn next"
+            aria-label="Próximo banner">
+        &#10095;
+    </button>
+
+    <div class="carousel-dots">
+
+        <button type="button"
+                class="dot active"
+                data-slide="0"
+                aria-label="Ir para banner 1"></button>
+
+        <button type="button"
+                class="dot"
+                data-slide="1"
+                aria-label="Ir para banner 2"></button>
+
+        <button type="button"
+                class="dot"
+                data-slide="2"
+                aria-label="Ir para banner 3"></button>
+
+        <button type="button"
+                class="dot"
+                data-slide="3"
+                aria-label="Ir para banner 4"></button>
+
+        <button type="button"
+                class="dot"
+                data-slide="4"
+                aria-label="Ir para banner 5"></button>
+
+        <button type="button"
+                class="dot"
+                data-slide="5"
+                aria-label="Ir para banner 6"></button>
+
+    </div>
+
+</section>
+
+
+<!-- ==========================
+     BOAS-VINDAS
+========================== -->
+
+<section id="a-eao" class="boas-vindas">
+
+    <div class="container boas-vindas-container">
+
+        <h1>SINTA-SE EM CASA</h1>
+
+        <h2>Nossa porteira está sempre aberta</h2>
+
+        <p>
+            Aberta para os comprometidos com a qualidade,
+            para os que trazem inovação ao processo produtivo
+            e para todos os apaixonados pela agropecuária.
+            Foi mantendo-se sempre aberta ao novo desde que abriu
+            suas porteiras em 1994 que a EAO Agropecuária só fecha
+            bons negócios, com valores e princípios éticos.
+        </p>
+
+    </div>
+
+</section>
+
+
+<!-- ==========================
+     VÍDEO INSTITUCIONAL
+========================== -->
+
+<section class="institucional-video">
+
+    <div class="container">
+
+        <div class="video-container">
+
+            <iframe
+                src="https://www.youtube.com/embed/7CKYCpBXilU?start=390"
+                title="Vídeo Institucional EAO Agropecuária"
+                loading="lazy"
+                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                allowfullscreen>
+            </iframe>
+
+        </div>
+
+        <div class="institucional-texto">
+
+            <p>
+                Um bom negócio tem que ser sustentável, tecnificado,
+                humanizado e altamente competitivo. A EAO encontra isto
+                na diversificação das suas atividades, atuando com
+                competência na criação de bovinos, equinos, cães,
+                aves exóticas, animais silvestres, na agricultura com
+                produção de cacau, eucalipto, madeiras nobres e silagem,
+                e até na produção de cachaça para brindarmos em
+                agradecimento aos que fazem da EAO, sinônimo de qualidade
+                e comprometimento no agronegócio brasileiro.
+            </p>
+
+            <p>
+                Ser sinônimo de qualidade significa entregar um produto
+                final bem avaliado, produzido por uma equipe especializada,
+                capacitada e que trabalha em perfeita harmonia com o meio
+                ambiente. Ser sinônimo de comprometimento significa que
+                a EAO tem compromisso com a inovação, utilizando tecnologia
+                de ponta em todas as atividades que desenvolve.
+            </p>
+
+            <p>
+                E como compromisso maior, motiva o engajamento de sua equipe
+                e de sua comunidade de Itagibá, no sul da Bahia, com programas
+                de educação ambiental, ações de redução de impacto e melhorias
+                na qualidade de vida da nossa gente. Afinal, a EAO Agropecuária
+                acredita que só podemos crescer com orgulho se as pessoas ao
+                nosso redor crescerem junto.
+            </p>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- ==========================
+     AGENDA
+========================== -->
+
+<section id="agenda" class="banner-leiloes">
+
+    <div class="container banner-content">
+
+        <div>
+
+            <h2>Agenda Oficial de Leilões e Eventos</h2>
+
+            <p>
+                Confira as datas dos próximos remates,
+                feiras e dias de campo da EAO.
+            </p>
+
+        </div>
+
+        <a href="agenda.html" class="btn-primary">
+            VER AGENDA COMPLETA
+        </a>
+
+    </div>
+
+</section>
+
+</main>
+
+
+<!-- ==========================
+     RODAPÉ
+========================== -->
+
+<footer class="footer-eao">
+
+    <div class="container footer-container">
+
+        <div class="footer-logo">
+
+            <img src="imagens/logo_eao.png"
+                 alt="EAO Agropecuária">
+
+        </div>
+
+        <div class="footer-social">
+
+            <a href="https://www.instagram.com/eao.agropecuaria/"
+               target="_blank"
+               rel="noopener noreferrer"
+               aria-label="Instagram">
+
+                <i class="fa-brands fa-instagram"></i>
+
+            </a>
+
+            <a href="https://www.facebook.com/eao.agropecuaria/"
+               target="_blank"
+               rel="noopener noreferrer"
+               aria-label="Facebook">
+
+                <i class="fa-brands fa-facebook-f"></i>
+
+            </a>
+
+            <a href="https://www.youtube.com/channel/UC2bHvuBqR527YN-UnPn_tdQ"
+               target="_blank"
+               rel="noopener noreferrer"
+               aria-label="YouTube">
+
+                <i class="fa-brands fa-youtube"></i>
+
+            </a>
+
+        </div>
+
+        <a href="https://wa.me/5534999649107"
+           target="_blank"
+           rel="noopener noreferrer"
+           class="footer-whatsapp"
+           aria-label="WhatsApp: (34) 99964-9107">
+
+            <i class="fa-brands fa-whatsapp"></i>
+
+            <span>(34) 99964-9107</span>
+
+        </a>
+
+    </div>
+
+</footer>
+
+
+<!-- ==========================
+     JAVASCRIPT DO CARROSSEL
+========================== -->
+
+<script>
+
+const slides = Array.from(document.querySelectorAll('.hero-carousel .slide'));
+const dots = Array.from(document.querySelectorAll('.carousel-dots .dot'));
+const carousel = document.querySelector('.hero-carousel');
+const prevBtn = document.querySelector('.carousel-btn.prev');
+const nextBtn = document.querySelector('.carousel-btn.next');
+let currentSlide = 0;
+let slideInterval;
+const reduzMovimento = window.matchMedia('(prefers-reduced-motion: reduce)');
+
+function showSlide(index) {
+    if (!slides.length || !Number.isInteger(index)) return;
+    currentSlide = (index + slides.length) % slides.length;
+    slides.forEach((slide, i) => {
+        const ativo = i === currentSlide;
+        slide.classList.toggle('active', ativo);
+        slide.setAttribute('aria-hidden', String(!ativo));
+        const link = slide.querySelector('.link-primeiro-banner');
+        if (link) link.tabIndex = ativo ? 0 : -1;
+    });
+    dots.forEach((dot, i) => {
+        const ativo = i === currentSlide;
+        dot.classList.toggle('active', ativo);
+        dot.setAttribute('aria-pressed', String(ativo));
+    });
+}
+function stopAutoPlay() {
+    clearInterval(slideInterval);
+    slideInterval = undefined;
+}
+function startAutoPlay() {
+    stopAutoPlay();
+    if (slides.length > 1 && !document.hidden && !reduzMovimento.matches)
+        slideInterval = setInterval(() => showSlide(currentSlide + 1), 5000);
+}
+if (carousel && prevBtn && nextBtn && slides.length && slides.length === dots.length) {
+    showSlide(0);
+    prevBtn.addEventListener('click', () => { showSlide(currentSlide - 1); startAutoPlay(); });
+    nextBtn.addEventListener('click', () => { showSlide(currentSlide + 1); startAutoPlay(); });
+    dots.forEach((dot, i) => {
+        dot.addEventListener('click', () => { showSlide(i); startAutoPlay(); });
+    });
+    carousel.addEventListener('mouseenter', stopAutoPlay);
+    carousel.addEventListener('mouseleave', startAutoPlay);
+    carousel.addEventListener('focusin', stopAutoPlay);
+    carousel.addEventListener('focusout', e => {
+        if (!carousel.contains(e.relatedTarget)) startAutoPlay();
+    });
+    document.addEventListener('visibilitychange', () => document.hidden ? stopAutoPlay() : startAutoPlay());
+    if (reduzMovimento.addEventListener) reduzMovimento.addEventListener('change', startAutoPlay);
+    startAutoPlay();
+}
+
+/* ==========================
+   MENU MOBILE
+========================== */
+
+const menuToggle = document.querySelector('.menu-mobile-toggle');
+
+const menuPrincipal = document.getElementById('menu-principal');
+
+function fecharMenu() {
+
+    menuPrincipal.classList.remove('is-open');
+
+    menuToggle.setAttribute('aria-expanded', 'false');
+
+    menuToggle.setAttribute('aria-label', 'Abrir menu');
+}
+
+menuToggle.addEventListener('click', () => {
+
+    const aberto = menuPrincipal.classList.toggle('is-open');
+
+    menuToggle.setAttribute('aria-expanded', String(aberto));
+
+    menuToggle.setAttribute(
+        'aria-label',
+        aberto ? 'Fechar menu' : 'Abrir menu'
+    );
+
+});
+
+menuPrincipal.addEventListener('click', (e) => {
+
+    if (e.target.closest('a')) {
+        fecharMenu();
+    }
+
+});
+
+document.addEventListener('keydown', (e) => {
+
+    if (e.key === 'Escape') {
+        fecharMenu();
+    }
+
+});
+
+</script>
+
+</body>
+</html>
