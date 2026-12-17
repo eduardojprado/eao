@@ -1100,3 +1100,26 @@ main [id] {
         transition-duration: 0.01ms;
     }
 }
+
+/* Ajuste do botao FALE CONOSCO no cabecalho */
+.navbar .btn-contato {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    white-space: nowrap;
+    text-align: center;
+    padding: 10px 14px;
+}
+
+/* Ganho de espaco para manter o menu em uma linha */
+@media (min-width: 1121px) {
+    .navbar .nav-container {
+        gap: 10px;
+        padding-left: 16px;
+        padding-right: 16px;
+    }
+    .navbar .nav-links {
+        gap: 12px;
+    }
+}
