@@ -192,7 +192,7 @@ h3,
 
     transition:
         opacity 1s ease-in-out,
-        transform 6s ease-out;
+        transform 3s ease-out;
 }
 
 .slide.active {
