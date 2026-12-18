@@ -23,12 +23,12 @@
   };
   const formatar = (v, casas = 2) => {
     const n = numero(v);
-    return n === null ? 'Não informado' : n.toLocaleString('pt-BR', { minimumFractionDigits: casas, maximumFractionDigits: casas });
+    return n === null ? '-' : n.toLocaleString('pt-BR', { minimumFractionDigits: casas, maximumFractionDigits: casas });
   };
-  const separar = (v) => limpo(v) || 'Não informado';
+  const separar = (v) => limpo(v) || '-';
   const valorPercentual = (v) => {
     const n = numero(v);
-    return n === null ? 'Não informado' : `TOP ${formatar(n, Number.isInteger(n) ? 0 : 1)}%`;
+    return n === null ? '-' : `TOP ${formatar(n, Number.isInteger(n) ? 0 : 1)}%`;
   };
   const get = (ob, chave) => ob[chave] ?? '';
   const registroValido = (r) => /^[A-Za-z0-9_-]{2,40}$/.test(r);
@@ -71,7 +71,7 @@
     img.alt = `Fotografia de ${separar(get(animal.dados, 'ABCZ | NOME'))}`;
     img.loading = 'lazy';
     img.addEventListener('error', () => {
-      const aviso = el('div', 'touros-sem-foto', 'Fotografia não disponível');
+      const aviso = el('div', 'touros-sem-foto', '-');
       img.replaceWith(aviso);
     }, { once: true });
     return img;
@@ -193,36 +193,40 @@
   }
   function tabelaDep(pai, programa, ob, configuracoes) {
     const secao = secaoTitulo(pai, `Avaliações ${programa}`);
-      const cabecalho = secao.querySelector('h2');
-      const programaLogo = {
-        PMGZ: ['imagens/logo_pmgz.png', 'PMGZ'],
-        ANCP: ['imagens/logo_ancp.png', 'ANCP'],
-        Geneplus: ['imagens/logo_geneplus.png', 'Geneplus']
-      }[programa];
-      if (cabecalho && programaLogo) {
-        cabecalho.classList.add('touros-titulo-avaliacao');
-        const logo = el('img', 'touros-titulo-logo');
-        logo.src = programaLogo[0]; logo.alt = `Logotipo ${programaLogo[1]}`;
-        logo.addEventListener('error', () => logo.remove(), {once:true});
-        cabecalho.prepend(logo);
-      }
-    const area = el('div', 'touros-tabela-wrap');
-    const tabela = el('table', 'touros-tabela');
-    const cab = el('thead');const linhaCab = el('tr');
-    ['Características', 'Valor', 'AC', 'TOP %', ...(programa === 'PMGZ' ? ['DECA'] : [])].forEach(h => linhaCab.append(el('th', '', h)));
-    cab.append(linhaCab); tabela.append(cab);
-    const body = el('tbody');
-    let quant = 0;
-    for (const cfg of configuracoes) {
-      const [sigla, valor, ac, top, deca] = cfg;
-      const raw = get(ob, valor);
-      if (limpo(raw) === '' || raw === null) continue;
-      const linha = el('tr');
-      [sigla, formatar(raw), ac ? formatar(get(ob, ac),0) : '—', top ? valorPercentual(get(ob, top)) : '—', ...(programa === 'PMGZ' ? [separar(get(ob, deca))] : [])].forEach(v => linha.append(el('td', '', v)));
-      body.append(linha);quant++;
+    const cabecalho = secao.querySelector('h2');
+    const programaLogo = {
+      PMGZ: ['imagens/logo_pmgz.png', 'PMGZ'],
+      ANCP: ['imagens/logo_ancp.png', 'ANCP'],
+      Geneplus: ['imagens/logo_geneplus.png', 'Geneplus']
+    }[programa];
+    if (cabecalho && programaLogo) {
+      cabecalho.classList.add('touros-titulo-avaliacao');
+      const logo = el('img', 'touros-titulo-logo');
+      logo.src = programaLogo[0];
+      logo.alt = `Logotipo ${programaLogo[1]}`;
+      logo.addEventListener('error', () => logo.remove(), {once:true});
+      cabecalho.prepend(logo);
     }
-    tabela.append(body);area.append(tabela);secao.append(area);
-    if (!quant) secao.append(el('p', '', 'Sem dados disponíveis neste programa.'));
+    const grade = el('div', 'touros-deps-grade');
+    for (const [sigla, valor, ac, top, deca] of configuracoes) {
+      const cartao = el('article', 'touros-dep-card');
+      cartao.append(el('h3', 'touros-dep-nome', sigla));
+      const dados = el('dl', 'touros-dep-dados');
+      const campos = [
+        ['Valor', formatar(get(ob, valor))],
+        ['AC', ac ? formatar(get(ob, ac), 0) : '-'],
+        ['TOP %', top ? valorPercentual(get(ob, top)) : '-']
+      ];
+      if (programa === 'PMGZ') campos.push(['DECA', deca ? separar(get(ob, deca)) : '-']);
+      for (const [rotulo, conteudo] of campos) {
+        const linha = el('div', 'touros-dep-linha');
+        linha.append(el('dt', '', rotulo), el('dd', '', conteudo));
+        dados.append(linha);
+      }
+      cartao.append(dados);
+      grade.append(cartao);
+    }
+    secao.append(grade);
   }
   function configuracoesABCZ() {
     return ['PN-ED','PD-ED','PA-ED','PS-ED','PM-EM','IPP','STAY','PE-365','PSN','AOL','ACAB','MAR','E','P','M'].map(k => [k, `ABCZ | ${k}`, `ABCZ | AC % - ${k}`, `ABCZ | P % - ${k}`, `ABCZ | DECA - ${k}`]);

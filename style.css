@@ -1724,3 +1724,26 @@ main [id] {
  .touros-titulo-logo { height: 32px; max-width: 100px; }
 }
 @media(max-width:400px) { .touros-card-corpo { padding: 14px; } }
+
+/* Touros de Central: genealogia mais compacta e DEPs em cartoes */
+.touros-genealogia-visual { gap: 22px; padding: 10px 3px; }
+.touros-geracao-avos { gap: 8px; grid-template-rows: repeat(4, 84px); }
+.touros-geracao-pais { gap: 100px; grid-template-rows: repeat(2, 84px); }
+.touros-geracao-animal { grid-template-rows: 84px; }
+.touros-no-genealogia { height: 84px; min-height: 84px; padding: 7px 9px; }
+.touros-geracao:not(:first-child) .touros-no-genealogia::before { left: -22px; width: 21px; }
+.touros-deps-grade { display: grid; grid-template-columns: repeat(4,minmax(0,1fr)); gap: 13px; }
+.touros-dep-card { min-width: 0; padding: 15px; background: #f5f8fc; border: 1px solid #cddbe9; border-radius: 9px; }
+.touros-dep-nome { margin: 0 0 11px; font: 800 15px/1.4 'Montserrat',sans-serif; color: #0b2545; overflow-wrap: anywhere; }
+.touros-dep-dados { margin: 0; }
+.touros-dep-linha { display: flex; justify-content: space-between; align-items: baseline; gap: 9px; padding: 6px 0; border-top: 1px solid #dce6f1; font-size: 13px; }
+.touros-dep-linha dt { font-weight: 700; color: #4a6684; }
+.touros-dep-linha dd { margin: 0; font-weight: 800; color: #0b2545; text-align: right; overflow-wrap: anywhere; }
+@media (max-width: 1000px) { .touros-deps-grade { grid-template-columns: repeat(3,minmax(0,1fr)); } }
+@media (max-width: 760px) {
+ .touros-genealogia-visual { gap: 12px; padding: 5px 2px; }
+ .touros-geracao-pais { grid-template-rows: 84px; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 8px; }
+ .touros-geracao-avos { grid-template-rows: repeat(2,84px); grid-template-columns: repeat(2,minmax(0,1fr)); gap: 8px; }
+ .touros-deps-grade { grid-template-columns: repeat(2,minmax(0,1fr)); gap: 10px; }
+}
+@media (max-width: 400px) { .touros-deps-grade { grid-template-columns: 1fr; } }
