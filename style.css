@@ -168,7 +168,7 @@ h3,
    CARROSSEL
 ========================== */
 
-.hero-carousel {
+.inicio-carrossel {
     position: relative;
     height: 75vh;
     min-height: 480px;
@@ -177,12 +177,12 @@ h3,
     background-color: var(--dark-bg);
 }
 
-.carousel-slides {
+.inicio-slides {
     position: absolute;
     inset: 0;
 }
 
-.slide {
+.inicio-slide {
     position: absolute;
     inset: 0;
     opacity: 0;
@@ -195,12 +195,12 @@ h3,
         transform 3s ease-out;
 }
 
-.slide.active {
+.inicio-slide.active {
     opacity: 1;
     transform: scale(1);
 }
 
-.carousel-btn {
+.inicio-carrossel-btn {
     position: absolute;
     top: 50%;
     transform: translateY(-50%);
@@ -219,19 +219,19 @@ h3,
     font-size: 20px;
 }
 
-.carousel-btn.prev {
+.inicio-carrossel-btn.prev {
     left: 24px;
 }
 
-.carousel-btn.next {
+.inicio-carrossel-btn.next {
     right: 24px;
 }
 
-.carousel-btn:hover {
+.inicio-carrossel-btn:hover {
     background: var(--secondary-color);
 }
 
-.carousel-dots {
+.inicio-indicadores {
     position: absolute;
     bottom: 22px;
     left: 50%;
@@ -242,7 +242,7 @@ h3,
     z-index: 5;
 }
 
-.dot {
+.inicio-indicador {
     width: 12px;
     height: 12px;
     border-radius: 50%;
@@ -250,8 +250,8 @@ h3,
     background: rgba(255,255,255,.65);
 }
 
-.dot.active,
-.dot:hover {
+.inicio-indicador.active,
+.inicio-indicador:hover {
     background: var(--secondary-color);
 }
 
@@ -259,30 +259,30 @@ h3,
    BOAS-VINDAS
 ========================== */
 
-.boas-vindas {
+.inicio-boas-vindas {
     background: var(--white-bg);
     padding: 70px 0;
     border-bottom: 1px solid #e2e8f0;
 }
 
-.boas-vindas-container {
+.inicio-boas-vindas-container {
     max-width: 900px;
     text-align: center;
 }
 
-.boas-vindas h1 {
+.inicio-boas-vindas h1 {
     font-size: 34px;
     color: var(--primary-color);
     margin-bottom: 12px;
 }
 
-.boas-vindas h2 {
+.inicio-boas-vindas h2 {
     font-size: 28px;
     color: var(--secondary-color);
     margin-bottom: 24px;
 }
 
-.boas-vindas p {
+.inicio-boas-vindas p {
     font-size: 16px;
     line-height: 2;
     color: var(--text-muted);
@@ -403,24 +403,24 @@ h3,
 
 @media (max-width:768px){
 
-    .hero-carousel{
+    .inicio-carrossel{
         height:50vh;
         min-height:320px;
     }
 
-    .boas-vindas{
+    .inicio-boas-vindas{
         padding:70px 0;
     }
 
-    .boas-vindas h1{
+    .inicio-boas-vindas h1{
         font-size:32px;
     }
 
-    .boas-vindas h2{
+    .inicio-boas-vindas h2{
         font-size:18px;
     }
 
-    .boas-vindas p{
+    .inicio-boas-vindas p{
         font-size:14px;
     }
 
@@ -441,7 +441,7 @@ h3,
         line-height:2;
     }
 
-    .carousel-btn{
+    .inicio-carrossel-btn{
         width:38px;
         height:38px;
         font-size:16px;
@@ -511,7 +511,7 @@ h3,
     font-size:16px;
 }
 
-.footer-WhatsApp{
+.footer-whatsapp{
     display:flex;
     align-items:center;
     gap:10px;
@@ -632,24 +632,24 @@ h3,
    NELLORE PO
 ========================== */
 
-.pecuaria-bloco{
+.secao-institucional{
     background:#ffffff;
     padding:80px 0;
 }
 
-.pecuaria-bloco .container{
+.secao-institucional .container{
     max-width:900px;
     margin:0 auto;
     text-align:center;
 }
 
-.pecuaria-bloco h2{
+.secao-institucional h2{
     font-size:34px;
     color:var(--primary-color);
     margin-bottom:40px;
 }
 
-.pecuaria-bloco p{
+.secao-institucional p{
     font-size:16px;
     line-height:2;
     color:var(--text-muted);
@@ -657,7 +657,7 @@ h3,
     margin:0 auto 24px auto;
 }
 
-.pecuaria-bloco p:last-child{
+.secao-institucional p:last-child{
     margin-bottom:0;
 }
 
@@ -665,11 +665,11 @@ h3,
    PROJETO MEGA BASE
 ========================== */
 
-.pecuaria-numeros{
+.grupo-indicadores{
     margin-top:60px;
 }
 
-.pecuaria-numeros h3{
+.grupo-indicadores h3{
     font-size:34px;
     color:var(--primary-color);
     margin-bottom:40px;
@@ -703,12 +703,12 @@ h3,
     color:var(--text-muted);
 }
 
-.pecuaria-banner-secundario{
+.imagem-institucional{
     background:#ffffff;
     padding:60px 0 40px;
 }
 
-.pecuaria-banner-secundario img{
+.imagem-institucional img{
     width:100%;
     max-width:1000px;
     display:block;
@@ -786,13 +786,13 @@ h3,
     line-height:1.8;
 }
 
-.eao-numeros-banner{
+.imagem-destaque{
     background:#ffffff;
     padding:40px 0;
     text-align:center;
 }
 
-.eao-numeros-banner img{
+.imagem-destaque img{
     width:100%;
     max-width:500px;
     display:block;
@@ -803,7 +803,7 @@ h3,
    HARAS BAVIERA
 ========================== */
 
-.haras-carousel{
+.carrossel-galeria{
     position:relative;
     max-width:1000px;
     margin:60px auto 40px;
@@ -813,31 +813,31 @@ h3,
     background:#ffffff;
 }
 
-.haras-slides{
+.galeria-slides{
     position:relative;
     width:100%;
     aspect-ratio:16/9;
 }
 
-.haras-slide{
+.galeria-slide{
     position:absolute;
     inset:0;
     opacity:0;
     transition:opacity .8s ease;
 }
 
-.haras-slide.active{
+.galeria-slide.active{
     opacity:1;
 }
 
-.haras-slide img{
+.galeria-slide img{
     width:100%;
     height:100%;
     object-fit:cover;
     display:block;
 }
 
-.haras-btn{
+.galeria-btn{
     position:absolute;
     top:50%;
     transform:translateY(-50%);
@@ -857,19 +857,19 @@ h3,
     font-size:20px;
 }
 
-.haras-btn:hover{
+.galeria-btn:hover{
     background:var(--secondary-color);
 }
 
-.haras-btn.prev{
+.galeria-btn.prev{
     left:20px;
 }
 
-.haras-btn.next{
+.galeria-btn.next{
     right:20px;
 }
 
-.haras-dots{
+.galeria-indicadores{
     position:absolute;
     bottom:16px;
     left:50%;
@@ -881,7 +881,7 @@ h3,
     z-index:5;
 }
 
-.haras-dot{
+.galeria-indicador{
     width:12px;
     height:12px;
 
@@ -892,33 +892,33 @@ h3,
     background:rgba(255,255,255,.6);
 }
 
-.haras-dot.active{
+.galeria-indicador.active{
     background:var(--secondary-color);
 }
 
-.haras-dot:hover{
+.galeria-indicador:hover{
     background:var(--secondary-color);
 }
 
-.haras-conteudo{
+.conteudo-institucional{
     background:#ffffff;
     padding:40px 0 80px;
 }
 
-.haras-conteudo .container{
+.conteudo-institucional .container{
     max-width:900px;
     margin:0 auto;
     text-align:center;
 }
 
-.haras-conteudo h1{
+.conteudo-institucional h1{
     font-size:34px;
     color:var(--primary-color);
     margin-bottom:12px;
     text-align:center;
 }
 
-.haras-conteudo h2{
+.conteudo-institucional h2{
     font-size:28px;
     color:var(--secondary-color);
     margin-bottom:24px;
@@ -926,7 +926,7 @@ h3,
     text-align:center;
 }
 
-.haras-conteudo p{
+.conteudo-institucional p{
     font-size:16px;
     line-height:2;
     color:var(--text-muted);
@@ -935,7 +935,7 @@ h3,
     text-align:center;
 }
 
-.haras-conteudo p:last-child{
+.conteudo-institucional p:last-child{
     margin-bottom:0;
 }
 
@@ -945,28 +945,28 @@ h3,
 
 @media (max-width:768px){
 
-    .haras-carousel{
+    .carrossel-galeria{
         margin:30px auto;
     }
 
-    .haras-conteudo{
+    .conteudo-institucional{
         padding:30px 0 60px;
     }
 
-    .haras-conteudo h1{
+    .conteudo-institucional h1{
         font-size:34px;
     }
 
-    .haras-conteudo h2{
+    .conteudo-institucional h2{
         font-size:20px;
     }
 
-    .haras-conteudo p{
+    .conteudo-institucional p{
         font-size:14px;
         line-height:2;
     }
 
-    .haras-btn{
+    .galeria-btn{
         width:38px;
         height:38px;
         font-size:16px;
@@ -982,10 +982,10 @@ h3,
 
 /* Mantem a tipografia do conteudo institucional uniforme. */
 .pecuaria-conteudo p,
-.pecuaria-bloco > .container > p,
-.haras-conteudo p,
+.secao-institucional > .container > p,
+.conteudo-institucional p,
 .institucional-texto p,
-.boas-vindas p {
+.inicio-boas-vindas p {
     font-size: 16px;
     line-height: 2;
     color: var(--text-muted);
@@ -1011,16 +1011,16 @@ main [id] {
 }
 
 /* Indicadores de carrossel que sao botoes acessiveis. */
-.carousel-dots .dot,
-.haras-dots .haras-dot {
+.inicio-indicadores .inicio-indicador,
+.galeria-indicadores .galeria-indicador {
     display: block;
     border: 0;
     padding: 0;
 }
-.carousel-dots .dot:focus-visible,
-.haras-dots .haras-dot:focus-visible,
-.carousel-btn:focus-visible,
-.haras-btn:focus-visible,
+.inicio-indicadores .inicio-indicador:focus-visible,
+.galeria-indicadores .galeria-indicador:focus-visible,
+.inicio-carrossel-btn:focus-visible,
+.galeria-btn:focus-visible,
 .menu-mobile-toggle:focus-visible,
 .footer-social a:focus-visible,
 .footer-whatsapp:focus-visible {
@@ -1083,20 +1083,20 @@ main [id] {
 
 @media (max-width: 768px) {
     .pecuaria-conteudo p,
-    .pecuaria-bloco > .container > p,
-    .haras-conteudo p,
+    .secao-institucional > .container > p,
+    .conteudo-institucional p,
     .institucional-texto p,
-    .boas-vindas p {
+    .inicio-boas-vindas p {
         font-size: 14px;
         line-height: 2;
     }
-    .haras-carousel {
+    .carrossel-galeria {
         width: calc(100% - 48px);
     }
 }
 
 @media (prefers-reduced-motion: reduce) {
-    .slide, .haras-slide {
+    .inicio-slide, .galeria-slide {
         transition-duration: 0.01ms;
     }
 }
@@ -1122,4 +1122,118 @@ main [id] {
     .navbar .nav-links {
         gap: 12px;
     }
+}
+
+/* ========================================================
+   ESTILOS MOVIDOS DOS HTMLS - PADRONIZACAO POR COMPONENTE
+   Componentes comuns: classes neutras compartilhadas.
+   Paginas exclusivas: prefixo do arquivo da pagina.
+   ======================================================== */
+
+
+/* --- index.html: estilos transferidos --- */
+.inicio-carrossel .inicio-slide { pointer-events: none; }
+        .inicio-carrossel .inicio-slide.active { pointer-events: auto; }
+        .inicio-banner-link { position: absolute; inset: 0; display: block; cursor: pointer; z-index: 1; }
+        .inicio-banner-link:focus-visible { outline: 4px solid #fff; outline-offset: -7px; }
+
+
+/* --- touros.html: estilos transferidos --- */
+.touros-main { background: #fff; padding: 72px 24px 88px; }
+        .touros-main .container { max-width: 960px; text-align: center; }
+        .touros-main h1 { color: var(--primary-color); font-size: clamp(28px, 4vw, 40px); line-height: 1.25; }
+        .touros-main h1::after { content: ""; display: block; width: 76px; height: 3px; margin: 22px auto 0; background: var(--secondary-color); }
+        @media (max-width: 768px) { .touros-main { padding: 48px 20px 60px; } }
+
+
+/* --- agenda.html: estilos transferidos --- */
+.agenda-main { background: #fff; padding: 72px 24px 88px; }
+        .agenda-main .container { max-width: 960px; text-align: center; }
+        .agenda-main h1 { color: var(--primary-color); font-size: clamp(28px, 4vw, 40px); line-height: 1.25; }
+        .agenda-main h1::after { content: ""; display: block; width: 76px; height: 3px; margin: 22px auto 0; background: var(--secondary-color); }
+        @media (max-width: 768px) { .agenda-main { padding: 48px 20px 60px; } }
+        /* Agenda de leilões inspirada nos cartões de EAO em números. */
+        .agenda-main { background:#fff; padding:64px 20px 84px; }
+        .agenda-main .container { max-width:1200px; }
+        .agenda-intro { margin:20px auto 34px; max-width:760px; color:#42536a; line-height:1.6; }
+        .agenda-tabela-wrap { border:1px solid #dbe3ed; border-top:4px solid var(--secondary-color, #bc8b45); border-radius:12px; overflow-x:auto; box-shadow:0 8px 25px rgba(0,25,55,.08); background:#fff; }
+        .agenda-tabela { width:100%; border-collapse:collapse; min-width:1000px; text-align:left; color:#153150; font-size:14px; }
+        .agenda-tabela caption { position:absolute; width:1px; height:1px; padding:0; overflow:hidden; clip:rect(0,0,0,0); white-space:nowrap; }
+        .agenda-tabela th { background:#0b2545; color:#fff; padding:16px 13px; font:700 12px Montserrat,sans-serif; line-height:1.5; text-transform:uppercase; letter-spacing:.04em; }
+        .agenda-tabela td { vertical-align:middle; padding:20px 13px; border-bottom:1px solid #e5ebf3; line-height:1.6; }
+        .agenda-tabela tbody tr:nth-child(odd) { background:#f4f7fb; }
+        .agenda-tabela tbody tr:last-child td { border-bottom:0; }
+        .agenda-logo { display:block; object-fit:contain; width:183px; height:127.5px; border-radius:6px; background:#fff; }
+        .agenda-data { display:block; white-space:nowrap; font-weight:800; }
+        .agenda-dia { display:block; font-size:12px; color:#53687f; font-weight:500; }
+        .agenda-hora { white-space:nowrap; font-weight:700; }
+        .agenda-nome { display:block; min-width:155px; font-weight:800; font-family:Montserrat,sans-serif; }
+        .agenda-status { display:inline-block; margin-top:7px; font-size:11px; padding:4px 9px; border-radius:99px; background:#e4eaf1; color:#294764; font-weight:700; }
+        .agenda-tabela a { color:#07558e; text-decoration:underline; text-underline-offset:3px; font-weight:700; }
+        .agenda-tabela a:hover { color:#00375b; }
+        .agenda-tabela a:focus-visible { outline:3px solid #07558e; outline-offset:3px; }
+        .agenda-nota { text-align:left; font-size:13px; line-height:1.6; color:#596c7e; margin-top:16px; }
+        @media(max-width:768px) { .agenda-main { padding:48px 16px 60px; } .agenda-tabela-wrap { margin:0 -4px; } }
+
+
+/* --- haras.html: estilos transferidos --- */
+.galeria-indicador { display: inline-block; border: 0; padding: 0; }
+        .galeria-indicador:focus-visible, .galeria-btn:focus-visible { outline: 3px solid #fff; outline-offset: 3px; }
+        .galeria-slide { pointer-events: none; }
+        .galeria-slide.active { pointer-events: auto; }
+        @media (prefers-reduced-motion: reduce) {
+            .galeria-slide { transition: none; }
+        }
+
+
+/* --- agronegocio.html: estilos transferidos --- */
+.secao-institucional[id] { scroll-margin-top: 105px; }
+        .agronegocio-intro { padding: 48px 24px 12px; text-align: center; background: #fff; }
+        .agronegocio-intro h1 { color: var(--primary-color); font-size: clamp(26px, 4vw, 38px); }
+        .galeria-slide { pointer-events: none; }
+        .galeria-slide.active { pointer-events: auto; }
+        .galeria-btn:focus-visible { outline: 3px solid #fff; outline-offset: 3px; }
+        @media (prefers-reduced-motion: reduce) { .galeria-slide { transition: none; } }
+
+
+/* --- aeao.html: estilos transferidos --- */
+/* Exclusivo da pagina A EAO. Regras comuns ficam no style.css. */
+        .aeao-intro { padding: 48px 20px 12px; text-align: center; }
+        .aeao-intro h1 { color: var(--primary-color); font-size: clamp(28px, 4vw, 40px); }
+
+
+/* --- contato.html: estilos transferidos --- */
+.contato-principal { padding: 64px 20px 80px; text-align: center; }
+        .contato-principal h1 { color: var(--primary-color); font-size: clamp(30px, 5vw, 44px); margin: 0 0 16px; }
+        .contato-principal p { margin: 0 auto 24px; max-width: 650px; line-height: 1.7; }
+        .contato-canais { display: flex; flex-wrap: wrap; gap: 14px; justify-content: center; }
+        .contato-canais a {
+            display: inline-flex; align-items: center; justify-content: center; gap: 10px;
+            border-radius: 8px; border: 1px solid #dadfe5; padding: 14px 18px;
+            text-decoration: none; color: #153150; font-weight: 600; background: #fff;
+            transition: background-color .2s, border-color .2s;
+        }
+        .contato-canais a:hover { background: #f1f5f9; border-color: #849ab0; }
+        .contato-canais a:focus-visible { outline: 3px solid #175f9c; outline-offset: 3px; }
+        .contato-canais img {
+            display: block; width: 22px; height: 22px; object-fit: contain;
+            flex: 0 0 22px;
+        }
+        .contato-canais span { overflow-wrap: anywhere; }
+        @media (max-width: 600px) {
+            .contato-canais a { width: min(100%, 340px); }
+        }
+
+
+/* Imagens do carrossel da pagina inicial (antes: style= no HTML). */
+.inicio-carrossel .inicio-slide-1 { background-image: url('imagens/banner1.png'); }
+.inicio-carrossel .inicio-slide-2 { background-image: url('imagens/banner2.png'); }
+.inicio-carrossel .inicio-slide-3 { background-image: url('imagens/banner3.png'); }
+.inicio-carrossel .inicio-slide-4 { background-image: url('imagens/banner4.png'); }
+.inicio-carrossel .inicio-slide-5 { background-image: url('imagens/banner5.png'); }
+.inicio-carrossel .inicio-slide-6 { background-image: url('imagens/banner6.png'); }
+
+/* Especificidade do menu responsivo preservada apos normalizacao. */
+@media (max-width: 1120px) {
+  .navbar .btn-contato { display: none; }
 }

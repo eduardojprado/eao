@@ -19,18 +19,6 @@
 
     <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&family=Open+Sans:wght@400;500;600;700&display=swap"
           rel="stylesheet">
-
-
-
-    <style>
-        .haras-dot { display: inline-block; border: 0; padding: 0; }
-        .haras-dot:focus-visible, .haras-btn:focus-visible { outline: 3px solid #fff; outline-offset: 3px; }
-        .haras-slide { pointer-events: none; }
-        .haras-slide.active { pointer-events: auto; }
-        @media (prefers-reduced-motion: reduce) {
-            .haras-slide { transition: none; }
-        }
-    </style>
 </head>
 
 <body>
@@ -138,7 +126,7 @@
 
 <main>
 
-<section class="haras-conteudo">
+<section class="conteudo-institucional">
 
     <div class="container">
 
@@ -150,45 +138,45 @@
 
         <h2>Uma pecuária altamente produtiva e sustentável caminhando junto à preservação.</h2>
 
-        <section class="haras-carousel" aria-label="Galeria de sustentabilidade">
+        <section class="carrossel-galeria" aria-label="Galeria de sustentabilidade">
 
-            <div class="haras-slides">
+            <div class="galeria-slides">
 
-                <div class="haras-slide active">
+                <div class="galeria-slide active">
                     <img src="imagens/sustentabilidade-1.jpg" alt="Sustentabilidade EAO">
                 </div>
 
-                <div class="haras-slide">
+                <div class="galeria-slide">
                     <img src="imagens/sustentabilidade-2.jpg" loading="lazy" alt="Sustentabilidade EAO">
                 </div>
 
-                <div class="haras-slide">
+                <div class="galeria-slide">
                     <img src="imagens/sustentabilidade-3.jpg" loading="lazy" alt="Sustentabilidade EAO">
                 </div>
 
-                <div class="haras-slide">
+                <div class="galeria-slide">
                     <img src="imagens/sustentabilidade-4.jpg" loading="lazy" alt="Sustentabilidade EAO">
                 </div>
 
-                <div class="haras-slide">
+                <div class="galeria-slide">
                     <img src="imagens/sustentabilidade-5.jpg" loading="lazy" alt="Sustentabilidade EAO">
                 </div>
 
-                <div class="haras-slide">
+                <div class="galeria-slide">
                     <img src="imagens/sustentabilidade-6.jpg" loading="lazy" alt="Sustentabilidade EAO">
                 </div>
 
-                <div class="haras-slide">
+                <div class="galeria-slide">
                     <img src="imagens/sustentabilidade-7.jpg" loading="lazy" alt="Sustentabilidade EAO">
                 </div>
 
             </div>
 
-            <button type="button" class="haras-btn prev" aria-label="Imagem anterior">
+            <button type="button" class="galeria-btn prev" aria-label="Imagem anterior">
                 &#10094;
             </button>
 
-            <button type="button" class="haras-btn next" aria-label="Próxima imagem">
+            <button type="button" class="galeria-btn next" aria-label="Próxima imagem">
                 &#10095;
             </button>
 
@@ -339,10 +327,10 @@
 
 
 <script>
-const slidesSustentabilidade = Array.from(document.querySelectorAll('.haras-carousel .haras-slide'));
-const carouselSustentabilidade = document.querySelector('.haras-carousel');
-const botaoAnterior = document.querySelector('.haras-btn.prev');
-const botaoProximo = document.querySelector('.haras-btn.next');
+const slidesSustentabilidade = Array.from(document.querySelectorAll('.carrossel-galeria .galeria-slide'));
+const carouselSustentabilidade = document.querySelector('.carrossel-galeria');
+const botaoAnterior = document.querySelector('.galeria-btn.prev');
+const botaoProximo = document.querySelector('.galeria-btn.next');
 let slideAtual = 0;
 let intervaloSustentabilidade;
 function mostrarSlide(index) {

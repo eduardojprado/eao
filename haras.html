@@ -19,18 +19,6 @@
 
     <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&family=Open+Sans:wght@400;500;600;700&display=swap"
           rel="stylesheet">
-
-
-
-    <style>
-        .haras-dot { display: inline-block; border: 0; padding: 0; }
-        .haras-dot:focus-visible, .haras-btn:focus-visible { outline: 3px solid #fff; outline-offset: 3px; }
-        .haras-slide { pointer-events: none; }
-        .haras-slide.active { pointer-events: auto; }
-        @media (prefers-reduced-motion: reduce) {
-            .haras-slide { transition: none; }
-        }
-    </style>
 </head>
 
 <body>
@@ -138,68 +126,68 @@
 
 <main>
 
-<section class="haras-carousel" aria-label="Galeria de imagens do Haras Baviera">
+<section class="carrossel-galeria" aria-label="Galeria de imagens do Haras Baviera">
 
-    <div class="haras-slides">
+    <div class="galeria-slides">
 
-        <div class="haras-slide active">
+        <div class="galeria-slide active">
             <img src="imagens/haras1.jpg" alt="Imagem do Haras Baviera">
         </div>
 
-        <div class="haras-slide">
+        <div class="galeria-slide">
             <img src="imagens/haras2.jpg" loading="lazy" alt="Imagem do Haras Baviera">
         </div>
 
-        <div class="haras-slide">
+        <div class="galeria-slide">
             <img src="imagens/haras3.jpg" loading="lazy" alt="Imagem do Haras Baviera">
         </div>
 
-        <div class="haras-slide">
+        <div class="galeria-slide">
             <img src="imagens/haras4.jpg" loading="lazy" alt="Imagem do Haras Baviera">
         </div>
 
-        <div class="haras-slide">
+        <div class="galeria-slide">
             <img src="imagens/haras5.jpg" loading="lazy" alt="Imagem do Haras Baviera">
         </div>
 
-        <div class="haras-slide">
+        <div class="galeria-slide">
             <img src="imagens/haras6.jpg" loading="lazy" alt="Imagem do Haras Baviera">
         </div>
 
-        <div class="haras-slide">
+        <div class="galeria-slide">
             <img src="imagens/haras7.jpg" loading="lazy" alt="Imagem do Haras Baviera">
         </div>
 
-        <div class="haras-slide">
+        <div class="galeria-slide">
             <img src="imagens/haras8.jpg" loading="lazy" alt="Imagem do Haras Baviera">
         </div>
 
     </div>
 
-    <button type="button" class="haras-btn prev" aria-label="Imagem anterior">
+    <button type="button" class="galeria-btn prev" aria-label="Imagem anterior">
         &#10094;
     </button>
 
-    <button type="button" class="haras-btn next" aria-label="Próxima imagem">
+    <button type="button" class="galeria-btn next" aria-label="Próxima imagem">
         &#10095;
     </button>
 
-    <div class="haras-dots">
+    <div class="galeria-indicadores">
 
-        <button type="button" class="haras-dot active" data-slide="0" aria-label="Mostrar imagem 1"></button>
-        <button type="button" class="haras-dot" data-slide="1" aria-label="Mostrar imagem 2"></button>
-        <button type="button" class="haras-dot" data-slide="2" aria-label="Mostrar imagem 3"></button>
-        <button type="button" class="haras-dot" data-slide="3" aria-label="Mostrar imagem 4"></button>
-        <button type="button" class="haras-dot" data-slide="4" aria-label="Mostrar imagem 5"></button>
-        <button type="button" class="haras-dot" data-slide="5" aria-label="Mostrar imagem 6"></button>
-        <button type="button" class="haras-dot" data-slide="6" aria-label="Mostrar imagem 7"></button>
-        <button type="button" class="haras-dot" data-slide="7" aria-label="Mostrar imagem 8"></button>
+        <button type="button" class="galeria-indicador active" data-slide="0" aria-label="Mostrar imagem 1"></button>
+        <button type="button" class="galeria-indicador" data-slide="1" aria-label="Mostrar imagem 2"></button>
+        <button type="button" class="galeria-indicador" data-slide="2" aria-label="Mostrar imagem 3"></button>
+        <button type="button" class="galeria-indicador" data-slide="3" aria-label="Mostrar imagem 4"></button>
+        <button type="button" class="galeria-indicador" data-slide="4" aria-label="Mostrar imagem 5"></button>
+        <button type="button" class="galeria-indicador" data-slide="5" aria-label="Mostrar imagem 6"></button>
+        <button type="button" class="galeria-indicador" data-slide="6" aria-label="Mostrar imagem 7"></button>
+        <button type="button" class="galeria-indicador" data-slide="7" aria-label="Mostrar imagem 8"></button>
 
     </div>
 
 </section>
 
-<section class="haras-conteudo">
+<section class="conteudo-institucional">
 
     <div class="container">
 
@@ -309,11 +297,11 @@
 
 
 <script>
-const harasSlides = Array.from(document.querySelectorAll('.haras-slide'));
-const harasDots = Array.from(document.querySelectorAll('.haras-dot'));
-const harasPrev = document.querySelector('.haras-btn.prev');
-const harasNext = document.querySelector('.haras-btn.next');
-const harasCarousel = document.querySelector('.haras-carousel');
+const harasSlides = Array.from(document.querySelectorAll('.galeria-slide'));
+const harasDots = Array.from(document.querySelectorAll('.galeria-indicador'));
+const harasPrev = document.querySelector('.galeria-btn.prev');
+const harasNext = document.querySelector('.galeria-btn.next');
+const harasCarousel = document.querySelector('.carrossel-galeria');
 let harasAtual = 0;
 let harasInterval;
 function mostrarHaras(index) {

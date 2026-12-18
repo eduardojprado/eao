@@ -20,15 +20,6 @@
 
     <link rel="stylesheet"
           href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
-
-
-
-    <style>
-        .hero-carousel .slide { pointer-events: none; }
-        .hero-carousel .slide.active { pointer-events: auto; }
-        .link-primeiro-banner { position: absolute; inset: 0; display: block; cursor: pointer; z-index: 1; }
-        .link-primeiro-banner:focus-visible { outline: 4px solid #fff; outline-offset: -7px; }
-    </style>
 </head>
 
 <body>
@@ -223,77 +214,71 @@
      CARROSSEL PRINCIPAL
 ========================== -->
 
-<section id="inicio" class="hero-carousel">
+<section id="inicio" class="inicio-carrossel">
 
-    <div class="carousel-slides">
+    <div class="inicio-slides">
 
-        <div class="slide active"
-             aria-hidden="false"
-             style="background-image:url('imagens/banner1.png');">
-            <a class="link-primeiro-banner" href="agenda.html" aria-label="Ver agenda de leilões e eventos"></a>
+        <div class="inicio-slide active inicio-slide-1"
+             aria-hidden="false">
+            <a class="inicio-banner-link" href="agenda.html" aria-label="Ver agenda de leilões e eventos"></a>
         </div>
 
-        <div class="slide"
-             aria-hidden="true"
-             style="background-image:url('imagens/banner2.png');"></div>
+        <div class="inicio-slide inicio-slide-2"
+             aria-hidden="true"></div>
 
-        <div class="slide"
-             aria-hidden="true"
-             style="background-image:url('imagens/banner3.png');"></div>
+        <div class="inicio-slide inicio-slide-3"
+             aria-hidden="true"></div>
 
-        <div class="slide"
-             aria-hidden="true"
-             style="background-image:url('imagens/banner4.png');"></div>
+        <div class="inicio-slide inicio-slide-4"
+             aria-hidden="true"></div>
 
-        <div class="slide"
-             aria-hidden="true"
-             style="background-image:url('imagens/banner5.png');"></div>
+        <div class="inicio-slide inicio-slide-5"
+             aria-hidden="true"></div>
 
-        <div class="slide"
-             aria-hidden="true"
-             style="background-image:url('imagens/banner6.png');"></div>
+        <div class="inicio-slide inicio-slide-6"
+             aria-hidden="true"></div>
 
     </div>
 
-    <button type="button" class="carousel-btn prev"
+    <button type="button" class="inicio-carrossel-btn prev"
             aria-label="Banner anterior">
         &#10094;
     </button>
 
-    <button type="button" class="carousel-btn next"
+    <button type="button" class="inicio-carrossel-btn next"
             aria-label="Próximo banner">
         &#10095;
     </button>
 
-    <div class="carousel-dots">
+    <div class="inicio-indicadores">
 
         <button type="button"
-                class="dot active"
+                class="inicio-indicador active"
                 data-slide="0"
                 aria-label="Ir para banner 1"></button>
 
         <button type="button"
-                class="dot"
+                class="inicio-indicador"
                 data-slide="1"
                 aria-label="Ir para banner 2"></button>
 
         <button type="button"
-                class="dot"
+                class="inicio-indicador"
                 data-slide="2"
                 aria-label="Ir para banner 3"></button>
 
         <button type="button"
-                class="dot"
+                class="inicio-indicador"
                 data-slide="3"
                 aria-label="Ir para banner 4"></button>
 
         <button type="button"
-                class="dot"
+                class="inicio-indicador"
                 data-slide="4"
                 aria-label="Ir para banner 5"></button>
 
         <button type="button"
-                class="dot"
+                class="inicio-indicador"
                 data-slide="5"
                 aria-label="Ir para banner 6"></button>
 
@@ -306,9 +291,9 @@
      BOAS-VINDAS
 ========================== -->
 
-<section id="a-eao" class="boas-vindas">
+<section id="a-eao" class="inicio-boas-vindas">
 
-    <div class="container boas-vindas-container">
+    <div class="container inicio-boas-vindas-container">
 
         <h1>SINTA-SE EM CASA</h1>
 
@@ -486,11 +471,11 @@
 
 <script>
 
-const slides = Array.from(document.querySelectorAll('.hero-carousel .slide'));
-const dots = Array.from(document.querySelectorAll('.carousel-dots .dot'));
-const carousel = document.querySelector('.hero-carousel');
-const prevBtn = document.querySelector('.carousel-btn.prev');
-const nextBtn = document.querySelector('.carousel-btn.next');
+const slides = Array.from(document.querySelectorAll('.inicio-carrossel .inicio-slide'));
+const dots = Array.from(document.querySelectorAll('.inicio-indicadores .inicio-indicador'));
+const carousel = document.querySelector('.inicio-carrossel');
+const prevBtn = document.querySelector('.inicio-carrossel-btn.prev');
+const nextBtn = document.querySelector('.inicio-carrossel-btn.next');
 let currentSlide = 0;
 let slideInterval;
 const reduzMovimento = window.matchMedia('(prefers-reduced-motion: reduce)');
@@ -502,7 +487,7 @@ function showSlide(index) {
         const ativo = i === currentSlide;
         slide.classList.toggle('active', ativo);
         slide.setAttribute('aria-hidden', String(!ativo));
-        const link = slide.querySelector('.link-primeiro-banner');
+        const link = slide.querySelector('.inicio-banner-link');
         if (link) link.tabIndex = ativo ? 0 : -1;
     });
     dots.forEach((dot, i) => {

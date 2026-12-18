@@ -1,0 +1,355 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Haras Baviera EAO | EAO Agropecuária</title>
+    <meta name="description" content="Conheça o Haras Baviera EAO e seu trabalho com a raça Mangalarga Marchador.">
+
+    <link rel="stylesheet" href="style.css">
+
+    <link rel="stylesheet"
+          href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&family=Open+Sans:wght@400;500;600;700&display=swap"
+          rel="stylesheet">
+</head>
+
+<body>
+
+<header class="navbar">
+
+    <div class="container nav-container">
+
+        <a href="index.html" class="logo">
+
+            <img src="imagens/logo_eao.png"
+                 alt="EAO Agropecuária"
+                 class="logo-img">
+
+        </a>
+
+        <button type="button" class="menu-mobile-toggle" aria-controls="menu-principal"
+                aria-expanded="false" aria-label="Abrir menu">MENU</button>
+
+        <nav class="nav-menu" aria-label="Navegação principal">
+
+            <ul class="nav-links" id="menu-principal">
+
+                <li class="dropdown">
+
+                    <a href="pecuaria.html">
+                        PECUÁRIA ▾
+                    </a>
+
+                    <ul class="dropdown-menu">
+                        <li><a href="pecuaria.html#nelore-po">NELORE PO</a></li>
+                        <li><a href="pecuaria.html#matrizes">PROJETO PA e PC</a></li>
+                        <li><a href="pecuaria.html#melhoramento">EAO EM NÚMEROS</a></li>
+                    </ul>
+
+                </li>
+
+                <li>
+                    <a href="touros.html">
+					TOUROS DE CENTRAL</a>
+                </li>
+
+                <li>
+                    <a href="agenda.html">
+                        AGENDA
+                    </a>
+                </li>
+
+                <li>
+                    <a href="haras.html" class="nav-highlight" aria-current="page">
+                        HARAS BAVIERA
+                    </a>
+                </li>
+
+                <li class="dropdown">
+
+					<a href="agronegocio.html">
+						AGRONEGÓCIO E DIVERSIFICAÇÃO ▾
+					</a>
+
+                    <ul class="dropdown-menu">
+                        <li><a href="agronegocio.html#aves">AVES</a></li>
+                        <li><a href="agronegocio.html#cacau">CACAU</a></li>
+						<li><a href="agronegocio.html#caes">CÃES</a></li>
+                        <li><a href="agronegocio.html#coco">COCO</a></li>
+                        <li><a href="agronegocio.html#eucalipto">EUCALIPTO</a></li>
+                        <li><a href="agronegocio.html#madeira">MADEIRA</a></li>
+                    </ul>
+
+                </li>
+
+                <li>
+                    <a href="sustentabilidade.html">
+                        SUSTENTABILIDADE
+                    </a>
+                </li>
+
+               <li class="dropdown">
+
+                    <a href="aeao.html">
+                        A EAO ▾
+                    </a>
+
+                    <ul class="dropdown-menu">
+
+                        <li><a href="aeao.html#conformidade">CONFORMIDADE</a></li>
+                        <li><a href="aeao.html#transparencia">TRANSPARÊNCIA</a></li>
+
+                    </ul>
+
+                </li>
+
+                <li class="mobile-contact-link"><a href="contato.html">FALE CONOSCO</a></li>
+            </ul>
+
+        </nav>
+
+        <a href="contato.html" class="btn-contato">
+            FALE CONOSCO
+        </a>
+
+    </div>
+
+</header>
+
+<main>
+
+<section class="carrossel-galeria" aria-label="Galeria de imagens do Haras Baviera">
+
+    <div class="galeria-slides">
+
+        <div class="galeria-slide active">
+            <img src="imagens/haras1.jpg" alt="Imagem do Haras Baviera">
+        </div>
+
+        <div class="galeria-slide">
+            <img src="imagens/haras2.jpg" loading="lazy" alt="Imagem do Haras Baviera">
+        </div>
+
+        <div class="galeria-slide">
+            <img src="imagens/haras3.jpg" loading="lazy" alt="Imagem do Haras Baviera">
+        </div>
+
+        <div class="galeria-slide">
+            <img src="imagens/haras4.jpg" loading="lazy" alt="Imagem do Haras Baviera">
+        </div>
+
+        <div class="galeria-slide">
+            <img src="imagens/haras5.jpg" loading="lazy" alt="Imagem do Haras Baviera">
+        </div>
+
+        <div class="galeria-slide">
+            <img src="imagens/haras6.jpg" loading="lazy" alt="Imagem do Haras Baviera">
+        </div>
+
+        <div class="galeria-slide">
+            <img src="imagens/haras7.jpg" loading="lazy" alt="Imagem do Haras Baviera">
+        </div>
+
+        <div class="galeria-slide">
+            <img src="imagens/haras8.jpg" loading="lazy" alt="Imagem do Haras Baviera">
+        </div>
+
+    </div>
+
+    <button type="button" class="galeria-btn prev" aria-label="Imagem anterior">
+        &#10094;
+    </button>
+
+    <button type="button" class="galeria-btn next" aria-label="Próxima imagem">
+        &#10095;
+    </button>
+
+    <div class="galeria-indicadores">
+
+        <button type="button" class="galeria-indicador active" data-slide="0" aria-label="Mostrar imagem 1"></button>
+        <button type="button" class="galeria-indicador" data-slide="1" aria-label="Mostrar imagem 2"></button>
+        <button type="button" class="galeria-indicador" data-slide="2" aria-label="Mostrar imagem 3"></button>
+        <button type="button" class="galeria-indicador" data-slide="3" aria-label="Mostrar imagem 4"></button>
+        <button type="button" class="galeria-indicador" data-slide="4" aria-label="Mostrar imagem 5"></button>
+        <button type="button" class="galeria-indicador" data-slide="5" aria-label="Mostrar imagem 6"></button>
+        <button type="button" class="galeria-indicador" data-slide="6" aria-label="Mostrar imagem 7"></button>
+        <button type="button" class="galeria-indicador" data-slide="7" aria-label="Mostrar imagem 8"></button>
+
+    </div>
+
+</section>
+
+<section class="conteudo-institucional">
+
+    <div class="container">
+
+        <h1>HARAS BAVIERA EAO</h1>
+
+        <h2>
+            Polo de aprimoramento genético do
+            Mangalarga Marchador
+        </h2>
+
+        <p>
+            Há mais de 20 anos, a EAO Agropecuária aprimora a raça
+            Mangalarga Marchador. E desde seu início, em 1996,
+            é associada à ABCCMM (Associação Brasileira de
+            Criadores de Cavalo Mangalarga Marchador).
+            Marchando a passos largos, acompanhamos as evoluções
+            genéticas através da seleção rigorosa, uso de tecnologias
+            como a transferência de embriões, profissionais
+            capacitados e apaixonados pela raça. E assim, é possível
+            observar a rápida evolução zootécnica do plantel que faz
+            do Mangalarga EAO um animal de exceção.
+        </p>
+
+        <p>
+            Atualmente cerca de 200 ha, com instalações modernas
+            e adequadas ao manejo dos animais, acomodam mais de
+            900 equinos de alta carga genética, provados e aprovados
+            para os mais altos critérios de seleção definidos para o
+            plantel. Qualidade reprodutiva, padrão racial, beleza,
+            docilidade, comodidade e temperamento de sela se reúnem
+            no mesmo indivíduo para desenvolver o cavalo de sela ideal.
+        </p>
+
+        <p>
+            E o reconhecimento nas exposições e no mercado são
+            fortemente vistos com as premiações alcançadas em eventos
+            como a Exposição Nacional do MM e a CBM, e o sucesso do
+            tradicional Leilão Peso da Marcha que em 2023 comemorou
+            sua 23ª edição faturando mais de 5 milhões de reais.
+        </p>
+
+    </div>
+
+</section>
+
+</main>
+
+   <section id="agenda" class="banner-leiloes">
+        <div class="container banner-content">
+            <div>
+                <h2>Agenda Oficial de Leilões e Eventos</h2>
+                <p>Confira as datas dos próximos remates, feiras e dias de campo da EAO.</p>
+            </div>
+            <a href="agenda.html" class="btn-primary">VER AGENDA COMPLETA</a>
+        </div>
+    </section>
+
+<footer class="footer-eao">
+
+    <div class="container footer-container">
+
+        <div class="footer-logo">
+
+            <img src="imagens/logo_eao.png"
+                 alt="EAO Agropecuária">
+
+        </div>
+
+        <div class="footer-social">
+
+            <a href="https://www.instagram.com/eao.agropecuaria/"
+               target="_blank" rel="noopener noreferrer" aria-label="Instagram">
+
+                <i class="fa-brands fa-instagram"></i>
+
+            </a>
+
+            <a href="https://www.facebook.com/eao.agropecuaria/"
+               target="_blank" rel="noopener noreferrer" aria-label="Facebook">
+
+                <i class="fa-brands fa-facebook-f"></i>
+
+            </a>
+
+            <a href="https://www.youtube.com/channel/UC2bHvuBqR527YN-UnPn_tdQ"
+               target="_blank" rel="noopener noreferrer" aria-label="YouTube">
+
+                <i class="fa-brands fa-youtube"></i>
+
+            </a>
+
+        </div>
+
+        <a href="https://wa.me/5534999649107"
+           target="_blank"
+           class="footer-whatsapp" rel="noopener noreferrer" aria-label="WhatsApp: (34) 99964-9107">
+
+            <i class="fa-brands fa-whatsapp"></i>
+
+            <span>(34) 99964-9107</span>
+
+        </a>
+
+    </div>
+
+</footer>
+
+
+<script>
+const harasSlides = Array.from(document.querySelectorAll('.galeria-slide'));
+const harasDots = Array.from(document.querySelectorAll('.galeria-indicador'));
+const harasPrev = document.querySelector('.galeria-btn.prev');
+const harasNext = document.querySelector('.galeria-btn.next');
+const harasCarousel = document.querySelector('.carrossel-galeria');
+let harasAtual = 0;
+let harasInterval;
+function mostrarHaras(index) {
+    if (!harasSlides.length || !Number.isInteger(index)) return;
+    harasAtual = (index + harasSlides.length) % harasSlides.length;
+    harasSlides.forEach((slide, i) => {
+        const ativo = i === harasAtual;
+        slide.classList.toggle('active', ativo);
+        slide.setAttribute('aria-hidden', String(!ativo));
+        harasDots[i]?.classList.toggle('active', ativo);
+        harasDots[i]?.setAttribute('aria-current', ativo ? 'true' : 'false');
+    });
+}
+function pararHaras() { clearInterval(harasInterval); harasInterval = undefined; }
+function iniciarHaras() {
+    pararHaras();
+    if (harasSlides.length > 1 && !document.hidden && !window.matchMedia('(prefers-reduced-motion: reduce)').matches)
+        harasInterval = window.setInterval(() => mostrarHaras(harasAtual + 1), 5000);
+}
+if (harasSlides.length && harasSlides.length === harasDots.length) {
+    mostrarHaras(0);
+    harasNext?.addEventListener('click', () => { mostrarHaras(harasAtual + 1); iniciarHaras(); });
+    harasPrev?.addEventListener('click', () => { mostrarHaras(harasAtual - 1); iniciarHaras(); });
+    harasDots.forEach(dot => dot.addEventListener('click', () => {
+        const index = Number(dot.dataset.slide);
+        if (Number.isInteger(index) && index >= 0 && index < harasSlides.length) { mostrarHaras(index); iniciarHaras(); }
+    }));
+    harasCarousel?.addEventListener('mouseenter', pararHaras);
+    harasCarousel?.addEventListener('mouseleave', iniciarHaras);
+    harasCarousel?.addEventListener('focusin', pararHaras);
+    harasCarousel?.addEventListener('focusout', e => { if (!harasCarousel.contains(e.relatedTarget)) iniciarHaras(); });
+    document.addEventListener('visibilitychange', () => document.hidden ? pararHaras() : iniciarHaras());
+    iniciarHaras();
+}
+const menuToggle = document.querySelector('.menu-mobile-toggle');
+const menuPrincipal = document.getElementById('menu-principal');
+function fecharMenu() {
+    menuPrincipal.classList.remove('is-open');
+    menuToggle.setAttribute('aria-expanded', 'false');
+    menuToggle.setAttribute('aria-label', 'Abrir menu');
+}
+menuToggle.addEventListener('click', () => {
+    const aberto = menuPrincipal.classList.toggle('is-open');
+    menuToggle.setAttribute('aria-expanded', String(aberto));
+    menuToggle.setAttribute('aria-label', aberto ? 'Fechar menu' : 'Abrir menu');
+});
+menuPrincipal.addEventListener('click', (e) => { if (e.target.closest('a')) fecharMenu(); });
+document.addEventListener('keydown', (e) => { if (e.key === 'Escape') fecharMenu(); });
+</script>
+</body>
+</html>

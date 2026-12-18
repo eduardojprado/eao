@@ -19,18 +19,6 @@
 
     <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&family=Open+Sans:wght@400;500;600;700&display=swap"
           rel="stylesheet">
-
-
-
-    <style>
-        .pecuaria-bloco[id] { scroll-margin-top: 105px; }
-        .agronegocio-intro { padding: 48px 24px 12px; text-align: center; background: #fff; }
-        .agronegocio-intro h1 { color: var(--primary-color); font-size: clamp(26px, 4vw, 38px); }
-        .haras-slide { pointer-events: none; }
-        .haras-slide.active { pointer-events: auto; }
-        .haras-btn:focus-visible { outline: 3px solid #fff; outline-offset: 3px; }
-        @media (prefers-reduced-motion: reduce) { .haras-slide { transition: none; } }
-    </style>
 </head>
 
 <body>
@@ -144,11 +132,11 @@
 
 
 
-<section id="aves" class="pecuaria-bloco">
+<section id="aves" class="secao-institucional">
 
     <div class="container">
 
-        <section class="pecuaria-banner-secundario">
+        <section class="imagem-institucional">
 
             <img loading="lazy" src="imagens/aves.jpg"
                  alt="Araras">
@@ -205,7 +193,7 @@
             Atualmente temos 8 exemplares na Fazenda Baviera.
         </p>
 
-        <div class="pecuaria-numeros">
+        <div class="grupo-indicadores">
 
             <h3>VENDAS E INFORMAÇÕES</h3>
 
@@ -230,11 +218,11 @@
 
 </section>
 
-<section id="cacau" class="pecuaria-bloco">
+<section id="cacau" class="secao-institucional">
 
     <div class="container">
 
-        <section class="pecuaria-banner-secundario">
+        <section class="imagem-institucional">
 
             <img loading="lazy" src="imagens/cacau.jpg"
                  alt="Cacau">
@@ -255,7 +243,7 @@
             As variedades agricultadas são:
         </p>
 
-        <div class="pecuaria-numeros">
+        <div class="grupo-indicadores">
 
             <div class="numeros-grid">
 
@@ -291,7 +279,7 @@
             Variedades disponíveis para venda:
         </p>
 
-        <div class="pecuaria-numeros">
+        <div class="grupo-indicadores">
 
             <div class="numeros-grid">
 
@@ -327,11 +315,11 @@
 
 </section>
 
-<section id="caes" class="pecuaria-bloco">
+<section id="caes" class="secao-institucional">
 
     <div class="container">
 
-        <section class="pecuaria-banner-secundario">
+        <section class="imagem-institucional">
 
             <img loading="lazy" src="imagens/caes.jpg"
                  alt="Rottweiler">
@@ -348,7 +336,7 @@
             No total, temos 8 cães na Fazenda Baviera.
         </p>
 
-        <div class="pecuaria-numeros">
+        <div class="grupo-indicadores">
 
             <h3>Características da Raça</h3>
 
@@ -400,7 +388,7 @@
 
         </div>
 
-        <div class="pecuaria-numeros">
+        <div class="grupo-indicadores">
 
             <h3>Vendas e Informações</h3>
 
@@ -425,11 +413,11 @@
 
 </section>
 
-<section id="coco" class="pecuaria-bloco">
+<section id="coco" class="secao-institucional">
 
     <div class="container">
 
-        <section class="pecuaria-banner-secundario">
+        <section class="imagem-institucional">
 
             <img loading="lazy" src="imagens/coco.jpg"
                  alt="Coco Verde e Coco Seco">
@@ -462,7 +450,7 @@
             No ano de 2022 vendemos aproximadamente 6.000 cocos secos.
         </p>
 
-        <div class="pecuaria-numeros">
+        <div class="grupo-indicadores">
 
             <h3>Em Números</h3>
 
@@ -506,11 +494,11 @@
 
 </section>
 
-<section id="eucalipto" class="pecuaria-bloco">
+<section id="eucalipto" class="secao-institucional">
 
     <div class="container">
 
-        <section class="pecuaria-banner-secundario">
+        <section class="imagem-institucional">
 
             <img loading="lazy" src="imagens/eucalipto.jpg"
                  alt="Eucalipto">
@@ -539,7 +527,7 @@
             Seus compostos naturais ajudam no tratamento de resfriados, gripes, sinusites e bronquites, tornando o eucalipto uma das árvores mais valorizadas tanto pelo aspecto produtivo quanto pelos benefícios associados à saúde.
         </p>
 
-        <div class="pecuaria-numeros">
+        <div class="grupo-indicadores">
 
             <h3>Em Números</h3>
 
@@ -585,11 +573,11 @@
 
 
 
-<section id="madeira" class="pecuaria-bloco">
+<section id="madeira" class="secao-institucional">
 
     <div class="container">
 
-        <section class="pecuaria-banner-secundario">
+        <section class="imagem-institucional">
 
             <img loading="lazy" src="imagens/madeira.jpg"
                  alt="Cultivo de Seringueira e Teca na Fazenda Baviera">
@@ -706,10 +694,10 @@
 
 
 <script>
-const slidesSust = Array.from(document.querySelectorAll('#sustentabilidade .haras-slide'));
-const carouselSust = document.querySelector('#sustentabilidade .haras-carousel');
-const setaAnterior = document.querySelector('#sustentabilidade .haras-btn.prev');
-const setaProxima = document.querySelector('#sustentabilidade .haras-btn.next');
+const slidesSust = Array.from(document.querySelectorAll('#sustentabilidade .galeria-slide'));
+const carouselSust = document.querySelector('#sustentabilidade .carrossel-galeria');
+const setaAnterior = document.querySelector('#sustentabilidade .galeria-btn.prev');
+const setaProxima = document.querySelector('#sustentabilidade .galeria-btn.next');
 let sustAtual = 0;
 let sustInterval;
 function mostrarSustentabilidade(index) {
