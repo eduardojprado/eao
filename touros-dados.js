@@ -207,26 +207,29 @@
       logo.addEventListener('error', () => logo.remove(), {once:true});
       cabecalho.prepend(logo);
     }
-    const grade = el('div', 'touros-deps-grade');
-    for (const [sigla, valor, ac, top, deca] of configuracoes) {
-      const cartao = el('article', 'touros-dep-card');
-      cartao.append(el('h3', 'touros-dep-nome', sigla));
-      const dados = el('dl', 'touros-dep-dados');
-      const campos = [
-        ['Valor', formatar(get(ob, valor))],
-        ['AC', ac ? formatar(get(ob, ac), 0) : '-'],
-        ['TOP %', top ? valorPercentual(get(ob, top)) : '-']
-      ];
-      if (programa === 'PMGZ') campos.push(['DECA', deca ? separar(get(ob, deca)) : '-']);
-      for (const [rotulo, conteudo] of campos) {
-        const linha = el('div', 'touros-dep-linha');
-        linha.append(el('dt', '', rotulo), el('dd', '', conteudo));
-        dados.append(linha);
+    const lista = configuracoes;
+    const rotulos = ['Valor', 'AC', 'TOP %', ...(programa === 'PMGZ' ? ['DECA'] : [])];
+    const painel = el('div', 'touros-deps-painel');
+    for (let inicio = 0; inicio < lista.length; inicio += 8) {
+      const grupo = el('div', 'touros-deps-linha-grupo');
+      const grade = el('div', 'touros-deps-grade');
+      const colunaRotulos = el('div', 'touros-dep-card touros-dep-legenda');
+      colunaRotulos.append(el('span', 'touros-dep-nome', ' '));
+      for (const rotulo of rotulos) colunaRotulos.append(el('span', 'touros-dep-valor', rotulo));
+      grade.append(colunaRotulos);
+      for (const [sigla, valor, ac, top, deca] of lista.slice(inicio, inicio + 8)) {
+        const cartao = el('article', 'touros-dep-card touros-dep-coluna');
+        cartao.append(el('h3', 'touros-dep-nome', sigla));
+        const valores = [formatar(get(ob, valor)),
+          ac ? formatar(get(ob, ac), 0) : '-',
+          top ? valorPercentual(get(ob, top)) : '-'];
+        if (programa === 'PMGZ') valores.push(deca ? separar(get(ob, deca)) : '-');
+        valores.forEach(valorLinha => cartao.append(el('span', 'touros-dep-valor', valorLinha)));
+        grade.append(cartao);
       }
-      cartao.append(dados);
-      grade.append(cartao);
+      grupo.append(grade); painel.append(grupo);
     }
-    secao.append(grade);
+    secao.append(painel);
   }
   function configuracoesABCZ() {
     return ['PN-ED','PD-ED','PA-ED','PS-ED','PM-EM','IPP','STAY','PE-365','PSN','AOL','ACAB','MAR','E','P','M'].map(k => [k, `ABCZ | ${k}`, `ABCZ | AC % - ${k}`, `ABCZ | P % - ${k}`, `ABCZ | DECA - ${k}`]);

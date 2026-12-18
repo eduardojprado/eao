@@ -1800,3 +1800,33 @@ main [id] {
   .touros-geracao-pais::before, .touros-geracao-avos::before,
   .touros-geracao-avos::after, .touros-geracao-animal .touros-no-genealogia::after { display: none; }
 }
+
+/* Acabamento definitivo: linhas terminam nas bordas dos cartoes */
+.touros-genealogia-visual { gap: 24px; }
+.touros-geracao-pais::before { left: -12px; top: 42px; bottom: 42px; }
+.touros-geracao-avos::before, .touros-geracao-avos::after { left: -12px; height: 92px; }
+.touros-geracao-avos::before { top: 42px; }
+.touros-geracao-avos::after { bottom: 42px; }
+.touros-geracao-pais .touros-no-genealogia::before,
+.touros-geracao-avos .touros-no-genealogia::before {
+ left: -12px; width: 12px; border-color: #9fb9d0;
+}
+.touros-geracao-animal .touros-no-genealogia::after { right: -12px; width: 12px; border-color: #9fb9d0; }
+.touros-geracao-pais .touros-no-genealogia::after {
+ content: '';position:absolute;top:50%;right:-12px;width:12px;border-top:2px solid #9fb9d0;
+}
+@media(max-width:760px){
+ .touros-geracao-pais .touros-no-genealogia::after,
+ .touros-geracao-pais .touros-no-genealogia::before,
+ .touros-geracao-avos .touros-no-genealogia::before { display:none; }
+}
+/* DEPs: titulo, oito caracteristicas por linha e coluna compartilhada de rotulos */
+.touros-deps-painel { display:grid;gap:12px; }
+.touros-deps-linha-grupo { max-width:100%;overflow-x:auto;padding-bottom:3px; }
+.touros-deps-grade { display:grid;grid-template-columns:82px repeat(8,minmax(0,1fr));gap:5px;min-width:0; }
+.touros-dep-card { display:grid;grid-template-rows:38px repeat(4,32px);padding:6px 7px;border:1px solid #cbd9e8;border-radius:7px;background:#f5f8fc;min-width:0; }
+.touros-dep-nome { display:flex;align-items:center;justify-content:center;text-align:center;font:800 11px/1.2 'Montserrat',sans-serif;color:#0b2545;margin:0;overflow-wrap:anywhere; }
+.touros-dep-valor { display:flex;align-items:center;justify-content:center;text-align:center;min-width:0;border-top:1px solid #dce6f1;font:700 11px/1.2 'Open Sans',sans-serif;color:#0b2545;overflow-wrap:anywhere; }
+.touros-dep-legenda .touros-dep-valor { justify-content:flex-start;text-align:left;color:#44698e; }
+.touros-dep-card:has(.touros-dep-valor:nth-child(4):last-child) { grid-template-rows:38px repeat(3,32px); }
+@media(max-width:1000px){ .touros-deps-grade { min-width:990px; } }
