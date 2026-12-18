@@ -1855,3 +1855,30 @@ main [id] {
  .touros-geracao::before,.touros-geracao::after,
  .touros-no-genealogia::before,.touros-no-genealogia::after {content:none!important;display:none!important;}
 }
+
+/* Versao revisada: conexoes sem rebarbas, centradas nos nos */
+@media (min-width:761px) {
+ .touros-genealogia-visual { display:grid;grid-template-columns:1.08fr 1fr 1fr;column-gap:24px;align-items:center;padding:4px 2px; }
+ .touros-geracao {position:relative;display:grid;min-width:0;gap:0;}
+ .touros-geracao-animal {height:360px;grid-template-rows:84px;align-content:center;}
+ .touros-geracao-pais {height:360px;grid-template-rows:84px 84px;row-gap:100px;align-content:center;}
+ .touros-geracao-avos {height:360px;grid-template-rows:repeat(4,84px);row-gap:8px;align-content:center;}
+ .touros-no-genealogia {height:84px;min-height:84px;position:relative;}
+ .touros-geracao::before,.touros-geracao::after,.touros-no-genealogia::before,.touros-no-genealogia::after {content:none;display:none;}
+ /* Apenas um segmento horizontal por celula e um tronco por ramificacao. */
+ .touros-geracao-animal .touros-no-genealogia::after {content:'';display:block;position:absolute;left:100%;right:auto;top:50%;width:12px;border-top:2px solid #9fb9d0;}
+ .touros-geracao-pais::before {content:'';display:block;position:absolute;left:-12px;top:88px;height:184px;border-left:2px solid #9fb9d0;}
+ .touros-geracao-pais .touros-no-genealogia::before {content:'';display:block;position:absolute;left:-12px;top:50%;width:12px;border-top:2px solid #9fb9d0;}
+ .touros-geracao-pais .touros-no-genealogia::after {content:'';display:block;position:absolute;left:100%;right:auto;top:50%;width:12px;border-top:2px solid #9fb9d0;}
+ .touros-geracao-avos::before {content:'';display:block;position:absolute;left:-12px;top:42px;height:92px;border-left:2px solid #9fb9d0;}
+ .touros-geracao-avos::after {content:'';display:block;position:absolute;left:-12px;top:226px;height:92px;border-left:2px solid #9fb9d0;}
+ .touros-geracao-avos .touros-no-genealogia::before {content:'';display:block;position:absolute;left:-12px;top:50%;width:12px;border-top:2px solid #9fb9d0;}
+}
+/* Fonte 50% maior, tudo centralizado, preservando 8 caracteristicas por grupo. */
+.touros-deps-grade {min-width:1400px;grid-template-columns:112px repeat(8,minmax(0,1fr));}
+.touros-dep-card {grid-template-rows:50px repeat(4,44px);padding:7px;}
+.touros-dep-card:has(.touros-dep-valor:nth-child(4):last-child) {grid-template-rows:50px repeat(3,44px);}
+.touros-dep-nome {font-size:16.5px;line-height:1.2;text-align:center;justify-content:center;}
+.touros-dep-valor {font-size:16.5px;line-height:1.2;text-align:center;justify-content:center;}
+.touros-dep-legenda .touros-dep-valor {text-align:center;justify-content:center;}
+@media (max-width:760px) { .touros-deps-grade {min-width:1400px;} }
