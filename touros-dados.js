@@ -232,13 +232,13 @@
     secao.append(painel);
   }
   function configuracoesABCZ() {
-    return ['PN-ED','PD-ED','PA-ED','PS-ED','PM-EM','IPP','STAY','PE-365','PSN','AOL','ACAB','MAR','E','P','M'].map(k => [k, `ABCZ | ${k}`, `ABCZ | AC % - ${k}`, `ABCZ | P % - ${k}`, `ABCZ | DECA - ${k}`]);
+    return [['iABCZ', 'ABCZ | iABCZg', '', 'ABCZ | P %', ''], ...['PN-ED','PD-ED','PA-ED','PS-ED','PM-EM','IPP','STAY','PE-365','PSN','AOL','ACAB','MAR','E','P','M'].map(k => [k, `ABCZ | ${k}`, `ABCZ | AC % - ${k}`, `ABCZ | P % - ${k}`, `ABCZ | DECA - ${k}`])];
   }
   function configuracoesANCP() {
-    return ['D3P','DIPP','DPE365','DPE450','DIPM','DPG','DPN','MFPP','DFPP','DSTAY','DSTAY54','MP120','MP210','MTP210','DP120','DP210','DP365','DP450','DPA','DPAC','DCAR','DIMS','DGPR','DAOL','DACAB','DMAR','DMAC','DES','DPS','DMS','DFRAME','MGTe_CR','MGTe_RE','MGTe_CO','MGTe_F1'].map(k => [k,`ANCP | ${k}`,`ANCP | ACC_${k}`,`ANCP | TOP_${k}`]);
+    return [['MGTe', 'ANCP | MGTe', '', 'ANCP | TOP_MGTe'], ...['D3P','DIPP','DPE365','DPE450','DIPM','DPG','DPN','MFPP','DFPP','DSTAY','DSTAY54','MP120','MP210','MTP210','DP120','DP210','DP365','DP450','DPA','DPAC','DCAR','DIMS','DGPR','DAOL','DACAB','DMAR','DMAC','DES','DPS','DMS','DFRAME','MGTe_CR','MGTe_RE','MGTe_CO','MGTe_F1'].map(k => [k,`ANCP | ${k}`,`ANCP | ACC_${k}`,`ANCP | TOP_${k}`])];
   }
   function configuracoesGeneplus() {
-    return ['PN','P120','TMM - P120','PD','TMD - PD','PS','GPD','CFD','CFS','HP/STAY','PES','IPP','PP30','RD','AOL','EGS','MAR','CAR'].map(k => [k,`GENEPLUS | ${k}`,`GENEPLUS | Acc - ${k}`,`GENEPLUS | Pt - ${k}`]);
+    return [['IQG', 'GENEPLUS | IQGg', '', 'GENEPLUS | Pt IQGg Básico'], ...['PN','P120','TMM - P120','PD','TMD - PD','PS','GPD','CFD','CFS','HP/STAY','PES','IPP','PP30','RD','AOL','EGS','MAR','CAR'].map(k => [k,`GENEPLUS | ${k}`,`GENEPLUS | Acc - ${k}`,`GENEPLUS | Pt - ${k}`])];
   }
   function montarFicha(animais) {
     const destino = document.querySelector('#touros-ficha-conteudo');

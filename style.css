@@ -1830,3 +1830,28 @@ main [id] {
 .touros-dep-legenda .touros-dep-valor { justify-content:flex-start;text-align:left;color:#44698e; }
 .touros-dep-card:has(.touros-dep-valor:nth-child(4):last-child) { grid-template-rows:38px repeat(3,32px); }
 @media(max-width:1000px){ .touros-deps-grade { min-width:990px; } }
+
+/* Conexoes matematicamente alinhadas aos centros, sem prolongamentos */
+@media (min-width: 761px) {
+ .touros-genealogia-visual { display:grid; grid-template-columns:1.08fr 1fr 1fr; gap:24px; align-items:center; padding:4px 2px; overflow:visible; }
+ .touros-geracao { position:relative; display:grid; min-width:0; }
+ .touros-geracao-animal { grid-template-rows:84px; align-content:center; }
+ .touros-geracao-pais { height:360px; grid-template-rows:84px 84px; row-gap:100px; align-content:center; }
+ .touros-geracao-avos { grid-template-rows:repeat(4,84px); row-gap:8px; }
+ .touros-no-genealogia { height:84px; min-height:84px; position:relative; }
+ /* remover totalmente os desenhos herdados, antes de reconstruir */
+ .touros-geracao::before,.touros-geracao::after,
+ .touros-no-genealogia::before,.touros-no-genealogia::after { content:none; display:none; }
+ .touros-geracao-pais::before { content:''; display:block; position:absolute; left:-12px; top:88px; height:184px; border-left:2px solid #9fb9d0; }
+ .touros-geracao-pais::after { content:''; display:block; position:absolute; left:-24px; top:180px; width:12px; border-top:2px solid #9fb9d0; }
+ .touros-geracao-animal .touros-no-genealogia::after { content:''; display:block; position:absolute; right:-12px; top:50%; width:12px; border-top:2px solid #9fb9d0; }
+ .touros-geracao-pais .touros-no-genealogia::before { content:''; display:block; position:absolute; left:-12px; top:50%; width:12px; border-top:2px solid #9fb9d0; }
+ .touros-geracao-pais .touros-no-genealogia::after { content:''; display:block; position:absolute; right:-12px; top:50%; width:12px; border-top:2px solid #9fb9d0; }
+ .touros-geracao-avos::before { content:'';display:block;position:absolute;top:42px;left:-12px;height:92px;border-left:2px solid #9fb9d0; }
+ .touros-geracao-avos::after { content:'';display:block;position:absolute;top:226px;left:-12px;height:92px;border-left:2px solid #9fb9d0; }
+ .touros-geracao-avos .touros-no-genealogia::before { content:''; display:block; position:absolute; left:-12px; top:50%; width:12px; border-top:2px solid #9fb9d0; }
+}
+@media (max-width:760px) {
+ .touros-geracao::before,.touros-geracao::after,
+ .touros-no-genealogia::before,.touros-no-genealogia::after {content:none!important;display:none!important;}
+}
