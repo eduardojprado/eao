@@ -7,7 +7,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
     <title>Contato | EAO Agropecuária</title>
-    <meta name="description" content="Entre em contato com a EAO Agropecuária por WhatsApp e acompanhe nossos canais oficiais nas redes sociais.">
+    <meta name="description" content="Entre em contato com a EAO Agropecuária pelo formulário, WhatsApp, e-mail e canais oficiais.">
 
     <link rel="stylesheet" href="style.css">
 
@@ -136,6 +136,33 @@
             <a href="https://www.facebook.com/eao.agropecuaria/" target="_blank" rel="noopener noreferrer"><img src="imagens/facebook.jpg" alt="" aria-hidden="true" width="22" height="22"><span>Facebook</span></a>
             <a href="https://www.youtube.com/channel/UC2bHvuBqR527YN-UnPn_tdQ" target="_blank" rel="noopener noreferrer"><img src="imagens/youtube.jpg" alt="" aria-hidden="true" width="22" height="22"><span>YouTube</span></a>
         </div>
+
+        <section class="contato-formulario-secao" aria-labelledby="contato-formulario-titulo">
+            <h2 id="contato-formulario-titulo">Envie sua mensagem</h2>
+            <p class="contato-formulario-intro">Preencha os campos abaixo. Todos são obrigatórios.</p>
+            <form class="contato-formulario" id="formulario-contato" method="post" action="https://formspree.io/f/mpprjlog" accept-charset="UTF-8">
+                <input type="hidden" name="subject" value="Contato pelo site EAO Agropecuária">
+                <div class="contato-campo">
+                    <label for="contato-nome">Nome completo <span aria-hidden="true">*</span></label>
+                    <input id="contato-nome" name="name" type="text" autocomplete="name" required minlength="2" maxlength="120" placeholder="Seu nome">
+                </div>
+                <div class="contato-campo">
+                    <label for="contato-telefone">Telefone <span aria-hidden="true">*</span></label>
+                    <input id="contato-telefone" name="phone" type="tel" inputmode="tel" autocomplete="tel" required minlength="10" maxlength="24" placeholder="(34) 99999-9999">
+                </div>
+                <div class="contato-campo">
+                    <label for="contato-email">E-mail <span aria-hidden="true">*</span></label>
+                    <input id="contato-email" name="email" type="email" autocomplete="email" required maxlength="254" placeholder="Insira seu e-mail">
+                </div>
+                <div class="contato-campo">
+                    <label for="contato-mensagem">Mensagem <span aria-hidden="true">*</span></label>
+                    <textarea id="contato-mensagem" name="message" rows="6" required minlength="10" maxlength="5000" placeholder="Escreva sua mensagem"></textarea>
+                </div>
+                <p class="contato-formulario-aviso">Uma verificação de segurança poderá ser solicitada após o envio.</p>
+                <button class="contato-enviar" type="submit">ENVIAR MENSAGEM</button>
+            </form>
+        </section>
+
     </div>
 </section>
 <section id="agenda" class="banner-leiloes" aria-labelledby="titulo-agenda-contato">
