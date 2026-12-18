@@ -307,7 +307,28 @@ if (harasSlides.length && harasSlides.length === harasDots.length) {
     harasCarousel?.addEventListener('focusin', pararHaras);
     harasCarousel?.addEventListener('focusout', e => { if (!harasCarousel.contains(e.relatedTarget)) iniciarHaras(); });
     document.addEventListener('visibilitychange', () => document.hidden ? pararHaras() : iniciarHaras());
-    iniciarHaras();
+    
+      // Deslizar horizontalmente sobre a imagem; rolagem vertical continua livre.
+      (() => {
+        const area = harasCarousel.querySelector('.galeria-slides');
+        if (!area) return;
+        let inicio = null;
+        area.addEventListener('touchstart', e => {
+          inicio = e.touches.length === 1
+            ? { x: e.touches[0].clientX, y: e.touches[0].clientY } : null;
+        }, { passive: true });
+        area.addEventListener('touchcancel', () => { inicio = null; }, { passive: true });
+        area.addEventListener('touchend', e => {
+          if (!inicio || e.changedTouches.length !== 1) { inicio = null; return; }
+          const dx = e.changedTouches[0].clientX - inicio.x;
+          const dy = e.changedTouches[0].clientY - inicio.y;
+          inicio = null;
+          if (Math.abs(dx) < 50 || Math.abs(dx) <= Math.abs(dy) * 1.2) return;
+          mostrarHaras(harasAtual + (dx < 0 ? 1 : -1));
+          iniciarHaras();
+        }, { passive: true });
+      })();
+iniciarHaras();
 }
 const menuToggle = document.querySelector('.menu-mobile-toggle');
 const menuPrincipal = document.getElementById('menu-principal');

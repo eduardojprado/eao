@@ -667,38 +667,6 @@
 
 
 <script>
-const slidesSust = Array.from(document.querySelectorAll('#sustentabilidade .galeria-slide'));
-const carouselSust = document.querySelector('#sustentabilidade .carrossel-galeria');
-const setaAnterior = document.querySelector('#sustentabilidade .galeria-btn.prev');
-const setaProxima = document.querySelector('#sustentabilidade .galeria-btn.next');
-let sustAtual = 0;
-let sustInterval;
-function mostrarSustentabilidade(index) {
-    if (!slidesSust.length || !Number.isInteger(index)) return;
-    sustAtual = (index + slidesSust.length) % slidesSust.length;
-    slidesSust.forEach((slide, i) => {
-        const ativo = i === sustAtual;
-        slide.classList.toggle('active', ativo);
-        slide.setAttribute('aria-hidden', String(!ativo));
-    });
-}
-function pararSust() { clearInterval(sustInterval); sustInterval = undefined; }
-function iniciarSust() {
-    pararSust();
-    if (slidesSust.length > 1 && !document.hidden && !window.matchMedia('(prefers-reduced-motion: reduce)').matches)
-        sustInterval = setInterval(() => mostrarSustentabilidade(sustAtual + 1), 5000);
-}
-if (slidesSust.length > 1 && carouselSust && setaAnterior && setaProxima) {
-    mostrarSustentabilidade(0);
-    setaAnterior.addEventListener('click', () => { mostrarSustentabilidade(sustAtual - 1); iniciarSust(); });
-    setaProxima.addEventListener('click', () => { mostrarSustentabilidade(sustAtual + 1); iniciarSust(); });
-    carouselSust.addEventListener('mouseenter', pararSust);
-    carouselSust.addEventListener('mouseleave', iniciarSust);
-    carouselSust.addEventListener('focusin', pararSust);
-    carouselSust.addEventListener('focusout', e => { if (!carouselSust.contains(e.relatedTarget)) iniciarSust(); });
-    document.addEventListener('visibilitychange', () => document.hidden ? pararSust() : iniciarSust());
-    iniciarSust();
-}
 const menuToggle = document.querySelector('.menu-mobile-toggle');
 const menuPrincipal = document.getElementById('menu-principal');
 function fecharMenu() {

@@ -392,7 +392,7 @@ h3,
    RESPONSIVO
 ========================== */
 
-@media (max-width:1120px){
+@media (max-width:1360px){
 
     .nav-links,
     .btn-contato{
@@ -421,7 +421,7 @@ h3,
     }
 
     .inicio-boas-vindas p{
-        font-size:14px;
+        font-size:16px;
     }
 
     .institucional-video{
@@ -437,7 +437,7 @@ h3,
     }
 
     .institucional-texto p{
-        font-size:14px;
+        font-size:16px;
         line-height:2;
     }
 
@@ -621,7 +621,7 @@ h3,
     }
 
     .pecuaria-conteudo p{
-        font-size:14px;
+        font-size:16px;
         line-height:2;
         text-align:center;
     }
@@ -786,15 +786,13 @@ h3,
     line-height:1.8;
 }
 
-.imagem-destaque,
-.eao-numeros-banner{
+.imagem-destaque{
     background:#ffffff;
     padding:40px 0;
     text-align:center;
 }
 
-.imagem-destaque img,
-.eao-numeros-banner img{
+.imagem-destaque img{
     width:100%;
     max-width:500px;
     display:block;
@@ -964,7 +962,7 @@ h3,
     }
 
     .conteudo-institucional p{
-        font-size:14px;
+        font-size:16px;
         line-height:2;
     }
 
@@ -994,7 +992,7 @@ h3,
 }
 
 /* Menu acessivel por teclado, sem alterar a aparencia no desktop. */
-@media (min-width: 1121px) {
+@media (min-width: 1361px) {
     .dropdown:focus-within > .dropdown-menu {
         display: block;
     }
@@ -1030,7 +1028,7 @@ main [id] {
     outline-offset: 3px;
 }
 
-@media (max-width: 1120px) {
+@media (max-width: 1360px) {
     .nav-container {
         position: relative;
     }
@@ -1089,7 +1087,7 @@ main [id] {
     .conteudo-institucional p,
     .institucional-texto p,
     .inicio-boas-vindas p {
-        font-size: 14px;
+        font-size: 16px;
         line-height: 2;
     }
     .carrossel-galeria {
@@ -1115,14 +1113,14 @@ main [id] {
 }
 
 /* Ganho de espaco para manter o menu em uma linha */
-@media (min-width: 1121px) {
+@media (min-width: 1361px) {
     .navbar .nav-container {
-        gap: 10px;
+        gap: 14px;
         padding-left: 16px;
         padding-right: 16px;
     }
     .navbar .nav-links {
-        gap: 12px;
+        gap: 20px;
     }
 }
 
@@ -1433,7 +1431,7 @@ main [id] {
 /* ========================================================
    AJUSTES RESPONSIVOS DOS COMPONENTES
    ======================================================== */
-@media (max-width: 1120px) {
+@media (max-width: 1360px) {
     .navbar .btn-contato { display: none; }
 }
 @media (max-width: 768px) {
@@ -1521,7 +1519,7 @@ main [id] {
 }
 .inicio-destaque-texto p {
     margin: 0 0 18px;
-    font-size: 15px;
+    font-size: 16px;
     line-height: 1.9;
     color: var(--text-muted);
     text-align: left;
@@ -1543,7 +1541,55 @@ main [id] {
 @media (max-width: 480px) {
     .inicio-destaque { padding: 45px 0 55px; }
     .inicio-destaque-grid { padding: 18px; gap: 28px; }
-    .inicio-destaque-texto p { font-size: 14px; line-height: 1.8; }
-    .inicio-destaque-texto .inicio-destaque-chamada { font-size: 15px; }
+    .inicio-destaque-texto p { font-size: 16px; line-height: 1.8; }
+    .inicio-destaque-texto .inicio-destaque-chamada { font-size: 16px; }
     .inicio-destaque-fichas { align-items: stretch; text-align: center; }
+}
+
+/* Ajustes integrados: legibilidade, gestos e agenda em celulares. */
+/* O navegador preserva a rolagem vertical nos carrosseis. */
+.inicio-slides, .galeria-slides { touch-action: pan-y; }
+/* Padronizacao final de textos institucionais sem modificar titulos ou controles. */
+.secao-institucional p, .numero-card span, .numero-eao p,
+.inicio-destaque-texto p, .premios-eao p { font-size: 16px; }
+@media (max-width: 768px) {
+  .container { padding-left: 18px; padding-right: 18px; }
+  .inicio-boas-vindas, .institucional-video, .secao-institucional { padding-top: 48px; padding-bottom: 48px; }
+  .inicio-boas-vindas p, .institucional-texto p, .pecuaria-conteudo p,
+  .secao-institucional p, .conteudo-institucional p,
+  .inicio-destaque-texto p, .inicio-destaque-texto .inicio-destaque-chamada {
+    font-size: 16px; line-height: 1.8;
+  }
+  .banner-content h2 { font-size: clamp(22px, 5.5vw, 28px); }
+  .nav-links.is-open > li > a { font-size: 14px; white-space: normal; display: block; padding: 7px 0; }
+  .nav-links.is-open .dropdown-menu a { font-size: 13px; padding: 10px 12px; }
+  /* Cada registro da Agenda vira um cartao vertical, sem rolagem lateral. */
+  .agenda-tabela-wrap { border: 0; box-shadow: none; background: transparent; overflow: visible; }
+  .agenda-tabela { display: block; width: 100%; min-width: 0; font-size: 16px; }
+  .agenda-tabela caption { position: absolute; }
+  .agenda-tabela thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+  .agenda-tabela tbody { display: grid; gap: 20px; }
+  .agenda-tabela tbody tr, .agenda-tabela tbody tr:nth-child(odd) {
+    display: block; width: 100%; overflow: hidden; background: #fff;
+    border: 1px solid #dbe3ed; border-top: 4px solid var(--secondary-color);
+    border-radius: 12px; box-shadow: 0 5px 16px rgba(7,25,48,.09);
+  }
+  .agenda-tabela tbody td { display: block; width: 100%; padding: 12px 18px; border-bottom: 1px solid #e5ebf3; text-align: left; overflow-wrap: anywhere; }
+  .agenda-tabela tbody td:first-child { text-align: center; padding: 18px; background: #f4f7fb; }
+  .agenda-tabela tbody td:last-child { border-bottom: none; }
+  .agenda-logo { width: min(100%,260px); height: auto; max-height: 260px; margin: 0 auto; object-fit: contain; }
+  .agenda-tabela tbody td:not(:first-child)::before {
+    display: block; font: 700 12px/1.5 Montserrat, sans-serif;
+    text-transform: uppercase; letter-spacing: 0.04em; color: #526981; margin-bottom: 4px;
+  }
+  .agenda-tabela tbody td:nth-child(2)::before { content: "Data"; }
+  .agenda-tabela tbody td:nth-child(3)::before { content: "Horário"; }
+  .agenda-tabela tbody td:nth-child(4)::before { content: "Leilão"; }
+  .agenda-tabela tbody td:nth-child(5)::before { content: "Local"; }
+  .agenda-tabela tbody td:nth-child(6)::before { content: "Realização"; }
+  .agenda-tabela tbody td:nth-child(7)::before { content: "Transmissão"; }
+  .agenda-tabela tbody td:nth-child(8)::before { content: "Catálogo"; }
+  .agenda-data, .agenda-hora { white-space: normal; font-size: 18px; }
+  .agenda-dia { font-size: 14px; }
+  .agenda-nome { min-width: 0; font-size: 17px; }
 }
