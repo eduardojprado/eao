@@ -9,7 +9,7 @@
     <title>Contato | EAO Agropecuária</title>
     <meta name="description" content="Entre em contato com a EAO Agropecuária pelo formulário, WhatsApp, e-mail e canais oficiais.">
 
-    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="style.css?v=formulario-2">
 
     <link rel="stylesheet"
           href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
@@ -158,8 +158,15 @@
                     <label for="contato-mensagem">Mensagem <span aria-hidden="true">*</span></label>
                     <textarea id="contato-mensagem" name="message" rows="6" required minlength="10" maxlength="5000" placeholder="Escreva sua mensagem"></textarea>
                 </div>
-                <p class="contato-formulario-aviso">Uma verificação de segurança poderá ser solicitada após o envio.</p>
+                <!-- Configure a chave pública do reCAPTCHA v2 (checkbox) abaixo.
+                     Configure a chave SECRETA somente no painel Formspree > Settings > reCAPTCHA.
+                     Troque CHAVE_PUBLICA_RECAPTCHA_V2 pela chave pública cadastrada para este domínio. -->
+                <div class="contato-verificacao" aria-label="Verificação antispam">
+                    <div class="g-recaptcha" data-sitekey="CHAVE_PUBLICA_RECAPTCHA_V2"></div>
+                </div>
+                <p class="contato-formulario-aviso">Confirme a verificação de segurança antes de enviar.</p>
                 <button class="contato-enviar" type="submit">ENVIAR MENSAGEM</button>
+                <p class="contato-resultado" id="contato-resultado" role="status" aria-live="polite"></p>
             </form>
         </section>
 
@@ -244,6 +251,58 @@ if (menuToggle && menuPrincipal) {
     menuPrincipal.addEventListener('click', event => { if (event.target.closest('a')) fecharMenu(); });
     document.addEventListener('keydown', event => { if (event.key === 'Escape') fecharMenu(); });
 }
+</script>
+<script src="https://www.google.com/recaptcha/api.js" async defer></script>
+<script>
+(() => {
+  const form = document.getElementById('formulario-contato');
+  const feedback = document.getElementById('contato-resultado');
+  const button = form && form.querySelector('button[type="submit"]');
+  const captcha = form && form.querySelector('.g-recaptcha');
+  if (!form || !feedback || !button) return;
+
+  function feedbackMostrar(texto, isErro) {
+    feedback.textContent = texto;
+    feedback.classList.toggle('contato-resultado--erro', Boolean(isErro));
+    feedback.classList.toggle('contato-resultado--sucesso', !isErro && Boolean(texto));
+  }
+  form.addEventListener('submit', async (event) => {
+    event.preventDefault();
+    if (!form.reportValidity()) return;
+    // A chave pública precisa ser cadastrada no Google e a secreta no Formspree.
+    const siteKey = captcha ? captcha.dataset.sitekey : '';
+    const chavePendente = !siteKey || siteKey === 'CHAVE_PUBLICA_RECAPTCHA_V2';
+    if (chavePendente) {
+      feedbackMostrar('O reCAPTCHA ainda precisa de configuração. Por favor, tente novamente após a ativação.', true);
+      return;
+    }
+    if (typeof window.grecaptcha === 'undefined' || !window.grecaptcha.getResponse()) {
+      feedbackMostrar('Marque a opção “Não sou um robô” para continuar.', true);
+      return;
+    }
+    button.disabled = true;
+    const labelAntes = button.textContent;
+    button.textContent = 'ENVIANDO...';
+    feedbackMostrar('Enviando sua mensagem...', false);
+    try {
+      const response = await fetch(form.action, {
+        method: 'POST',
+        body: new FormData(form),
+        headers: { Accept: 'application/json' }
+      });
+      if (!response.ok) throw new Error('Falha no envio');
+      form.reset();
+      window.grecaptcha.reset();
+      feedbackMostrar('Mensagem enviada com sucesso! Obrigado pelo contato.', false);
+    } catch (err) {
+      feedbackMostrar('Não foi possível enviar agora. Verifique os dados e tente novamente.', true);
+      if (typeof window.grecaptcha !== 'undefined') window.grecaptcha.reset();
+    } finally {
+      button.disabled = false;
+      button.textContent = labelAntes;
+    }
+  });
+})();
 </script>
 </body>
 </html>
