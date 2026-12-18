@@ -1693,3 +1693,34 @@ main [id] {
  .touros-logo-avaliacao{height:29px;}
  .touros-ficha-topo .touros-logo-avaliacao{height:34px;}
 }
+
+/* Touros de Central: ajustes de densidade, parentesco e avaliações */
+.touros-card-corpo { gap: 7px; padding: 15px 18px 18px; }
+.touros-card .touros-registro { line-height: 1.25; }
+.touros-card h2 { line-height: 1.3; }
+.touros-card .touros-pequeno { line-height: 1.4; }
+.touros-card-parentes { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 7px; margin: 3px 0 0; }
+.touros-card-parente { display: flex; flex-direction: column; justify-content: center; min-width: 0; min-height: 57px; padding: 7px 8px; border: 1px solid #dbe6f1; background: #f4f8fd; border-radius: 7px; text-align: center; }
+.touros-card-parente:last-child { grid-column: 1/-1; justify-self: center; width: 78%; }
+.touros-card-parente dt { font: 700 10px/1.35 'Montserrat',sans-serif; color: #477399; margin-bottom: 3px; }
+.touros-card-parente dd { font: 700 12px/1.35 'Montserrat',sans-serif; color: #0b2545; overflow-wrap: anywhere; margin: 0; }
+.touros-card .touros-logos-avaliacoes { margin: 5px 0 1px; gap: 7px; }
+.touros-card .touros-logo-programa { min-height: 42px; padding: 4px 6px; }
+.touros-card .touros-indicadores-card { margin-top: 0; }
+.touros-card .touros-botao { margin-top: 6px; }
+.touros-titulo-avaliacao { display: flex; align-items: center; flex-wrap: wrap; gap: 13px; }
+.touros-titulo-logo { display: block; width: auto; height: 40px; max-width: 135px; object-fit: contain; }
+/* Altura uniforme dos nós em cada geração; distribuição sem alongamento dos pais. */
+.touros-genealogia-visual { align-items: center; }
+.touros-geracao { align-content: center; }
+.touros-geracao-animal { grid-template-rows: 90px; }
+.touros-geracao-pais { grid-template-rows: repeat(2,90px); gap: 118px; }
+.touros-geracao-avos { grid-template-rows: repeat(4,90px); gap: 12px; }
+.touros-no-genealogia { height: 90px; min-height: 90px; padding: 8px 10px; }
+@media(max-width:760px) {
+ .touros-geracao-animal { grid-template-rows: 90px; }
+ .touros-geracao-pais { grid-template-rows: 90px; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 10px; }
+ .touros-geracao-avos { grid-template-rows: repeat(2,90px); grid-template-columns: repeat(2,minmax(0,1fr)); gap: 10px; }
+ .touros-titulo-logo { height: 32px; max-width: 100px; }
+}
+@media(max-width:400px) { .touros-card-corpo { padding: 14px; } }

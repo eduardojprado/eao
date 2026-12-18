@@ -140,6 +140,13 @@
     const corpo = el('div', 'touros-card-corpo');
     corpo.append(el('span', 'touros-registro', animal.id), el('h2', '', separar(get(ob, 'ABCZ | NOME'))));
     corpo.append(el('p', 'touros-pequeno', `Nascimento: ${separar(get(ob, 'ABCZ | NASC'))}`));
+    const parentes = el('dl', 'touros-card-parentes');
+    [['PAI', 'ABCZ | PAI'], ['MÃE', 'ABCZ | MÃE'], ['AVÔ MATERNO', 'ABCZ | AVÔ MATERNO']].forEach(([titulo, coluna]) => {
+      const campo = el('div', 'touros-card-parente');
+      campo.append(el('dt', '', titulo), el('dd', '', separar(get(ob, coluna))));
+      parentes.append(campo);
+    });
+    corpo.append(parentes);
     const indicadores = el('div', 'touros-indicadores touros-indicadores-card');
     indicadores.append(
       indicador('MGTe', get(ob, 'ANCP | MGTe'), get(ob, 'ANCP | TOP_MGTe')),
@@ -186,6 +193,19 @@
   }
   function tabelaDep(pai, programa, ob, configuracoes) {
     const secao = secaoTitulo(pai, `Avaliações ${programa}`);
+      const cabecalho = secao.querySelector('h2');
+      const programaLogo = {
+        PMGZ: ['imagens/logo_pmgz.png', 'PMGZ'],
+        ANCP: ['imagens/logo_ancp.png', 'ANCP'],
+        Geneplus: ['imagens/logo_geneplus.png', 'Geneplus']
+      }[programa];
+      if (cabecalho && programaLogo) {
+        cabecalho.classList.add('touros-titulo-avaliacao');
+        const logo = el('img', 'touros-titulo-logo');
+        logo.src = programaLogo[0]; logo.alt = `Logotipo ${programaLogo[1]}`;
+        logo.addEventListener('error', () => logo.remove(), {once:true});
+        cabecalho.prepend(logo);
+      }
     const area = el('div', 'touros-tabela-wrap');
     const tabela = el('table', 'touros-tabela');
     const cab = el('thead');const linhaCab = el('tr');
