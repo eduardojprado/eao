@@ -1355,6 +1355,81 @@ main [id] {
 }
 .contato-canais span { overflow-wrap: anywhere; }
 
+/* Formulário da página Contato (sem estilos inline) */
+.contato-formulario-secao {
+    max-width: 900px;
+    margin: 56px auto 0;
+    text-align: left;
+}
+.contato-formulario-secao h2 {
+    margin: 0 0 12px;
+    color: var(--primary-color);
+    font-size: clamp(24px, 3vw, 32px);
+    text-align: center;
+}
+.contato-principal .contato-formulario-intro {
+    max-width: none;
+    margin: 0 0 28px;
+    text-align: center;
+}
+.contato-formulario { display: grid; gap: 21px; }
+.contato-campo { display: grid; gap: 8px; }
+.contato-campo label {
+    color: #465367;
+    font-family: 'Open Sans', sans-serif;
+    font-size: 14px;
+    font-weight: 600;
+}
+.contato-campo label span { color: #c91d26; }
+.contato-campo input,
+.contato-campo textarea {
+    box-sizing: border-box;
+    display: block;
+    width: 100%;
+    padding: 14px 18px;
+    border: 1px solid #dadfe5;
+    border-radius: 5px;
+    background: #fff;
+    color: #162a43;
+    font: 400 17px/1.45 'Open Sans', sans-serif;
+    transition: border-color .15s, box-shadow .15s;
+}
+.contato-campo textarea { min-height: 135px; resize: vertical; }
+.contato-campo input:focus-visible,
+.contato-campo textarea:focus-visible {
+    outline: 2px solid #2e7de0;
+    outline-offset: 2px;
+    border-color: #2e7de0;
+}
+.contato-campo input::placeholder,
+.contato-campo textarea::placeholder { color: #616b78; opacity: 1; }
+.contato-principal .contato-formulario-aviso {
+    max-width: none;
+    margin: 0;
+    color: #566476;
+    font-size: 13px;
+    line-height: 1.6;
+}
+.contato-enviar {
+    width: 100%;
+    min-height: 52px;
+    padding: 13px 22px;
+    border: 0;
+    border-radius: 5px;
+    background: #e21e26;
+    color: #fff;
+    cursor: pointer;
+    font: 700 15px/1.4 Montserrat, sans-serif;
+    transition: background-color .2s;
+}
+.contato-enviar:hover { background: #bd1620; }
+.contato-enviar:focus-visible { outline: 3px solid #174e91; outline-offset: 3px; }
+@media (max-width: 600px) {
+    .contato-formulario-secao { margin-top: 42px; }
+    .contato-formulario { gap: 17px; }
+    .contato-campo input, .contato-campo textarea { font-size: 16px; padding: 12px 13px; }
+}
+
 /* ========================================================
    AJUSTES RESPONSIVOS DOS COMPONENTES
    ======================================================== */
