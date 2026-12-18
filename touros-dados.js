@@ -129,7 +129,61 @@
       ['ABCZ | AVÔ MATERNO','AVÔ MATERNO'],['ABCZ | AVÓ MATERNA','AVÓ MATERNA']]
       .forEach(([chave,rotulo])=>col3.append(caixaGenealogia(get(ob,chave),rotulo)));
     area.append(col1,col2,col3);
+    // As conexoes sao medidas nas bordas reais das celulas. Nao ha linhas CSS superpostas.
+    conectarGenealogia(area);
     return area;
+  }
+  function conectarGenealogia(area) {
+    const svgNS = 'http://www.w3.org/2000/svg';
+    const svg = document.createElementNS(svgNS, 'svg');
+    svg.setAttribute('class', 'touros-conexoes');
+    svg.setAttribute('aria-hidden', 'true');
+    area.append(svg);
+    const celulas = () => [...area.querySelectorAll('.touros-geracao .touros-no-genealogia')];
+    let agendado = false;
+    function desenhar() {
+      agendado = false;
+      svg.replaceChildren();
+      if (!document.contains(area) || window.matchMedia('(max-width:760px)').matches) return;
+      const nodes = celulas();
+      if (nodes.length !== 7 || !area.clientWidth) return;
+      const bounds = area.getBoundingClientRect();
+      const posicionar = n => {
+        const r=n.getBoundingClientRect();
+        return { esquerda:r.left-bounds.left, direita:r.right-bounds.left,
+          centro:r.top-bounds.top+r.height/2 };
+      };
+      const p=nodes.map(posicionar);
+      svg.setAttribute('viewBox', `0 0 ${bounds.width} ${bounds.height}`);
+      svg.setAttribute('preserveAspectRatio','none');
+      const linhas=[];
+      function ramo(origem, destinos) {
+        const x0=origem.direita, x1=Math.min(...destinos.map(d=>d.esquerda));
+        const tronco=(x0+x1)/2;
+        if (!(x1 > x0)) return;
+        // Segmentos terminam exatamente na linha vertical e nas bordas dos cartoes.
+        linhas.push(`M${x0} ${origem.centro} H${tronco}`);
+        for (const destino of destinos) linhas.push(`M${tronco} ${destino.centro} H${destino.esquerda}`);
+        linhas.push(`M${tronco} ${Math.min(...destinos.map(d=>d.centro))} V${Math.max(...destinos.map(d=>d.centro))}`);
+      }
+      ramo(p[0],[p[1],p[2]]);
+      ramo(p[1],[p[3],p[4]]);
+      ramo(p[2],[p[5],p[6]]);
+      const path=document.createElementNS(svgNS,'path');
+      path.setAttribute('d',linhas.join(' '));
+      path.setAttribute('fill','none');
+      path.setAttribute('stroke','#9fb9d0');
+      path.setAttribute('stroke-width','1.5');
+      path.setAttribute('stroke-linejoin','miter');
+      path.setAttribute('stroke-linecap','butt');
+      svg.append(path);
+    }
+    const reagendar=()=>{ if(!agendado) {agendado=true; requestAnimationFrame(desenhar);} };
+    const observer=new ResizeObserver(reagendar);
+    observer.observe(area);
+    area.querySelectorAll('.touros-geracao').forEach(n=>observer.observe(n));
+    window.addEventListener('resize',reagendar,{passive:true});
+    reagendar();
   }
   function construirCard(animal) {
     const ob = animal.dados;
@@ -210,14 +264,25 @@
     const lista = configuracoes;
     const rotulos = ['Valor', 'AC', 'TOP %', ...(programa === 'PMGZ' ? ['DECA'] : [])];
     const painel = el('div', 'touros-deps-painel');
-    for (let inicio = 0; inicio < lista.length; inicio += 8) {
+    let ultimaQuantidade = 0;
+    function tamanhoGrupo() {
+      const largura = window.innerWidth;
+      return largura < 600 ? 2 : largura < 900 ? 3 : largura < 1200 ? 5 : 8;
+    }
+    function montarGrupos() {
+      const quantidade = tamanhoGrupo();
+      if (quantidade === ultimaQuantidade) return;
+      ultimaQuantidade = quantidade;
+      painel.replaceChildren();
+    for (let inicio = 0; inicio < lista.length; inicio += quantidade) {
       const grupo = el('div', 'touros-deps-linha-grupo');
       const grade = el('div', 'touros-deps-grade');
+      grade.classList.add(`touros-deps-q${quantidade}`);
       const colunaRotulos = el('div', 'touros-dep-card touros-dep-legenda');
       colunaRotulos.append(el('span', 'touros-dep-nome', ' '));
       for (const rotulo of rotulos) colunaRotulos.append(el('span', 'touros-dep-valor', rotulo));
       grade.append(colunaRotulos);
-      for (const [sigla, valor, ac, top, deca] of lista.slice(inicio, inicio + 8)) {
+      for (const [sigla, valor, ac, top, deca] of lista.slice(inicio, inicio + quantidade)) {
         const cartao = el('article', 'touros-dep-card touros-dep-coluna');
         cartao.append(el('h3', 'touros-dep-nome', sigla));
         const valores = [formatar(get(ob, valor)),
@@ -229,6 +294,9 @@
       }
       grupo.append(grade); painel.append(grupo);
     }
+    }
+    montarGrupos();
+    window.addEventListener('resize', montarGrupos, {passive:true});
     secao.append(painel);
   }
   function configuracoesABCZ() {

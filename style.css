@@ -1882,3 +1882,39 @@ main [id] {
 .touros-dep-valor {font-size:16.5px;line-height:1.2;text-align:center;justify-content:center;}
 .touros-dep-legenda .touros-dep-valor {text-align:center;justify-content:center;}
 @media (max-width:760px) { .touros-deps-grade {min-width:1400px;} }
+
+
+/* EAO: correcao estrutural das conexoes genealogicas, sem pseudo-elementos */
+.touros-genealogia-visual { position:relative; overflow:visible; isolation:isolate; }
+.touros-geracao { position:relative; z-index:2; }
+.touros-genealogia-visual .touros-geracao::before,
+.touros-genealogia-visual .touros-geracao::after,
+.touros-genealogia-visual .touros-no-genealogia::before,
+.touros-genealogia-visual .touros-no-genealogia::after {
+  content:none !important;display:none !important;border:0 !important;
+}
+.touros-conexoes {position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:1;overflow:visible;}
+@media(max-width:760px) { .touros-conexoes {display:none;} }
+
+/* DEPs: oito caracteristicas por linha em desktop, sem largura minima nem rolagem */
+.touros-deps-painel {width:100%;min-width:0;}
+.touros-deps-linha-grupo {width:100%;max-width:100%;overflow:visible;padding:0;}
+.touros-deps-grade {
+  width:100%;min-width:0;
+  grid-template-columns: minmax(65px,.65fr) repeat(8,minmax(0,1fr));
+  gap:4px;
+}
+.touros-dep-card {
+  min-width:0;
+  padding:5px 3px;
+  grid-template-rows:45px repeat(4,42px);
+}
+.touros-dep-card:has(.touros-dep-valor:nth-child(4):last-child) {grid-template-rows:45px repeat(3,42px);}
+.touros-dep-nome,.touros-dep-valor {font-size:clamp(12px,1.15vw,16.5px);line-height:1.15;text-align:center;justify-content:center;}
+.touros-dep-legenda .touros-dep-valor {justify-content:center;text-align:center;}
+@media(max-width:900px){ .touros-dep-nome,.touros-dep-valor {font-size:16px;} }
+@media(max-width:400px){ .touros-dep-nome,.touros-dep-valor {font-size:14px;} }
+
+.touros-deps-grade.touros-deps-q5 {grid-template-columns:minmax(65px,.65fr) repeat(5,minmax(0,1fr));}
+.touros-deps-grade.touros-deps-q3 {grid-template-columns:minmax(65px,.65fr) repeat(3,minmax(0,1fr));}
+.touros-deps-grade.touros-deps-q2 {grid-template-columns:minmax(65px,.65fr) repeat(2,minmax(0,1fr));}
