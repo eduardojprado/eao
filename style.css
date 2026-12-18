@@ -786,13 +786,15 @@ h3,
     line-height:1.8;
 }
 
-.imagem-destaque{
+.imagem-destaque,
+.eao-numeros-banner{
     background:#ffffff;
     padding:40px 0;
     text-align:center;
 }
 
-.imagem-destaque img{
+.imagem-destaque img,
+.eao-numeros-banner img{
     width:100%;
     max-width:500px;
     display:block;
@@ -1125,107 +1127,25 @@ main [id] {
 }
 
 /* ========================================================
-   ESTILOS MOVIDOS DOS HTMLS - PADRONIZACAO POR COMPONENTE
-   Componentes comuns: classes neutras compartilhadas.
-   Paginas exclusivas: prefixo do arquivo da pagina.
+   COMPONENTES EXCLUSIVOS: INICIO
    ======================================================== */
-
-
-/* --- index.html: estilos transferidos --- */
-.inicio-carrossel .inicio-slide { pointer-events: none; }
-        .inicio-carrossel .inicio-slide.active { pointer-events: auto; }
-        .inicio-banner-link { position: absolute; inset: 0; display: block; cursor: pointer; z-index: 1; }
-        .inicio-banner-link:focus-visible { outline: 4px solid #fff; outline-offset: -7px; }
-
-
-/* --- touros.html: estilos transferidos --- */
-.touros-main { background: #fff; padding: 72px 24px 88px; }
-        .touros-main .container { max-width: 960px; text-align: center; }
-        .touros-main h1 { color: var(--primary-color); font-size: clamp(28px, 4vw, 40px); line-height: 1.25; }
-        .touros-main h1::after { content: ""; display: block; width: 76px; height: 3px; margin: 22px auto 0; background: var(--secondary-color); }
-        @media (max-width: 768px) { .touros-main { padding: 48px 20px 60px; } }
-
-
-/* --- agenda.html: estilos transferidos --- */
-.agenda-main { background: #fff; padding: 72px 24px 88px; }
-        .agenda-main .container { max-width: 960px; text-align: center; }
-        .agenda-main h1 { color: var(--primary-color); font-size: clamp(28px, 4vw, 40px); line-height: 1.25; }
-        .agenda-main h1::after { content: ""; display: block; width: 76px; height: 3px; margin: 22px auto 0; background: var(--secondary-color); }
-        @media (max-width: 768px) { .agenda-main { padding: 48px 20px 60px; } }
-        /* Agenda de leilões inspirada nos cartões de EAO em números. */
-        .agenda-main { background:#fff; padding:64px 20px 84px; }
-        .agenda-main .container { max-width:1200px; }
-        .agenda-intro { margin:20px auto 34px; max-width:760px; color:#42536a; line-height:1.6; }
-        .agenda-tabela-wrap { border:1px solid #dbe3ed; border-top:4px solid var(--secondary-color, #bc8b45); border-radius:12px; overflow-x:auto; box-shadow:0 8px 25px rgba(0,25,55,.08); background:#fff; }
-        .agenda-tabela { width:100%; border-collapse:collapse; min-width:1000px; text-align:left; color:#153150; font-size:14px; }
-        .agenda-tabela caption { position:absolute; width:1px; height:1px; padding:0; overflow:hidden; clip:rect(0,0,0,0); white-space:nowrap; }
-        .agenda-tabela th { background:#0b2545; color:#fff; padding:16px 13px; font:700 12px Montserrat,sans-serif; line-height:1.5; text-transform:uppercase; letter-spacing:.04em; }
-        .agenda-tabela td { vertical-align:middle; padding:20px 13px; border-bottom:1px solid #e5ebf3; line-height:1.6; }
-        .agenda-tabela tbody tr:nth-child(odd) { background:#f4f7fb; }
-        .agenda-tabela tbody tr:last-child td { border-bottom:0; }
-        .agenda-logo { display:block; object-fit:contain; width:183px; height:127.5px; border-radius:6px; background:#fff; }
-        .agenda-data { display:block; white-space:nowrap; font-weight:800; }
-        .agenda-dia { display:block; font-size:12px; color:#53687f; font-weight:500; }
-        .agenda-hora { white-space:nowrap; font-weight:700; }
-        .agenda-nome { display:block; min-width:155px; font-weight:800; font-family:Montserrat,sans-serif; }
-        .agenda-status { display:inline-block; margin-top:7px; font-size:11px; padding:4px 9px; border-radius:99px; background:#e4eaf1; color:#294764; font-weight:700; }
-        .agenda-tabela a { color:#07558e; text-decoration:underline; text-underline-offset:3px; font-weight:700; }
-        .agenda-tabela a:hover { color:#00375b; }
-        .agenda-tabela a:focus-visible { outline:3px solid #07558e; outline-offset:3px; }
-        .agenda-nota { text-align:left; font-size:13px; line-height:1.6; color:#596c7e; margin-top:16px; }
-        @media(max-width:768px) { .agenda-main { padding:48px 16px 60px; } .agenda-tabela-wrap { margin:0 -4px; } }
-
-
-/* --- haras.html: estilos transferidos --- */
-.galeria-indicador { display: inline-block; border: 0; padding: 0; }
-        .galeria-indicador:focus-visible, .galeria-btn:focus-visible { outline: 3px solid #fff; outline-offset: 3px; }
-        .galeria-slide { pointer-events: none; }
-        .galeria-slide.active { pointer-events: auto; }
-        @media (prefers-reduced-motion: reduce) {
-            .galeria-slide { transition: none; }
-        }
-
-
-/* --- agronegocio.html: estilos transferidos --- */
-.secao-institucional[id] { scroll-margin-top: 105px; }
-        .agronegocio-intro { padding: 48px 24px 12px; text-align: center; background: #fff; }
-        .agronegocio-intro h1 { color: var(--primary-color); font-size: clamp(26px, 4vw, 38px); }
-        .galeria-slide { pointer-events: none; }
-        .galeria-slide.active { pointer-events: auto; }
-        .galeria-btn:focus-visible { outline: 3px solid #fff; outline-offset: 3px; }
-        @media (prefers-reduced-motion: reduce) { .galeria-slide { transition: none; } }
-
-
-/* --- aeao.html: estilos transferidos --- */
-/* Exclusivo da pagina A EAO. Regras comuns ficam no style.css. */
-        .aeao-intro { padding: 48px 20px 12px; text-align: center; }
-        .aeao-intro h1 { color: var(--primary-color); font-size: clamp(28px, 4vw, 40px); }
-
-
-/* --- contato.html: estilos transferidos --- */
-.contato-principal { padding: 64px 20px 80px; text-align: center; }
-        .contato-principal h1 { color: var(--primary-color); font-size: clamp(30px, 5vw, 44px); margin: 0 0 16px; }
-        .contato-principal p { margin: 0 auto 24px; max-width: 650px; line-height: 1.7; }
-        .contato-canais { display: flex; flex-wrap: wrap; gap: 14px; justify-content: center; }
-        .contato-canais a {
-            display: inline-flex; align-items: center; justify-content: center; gap: 10px;
-            border-radius: 8px; border: 1px solid #dadfe5; padding: 14px 18px;
-            text-decoration: none; color: #153150; font-weight: 600; background: #fff;
-            transition: background-color .2s, border-color .2s;
-        }
-        .contato-canais a:hover { background: #f1f5f9; border-color: #849ab0; }
-        .contato-canais a:focus-visible { outline: 3px solid #175f9c; outline-offset: 3px; }
-        .contato-canais img {
-            display: block; width: 22px; height: 22px; object-fit: contain;
-            flex: 0 0 22px;
-        }
-        .contato-canais span { overflow-wrap: anywhere; }
-        @media (max-width: 600px) {
-            .contato-canais a { width: min(100%, 340px); }
-        }
-
-
-/* Imagens do carrossel da pagina inicial (antes: style= no HTML). */
+.inicio-carrossel .inicio-slide {
+    pointer-events: none;
+}
+.inicio-carrossel .inicio-slide.active {
+    pointer-events: auto;
+}
+.inicio-banner-link {
+    position: absolute;
+    inset: 0;
+    display: block;
+    cursor: pointer;
+    z-index: 1;
+}
+.inicio-banner-link:focus-visible {
+    outline: 4px solid #fff;
+    outline-offset: -7px;
+}
 .inicio-carrossel .inicio-slide-1 { background-image: url('imagens/banner1.png'); }
 .inicio-carrossel .inicio-slide-2 { background-image: url('imagens/banner2.png'); }
 .inicio-carrossel .inicio-slide-3 { background-image: url('imagens/banner3.png'); }
@@ -1233,7 +1153,222 @@ main [id] {
 .inicio-carrossel .inicio-slide-5 { background-image: url('imagens/banner5.png'); }
 .inicio-carrossel .inicio-slide-6 { background-image: url('imagens/banner6.png'); }
 
-/* Especificidade do menu responsivo preservada apos normalizacao. */
+/* ========================================================
+   COMPONENTES EXCLUSIVOS: TOUROS E AGENDA
+   Layout da apresentacao comum, tabela exclusiva da agenda.
+   ======================================================== */
+.touros-main,
+.agenda-main {
+    background: #fff;
+    padding: 72px 24px 88px;
+}
+.touros-main .container,
+.agenda-main .container {
+    max-width: 960px;
+    text-align: center;
+}
+.touros-main h1,
+.agenda-main h1 {
+    color: var(--primary-color);
+    font-size: clamp(28px, 4vw, 40px);
+    line-height: 1.25;
+}
+.touros-main h1::after,
+.agenda-main h1::after {
+    content: "";
+    display: block;
+    width: 76px;
+    height: 3px;
+    margin: 22px auto 0;
+    background: var(--secondary-color);
+}
+/* A tabela de leiloes exige mais largura que a apresentacao de Touros. */
+.agenda-main {
+    padding: 64px 20px 84px;
+}
+.agenda-main .container {
+    max-width: 1200px;
+}
+.agenda-tabela-wrap {
+    border: 1px solid #dbe3ed;
+    border-top: 4px solid var(--secondary-color);
+    border-radius: 12px;
+    overflow-x: auto;
+    box-shadow: 0 8px 25px rgba(0,25,55,.08);
+    background: #fff;
+}
+.agenda-tabela {
+    width: 100%;
+    border-collapse: collapse;
+    min-width: 1000px;
+    text-align: left;
+    color: #153150;
+    font-size: 14px;
+}
+.agenda-tabela caption {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    overflow: hidden;
+    clip: rect(0,0,0,0);
+    white-space: nowrap;
+}
+.agenda-tabela th {
+    background: #0b2545;
+    color: #fff;
+    padding: 16px 13px;
+    font: 700 12px Montserrat, sans-serif;
+    line-height: 1.5;
+    text-transform: uppercase;
+    letter-spacing: .04em;
+}
+.agenda-tabela td {
+    vertical-align: middle;
+    padding: 20px 13px;
+    border-bottom: 1px solid #e5ebf3;
+    line-height: 1.6;
+}
+.agenda-tabela tbody tr:nth-child(odd) { background: #f4f7fb; }
+.agenda-tabela tbody tr:last-child td { border-bottom: 0; }
+.agenda-logo {
+    display: block;
+    object-fit: contain;
+    width: 183px;
+    height: 127.5px;
+    border-radius: 6px;
+    background: #fff;
+}
+.agenda-data { display: block; white-space: nowrap; font-weight: 800; }
+.agenda-dia { display: block; font-size: 12px; color: #53687f; font-weight: 500; }
+.agenda-hora { white-space: nowrap; font-weight: 700; }
+.agenda-nome {
+    display: block;
+    min-width: 155px;
+    font-weight: 800;
+    font-family: 'Montserrat', sans-serif;
+}
+.agenda-status {
+    display: inline-block;
+    margin-top: 7px;
+    font-size: 11px;
+    padding: 4px 9px;
+    border-radius: 99px;
+    background: #e4eaf1;
+    color: #294764;
+    font-weight: 700;
+}
+.agenda-tabela a {
+    color: #07558e;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+    font-weight: 700;
+}
+.agenda-tabela a:hover { color: #00375b; }
+.agenda-tabela a:focus-visible { outline: 3px solid #07558e; outline-offset: 3px; }
+
+/* ========================================================
+   COMPONENTES COMPARTILHADOS: GALERIA
+   Haras e Sustentabilidade usam estas regras sem prefixo de pagina.
+   ======================================================== */
+.galeria-indicador {
+    display: inline-block;
+    border: 0;
+    padding: 0;
+}
+.galeria-indicador:focus-visible,
+.galeria-btn:focus-visible {
+    outline: 3px solid #fff;
+    outline-offset: 3px;
+}
+.galeria-slide { pointer-events: none; }
+.galeria-slide.active { pointer-events: auto; }
+
+/* ========================================================
+   COMPONENTES EXCLUSIVOS: AGRONEGOCIO
+   ======================================================== */
+.secao-institucional[id] { scroll-margin-top: 105px; }
+.agronegocio-intro {
+    padding: 48px 24px 12px;
+    text-align: center;
+    background: #fff;
+}
+.agronegocio-intro h1 {
+    color: var(--primary-color);
+    font-size: clamp(26px, 4vw, 38px);
+}
+
+/* ========================================================
+   COMPONENTES EXCLUSIVOS: A EAO
+   ======================================================== */
+.aeao-intro {
+    padding: 48px 20px 12px;
+    text-align: center;
+}
+.aeao-intro h1 {
+    color: var(--primary-color);
+    font-size: clamp(28px, 4vw, 40px);
+}
+
+/* ========================================================
+   COMPONENTES EXCLUSIVOS: CONTATO
+   ======================================================== */
+.contato-principal { padding: 64px 20px 80px; text-align: center; }
+.contato-principal h1 {
+    color: var(--primary-color);
+    font-size: clamp(30px, 5vw, 44px);
+    margin: 0 0 16px;
+}
+.contato-principal p {
+    margin: 0 auto 24px;
+    max-width: 650px;
+    line-height: 1.7;
+}
+.contato-canais {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 14px;
+    justify-content: center;
+}
+.contato-canais a {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    border-radius: 8px;
+    border: 1px solid #dadfe5;
+    padding: 14px 18px;
+    text-decoration: none;
+    color: #153150;
+    font-weight: 600;
+    background: #fff;
+    transition: background-color .2s, border-color .2s;
+}
+.contato-canais a:hover { background: #f1f5f9; border-color: #849ab0; }
+.contato-canais a:focus-visible { outline: 3px solid #175f9c; outline-offset: 3px; }
+.contato-canais img {
+    display: block;
+    width: 22px;
+    height: 22px;
+    object-fit: contain;
+    flex: 0 0 22px;
+}
+.contato-canais span { overflow-wrap: anywhere; }
+
+/* ========================================================
+   AJUSTES RESPONSIVOS DOS COMPONENTES
+   ======================================================== */
 @media (max-width: 1120px) {
-  .navbar .btn-contato { display: none; }
+    .navbar .btn-contato { display: none; }
+}
+@media (max-width: 768px) {
+    .touros-main { padding: 48px 20px 60px; }
+    .agenda-main { padding: 48px 16px 60px; }
+    .agenda-tabela-wrap { margin: 0 -4px; }
+}
+@media (max-width: 600px) {
+    .contato-canais a { width: min(100%, 340px); }
+}
+@media (prefers-reduced-motion: reduce) {
+    .galeria-slide { transition: none; }
 }
