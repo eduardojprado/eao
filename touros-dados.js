@@ -90,6 +90,47 @@
     if (top !== undefined) card.append(el('small', '', valorPercentual(top)));
     return card;
   }
+  const PROGRAMAS = [
+    {titulo: 'ANCP', src: 'imagens/logo_ancp.png', codigo: 'MGTe'},
+    {titulo: 'Geneplus', src: 'imagens/logo_geneplus.png', codigo: 'IQG'},
+    {titulo: 'PMGZ', src: 'imagens/logo_pmgz.png', codigo: 'iABCZ'}
+  ];
+  function logosAvaliacoes() {
+    const faixa = el('div','touros-logos-avaliacoes');
+    faixa.setAttribute('aria-label','Programas de avaliação genética');
+    PROGRAMAS.forEach(programa => {
+      const area = el('div','touros-logo-programa');
+      const img = el('img','touros-logo-avaliacao');
+      img.src = programa.src;
+      img.alt = programa.titulo;
+      img.loading = 'lazy';
+      img.addEventListener('error', () => { area.textContent = programa.titulo; }, {once:true});
+      area.append(img); faixa.append(area);
+    });
+    return faixa;
+  }
+  function caixaGenealogia(nome, rotulo, registro) {
+    const caixa = el('div','touros-no-genealogia');
+    if (rotulo) caixa.append(el('small','touros-no-rotulo',rotulo));
+    caixa.append(el('strong','touros-no-nome',separar(nome)));
+    if (registro) caixa.append(el('span','touros-no-registro',registro));
+    return caixa;
+  }
+  function arvoreGenealogica(animal) {
+    const ob = animal.dados;
+    const area = el('div','touros-genealogia-visual');
+    area.setAttribute('aria-label','Genealogia em três gerações');
+    const col1=el('div','touros-geracao touros-geracao-animal');
+    col1.append(caixaGenealogia(get(ob,'ABCZ | NOME'),'REPRODUTOR',animal.id));
+    const col2=el('div','touros-geracao touros-geracao-pais');
+    col2.append(caixaGenealogia(get(ob,'ABCZ | PAI'),'PAI'), caixaGenealogia(get(ob,'ABCZ | MÃE'),'MÃE'));
+    const col3=el('div','touros-geracao touros-geracao-avos');
+    [['ABCZ | AVÔ PATERNO','AVÔ PATERNO'],['ABCZ | AVÓ PATERNA','AVÓ PATERNA'],
+      ['ABCZ | AVÔ MATERNO','AVÔ MATERNO'],['ABCZ | AVÓ MATERNA','AVÓ MATERNA']]
+      .forEach(([chave,rotulo])=>col3.append(caixaGenealogia(get(ob,chave),rotulo)));
+    area.append(col1,col2,col3);
+    return area;
+  }
   function construirCard(animal) {
     const ob = animal.dados;
     const card = el('article', 'touros-card');
@@ -105,7 +146,7 @@
       indicador('IQG', get(ob, 'GENEPLUS | IQGg'), get(ob, 'GENEPLUS | Pt IQGg Básico')),
       indicador('iABCZ', get(ob, 'ABCZ | iABCZg'), get(ob, 'ABCZ | P %'))
     );
-    corpo.append(indicadores);
+    corpo.append(logosAvaliacoes(), indicadores);
     const botao = el('a', 'touros-botao', 'VER FICHA COMPLETA');
     botao.href = detalheUrl(animal.id);
     corpo.append(botao);
@@ -186,18 +227,17 @@
     const corpo = el('div');
     corpo.append(el('span', 'touros-registro', animal.id),el('h1', '', separar(get(ob, 'ABCZ | NOME'))));
     const descricao = el('dl', 'touros-dados-basicos');
-    [['Registro',animal.id],['Nascimento',get(ob,'ABCZ | NASC')],['Raça',get(ob,'ANCP | Raça')],['Central',get(ob,'GENEPLUS | Central(is)')]].forEach(([k,v])=>descricao.append(campoPai(k,v)));
+    [['Registro',animal.id],['Nascimento',get(ob,'ABCZ | NASC')],['Raça',get(ob,'ANCP | Raça')],['Central',get(ob,'CENTRAL')]].forEach(([k,v])=>descricao.append(campoPai(k,v)));
     corpo.append(descricao);
+    // Reservado para CENTRAL e LINK CENTRAL. Não exibir ligação enquanto as colunas estiverem vazias.
     const ind = el('div', 'touros-indicadores');
     ind.append(indicador('MGTe',get(ob,'ANCP | MGTe'),get(ob,'ANCP | TOP_MGTe')),
       indicador('IQG',get(ob,'GENEPLUS | IQGg'),get(ob,'GENEPLUS | Pt IQGg Básico')),
       indicador('iABCZ',get(ob,'ABCZ | iABCZg'),get(ob,'ABCZ | P %')));
-    corpo.append(ind);
+    corpo.append(logosAvaliacoes(), ind);
     inicial.append(foto,corpo);destino.append(inicial);
     const genealogia = secaoTitulo(destino, 'Genealogia');
-    const arvore = el('dl', 'touros-genealogia');
-    [['Pai','ABCZ | PAI'],['Mãe','ABCZ | MÃE'],['Avô paterno','ABCZ | AVÔ PATERNO'],['Avó paterna','ABCZ | AVÓ PATERNA'],['Avô materno','ABCZ | AVÔ MATERNO'],['Avó materna','ABCZ | AVÓ MATERNA']].forEach(([nome,chave]) => arvore.append(campoPai(nome, get(ob,chave))));
-    genealogia.append(arvore);
+    genealogia.append(arvoreGenealogica(animal));
     tabelaDep(destino,'PMGZ',ob,configuracoesABCZ());
     tabelaDep(destino,'ANCP',ob,configuracoesANCP());
     tabelaDep(destino,'Geneplus',ob,configuracoesGeneplus());
