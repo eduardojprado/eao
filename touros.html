@@ -1,193 +1,65 @@
-<!DOCTYPE html>
-<html lang="pt-BR">
-
-<head>
-
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-    <title>Touros de Central | EAO Agropecuária</title>
-    <meta name="description" content="Conheça a seção Touros de Central da EAO Agropecuária e acompanhe informações institucionais e a agenda de eventos.">
-
-    <link rel="stylesheet" href="style.css">
-
-    <link rel="stylesheet"
-          href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
-
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-
-    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&family=Open+Sans:wght@400;500;600;700&display=swap"
-          rel="stylesheet">
-</head>
-
-<body>
-
+<!DOCTYPE html><html lang="pt-BR"><head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Touros de Central | EAO Agropecuária</title>
+<meta name="description" content="Catálogo de Touros de Central da EAO Agropecuária">
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&family=Open+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<script defer src="https://cdn.sheetjs.com/xlsx-0.20.3/package/dist/xlsx.full.min.js"></script>
+<script defer src="touros-dados.js"></script>
+</head><body>
 <header class="navbar">
-
-    <div class="container nav-container">
-
-        <a href="index.html" class="logo">
-
-            <img src="imagens/logo_eao.png"
-                 alt="EAO Agropecuária"
-                 class="logo-img">
-
-        </a>
-
-        <button type="button" class="menu-mobile-toggle" aria-controls="menu-principal"
-                aria-expanded="false" aria-label="Abrir menu">MENU</button>
-
-        <nav aria-label="Navegação principal" class="nav-menu">
-<ul class="nav-links" id="menu-principal">
-<li class="dropdown">
-<a href="pecuaria.html">
-                        PECUÁRIA ▾
-                    </a>
-<ul class="dropdown-menu">
-<li><a href="pecuaria.html#nelore-po">NELORE PO</a></li>
-<li><a href="pecuaria.html#matrizes">PROJETO PA e PC</a></li>
-<li><a href="pecuaria.html#melhoramento">EAO EM NÚMEROS</a></li>
-</ul>
-</li>
-<li>
-<a aria-current="page" class="nav-highlight" href="touros.html">
-					TOUROS DE CENTRAL</a>
-</li>
-<li>
-<a href="agenda.html">
-                        AGENDA
-                    </a>
-</li>
-<li>
-<a href="haras.html">
-                        HARAS BAVIERA
-                    </a>
-</li>
-<li class="dropdown">
-<a href="agronegocio.html">
-						AGRONEGÓCIO E DIVERSIFICAÇÃO ▾
-					</a>
-<ul class="dropdown-menu">
-<li><a href="agronegocio.html#aves">AVES</a></li>
-<li><a href="agronegocio.html#cacau">CACAU</a></li>
-<li><a href="agronegocio.html#caes">CÃES</a></li>
-<li><a href="agronegocio.html#coco">COCO</a></li>
-<li><a href="agronegocio.html#eucalipto">EUCALIPTO</a></li>
-<li><a href="agronegocio.html#madeira">MADEIRA</a></li>
-</ul>
-</li>
-
-<li class="dropdown">
-<a href="aeao.html">SOBRE NÓS ▾</a>
-<ul class="dropdown-menu"><li><a href="aeao.html#historia">HISTÓRIA</a></li>
-<li><a href="aeao.html#conformidade">CONFORMIDADE</a></li>
-<li><a href="aeao.html#transparencia">TRANSPARÊNCIA</a></li>
-<li><a href="sustentabilidade.html">SUSTENTABILIDADE</a></li></ul>
-</li>
-<li class="mobile-contact-link"><a href="contato.html">FALE CONOSCO</a></li>
-</ul>
-</nav>
-
-        <a href="contato.html" class="btn-contato">
-            FALE CONOSCO
-        </a>
-
-    </div>
-
+  <div class="container nav-container">
+    <a class="logo" href="index.html" aria-label="EAO Agropecuária, início"><img class="logo-img" src="imagens/logo_eao.png" alt="EAO Agropecuária"></a>
+    <button type="button" class="menu-mobile-toggle" aria-controls="menu-principal" aria-expanded="false" aria-label="Abrir menu">MENU</button>
+    <nav class="nav-menu" aria-label="Navegação principal">
+      <ul class="nav-links" id="menu-principal">
+        <li class="dropdown"><a href="pecuaria.html">PECUÁRIA ▾</a><ul class="dropdown-menu"><li><a href="pecuaria.html#nelore-po">NELORE PO</a></li><li><a href="pecuaria.html#matrizes">PROJETO PA e PC</a></li><li><a href="pecuaria.html#melhoramento">EAO EM NÚMEROS</a></li></ul></li>
+        <li><a class="nav-highlight" aria-current="page" href="touros.html">TOUROS DE CENTRAL</a></li>
+        <li><a href="agenda.html">AGENDA</a></li>
+        <li><a href="haras.html">HARAS BAVIERA</a></li>
+        <li class="dropdown"><a href="agronegocio.html">AGRONEGÓCIO E DIVERSIFICAÇÃO ▾</a><ul class="dropdown-menu"><li><a href="agronegocio.html#aves">AVES</a></li><li><a href="agronegocio.html#cacau">CACAU</a></li><li><a href="agronegocio.html#caes">CÃES</a></li><li><a href="agronegocio.html#coco">COCO</a></li><li><a href="agronegocio.html#eucalipto">EUCALIPTO</a></li><li><a href="agronegocio.html#madeira">MADEIRA</a></li></ul></li>
+        <li class="dropdown"><a href="aeao.html">SOBRE NÓS ▾</a><ul class="dropdown-menu"><li><a href="aeao.html#historia">HISTÓRIA</a></li><li><a href="aeao.html#conformidade">CONFORMIDADE</a></li><li><a href="aeao.html#transparencia">TRANSPARÊNCIA</a></li><li><a href="sustentabilidade.html">SUSTENTABILIDADE</a></li></ul></li>
+        <li class="mobile-contact-link"><a href="contato.html">FALE CONOSCO</a></li>
+      </ul>
+    </nav>
+    <a class="btn-contato" href="contato.html">FALE CONOSCO</a>
+  </div>
 </header>
-
-
 <main>
-    <section id="touros-central" class="touros-main" aria-labelledby="titulo-touros">
-        <div class="container">
-            <h1 id="titulo-touros">TOUROS DE CENTRAL</h1>
-        </div>
-    </section>
-
-    <section id="agenda" class="banner-leiloes">
-        <div class="container banner-content">
-            <div>
-                <h2>Agenda Oficial de Leilões e Eventos</h2>
-                <p>Confira as datas dos próximos remates, feiras e dias de campo da EAO.</p>
-            </div>
-            <a href="agenda.html" class="btn-primary">VER AGENDA COMPLETA</a>
-        </div>
-    </section>
+<section class="touros-main" aria-labelledby="titulo-touros"><div class="container"><h1 id="titulo-touros">TOUROS DE CENTRAL</h1></div></section>
+<section class="touros-catalogo"><div class="container">
+ <p class="touros-aviso">CATÁLOGO DEMONSTRATIVO • Dados utilizados exclusivamente para testes. Algumas informações são fictícias e não representam avaliações oficiais.</p>
+ <div class="touros-intro"><h2>Nosso catálogo de reprodutores</h2><p>Encontre um animal pelo nome ou registro e consulte sua ficha completa. As informações são atualizadas a partir da planilha na abertura desta página.</p></div>
+ <div class="touros-filtros">
+  <label for="touros-busca">Buscar por nome, registro ou central<input type="search" id="touros-busca" placeholder="Digite o nome ou o registro" autocomplete="off"></label>
+  <label for="touros-ordenacao">Ordenar por<select id="touros-ordenacao"><option value="nome">Nome (A-Z)</option><option value="mgte">Maior MGTe</option><option value="iqg">Maior IQG</option><option value="iabcz">Maior iABCZ</option></select></label>
+ </div>
+ <div class="touros-resumo"><p id="touros-contagem">Aguardando planilha...</p><p id="touros-estado" role="status" aria-live="polite">Carregando...</p></div>
+ <div id="touros-grade" class="touros-grade" aria-label="Lista de touros"></div>
+</div></section>
+<section id="agenda" class="banner-leiloes"><div class="container banner-content"><div><h2>Agenda Oficial de Leilões e Eventos</h2><p>Confira as datas dos próximos remates, feiras e dias de campo da EAO.</p></div><a href="agenda.html" class="btn-primary">VER AGENDA COMPLETA</a></div></section>
 </main>
-
-
-<footer class="footer-eao">
-
-    <div class="container footer-container">
-
-        <div class="footer-logo">
-
-            <img src="imagens/logo_eao.png"
-                 alt="EAO Agropecuária">
-
-        </div>
-
-        <div class="footer-social">
-
-            <a href="https://www.instagram.com/eao.agropecuaria/"
-               target="_blank" rel="noopener noreferrer" aria-label="Instagram">
-
-                <i class="fa-brands fa-instagram"></i>
-
-            </a>
-
-            <a href="https://www.facebook.com/eao.agropecuaria/"
-               target="_blank" rel="noopener noreferrer" aria-label="Facebook">
-
-                <i class="fa-brands fa-facebook-f"></i>
-
-            </a>
-
-            <a href="https://www.youtube.com/channel/UC2bHvuBqR527YN-UnPn_tdQ"
-               target="_blank" rel="noopener noreferrer" aria-label="YouTube">
-
-                <i class="fa-brands fa-youtube"></i>
-
-            </a>
-
-        </div>
-
-        <a href="https://wa.me/5534999649107"
-           target="_blank"
-           class="footer-whatsapp" rel="noopener noreferrer" aria-label="WhatsApp: (34) 99964-9107">
-
-            <i class="fa-brands fa-whatsapp"></i>
-
-            <span>(34) 99964-9107</span>
-
-        </a>
-
-    </div>
-
-</footer>
-
-
+<footer class="footer-eao"><div class="container footer-container">
+  <div class="footer-logo"><img src="imagens/logo_eao.png" alt="EAO Agropecuária"></div>
+  <div class="footer-social">
+    <a href="https://www.instagram.com/eao.agropecuaria/" target="_blank" rel="noopener noreferrer" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
+    <a href="https://www.facebook.com/eao.agropecuaria/" target="_blank" rel="noopener noreferrer" aria-label="Facebook"><i class="fa-brands fa-facebook-f"></i></a>
+    <a href="https://www.youtube.com/channel/UC2bHvuBqR527YN-UnPn_tdQ" target="_blank" rel="noopener noreferrer" aria-label="YouTube"><i class="fa-brands fa-youtube"></i></a>
+  </div>
+  <a class="footer-whatsapp" href="https://wa.me/5534999649107" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp: (34) 99964-9107"><i class="fa-brands fa-whatsapp"></i><span>(34) 99964-9107</span></a>
+</div></footer>
 <script>
-const menuToggle = document.querySelector('.menu-mobile-toggle');
-const menuPrincipal = document.getElementById('menu-principal');
-function fecharMenu() {
-    menuPrincipal.classList.remove('is-open');
-    menuToggle.setAttribute('aria-expanded', 'false');
-    menuToggle.setAttribute('aria-label', 'Abrir menu');
-}
-menuToggle.addEventListener('click', () => {
-    const aberto = menuPrincipal.classList.toggle('is-open');
-    menuToggle.setAttribute('aria-expanded', String(aberto));
-    menuToggle.setAttribute('aria-label', aberto ? 'Fechar menu' : 'Abrir menu');
-});
-menuPrincipal.addEventListener('click', (e) => {
-    if (e.target.closest('a')) fecharMenu();
-});
-document.addEventListener('keydown', (e) => {
-    if (e.key === 'Escape') fecharMenu();
-});
+(() => {
+  const toggle = document.querySelector('.menu-mobile-toggle');
+  const menu = document.getElementById('menu-principal');
+  if (!toggle || !menu) return;
+  const fechar = () => { menu.classList.remove('is-open'); toggle.setAttribute('aria-expanded','false'); toggle.setAttribute('aria-label','Abrir menu'); };
+  toggle.addEventListener('click', () => { const aberto = menu.classList.toggle('is-open'); toggle.setAttribute('aria-expanded',String(aberto)); toggle.setAttribute('aria-label',aberto?'Fechar menu':'Abrir menu'); });
+  menu.addEventListener('click', e => { if(e.target.closest('a')) fechar(); });
+  document.addEventListener('keydown', e => { if(e.key==='Escape') fechar(); });
+})();
 </script>
-</body>
-
-</html>
+</body></html>

@@ -1,0 +1,218 @@
+/* EAO Agropecuaria - leitura automatica da planilha publica a cada abertura.
+   Arquivo: docs/touros_de_central.xlsx; fotos: imagens/tourosdecentral/REGISTRO.jpg
+   SheetJS distribuido separadamente e carregado antes deste script. */
+(() => {
+  'use strict';
+  const URL_PLANILHA = 'docs/touros_de_central.xlsx';
+  const PASTA_FOTOS = 'imagens/tourosdecentral/';
+  const el = (tag, cls, text) => {
+    const x = document.createElement(tag);
+    if (cls) x.className = cls;
+    if (text !== undefined && text !== null) x.textContent = String(text);
+    return x;
+  };
+  const limpo = (v) => v === null || v === undefined ? '' : String(v).trim();
+  const numero = (v) => {
+    if (v === '' || v === null || v === undefined || v === '-') return null;
+    if (typeof v === 'number') return Number.isFinite(v) ? v : null;
+    let s = limpo(v).replace(/\s|%/g, '');
+    if (s.includes(',') && s.includes('.')) s = s.replace(/\./g, '').replace(',', '.');
+    else if (s.includes(',')) s = s.replace(',', '.');
+    const n = Number(s);
+    return Number.isFinite(n) ? n : null;
+  };
+  const formatar = (v, casas = 2) => {
+    const n = numero(v);
+    return n === null ? 'Não informado' : n.toLocaleString('pt-BR', { minimumFractionDigits: casas, maximumFractionDigits: casas });
+  };
+  const separar = (v) => limpo(v) || 'Não informado';
+  const valorPercentual = (v) => {
+    const n = numero(v);
+    return n === null ? 'Não informado' : `TOP ${formatar(n, Number.isInteger(n) ? 0 : 1)}%`;
+  };
+  const get = (ob, chave) => ob[chave] ?? '';
+  const registroValido = (r) => /^[A-Za-z0-9_-]{2,40}$/.test(r);
+
+  function status(mensagem, erro = false) {
+    const box = document.querySelector('#touros-estado');
+    if (box) { box.textContent = mensagem; box.classList.toggle('touros-erro', erro); }
+  }
+  async function carregar() {
+    if (!window.XLSX || typeof window.XLSX.read !== 'function') {
+      throw new Error('Biblioteca de leitura Excel indisponível. Verifique a conexão.');
+    }
+    const resposta = await fetch(URL_PLANILHA, { cache: 'no-store' });
+    if (!resposta.ok) throw new Error(`Não foi possível abrir ${URL_PLANILHA} (HTTP ${resposta.status}).`);
+    const bytes = await resposta.arrayBuffer();
+    const workbook = window.XLSX.read(bytes, { type: 'array', cellDates: false });
+    const aba = workbook.Sheets['Planilha1'] || workbook.Sheets[workbook.SheetNames[0]];
+    if (!aba) throw new Error('A planilha não possui nenhuma aba de dados.');
+    const registros = window.XLSX.utils.sheet_to_json(aba, { defval: '', raw: true });
+    if (!registros.length) throw new Error('A planilha está vazia.');
+    const obrigatorias = ['ABCZ | REGISTRO', 'ABCZ | NOME', 'ABCZ | NASC'];
+    for (const coluna of obrigatorias) {
+      if (!(coluna in registros[0])) throw new Error(`Coluna obrigatória ausente: ${coluna}`);
+    }
+    // Os nomes e seus indicadores vêm da planilha atual. Nada é mantido permanentemente no navegador.
+    const vistos = new Set();
+    const animais = [];
+    for (const registro of registros) {
+      const id = limpo(get(registro, 'ABCZ | REGISTRO')).toUpperCase();
+      if (!registroValido(id) || vistos.has(id)) continue;
+      vistos.add(id);
+      if (['M', 'MACHO'].includes(limpo(get(registro, 'ABCZ | SEXO')).toUpperCase())) animais.push({ id, dados: registro });
+    }
+    if (animais.length > 50) throw new Error('Foram encontrados mais de 50 animais. Revise a planilha.');
+    return animais;
+  }
+  function imagem(animal, classe) {
+    const img = el('img', classe);
+    img.src = `${PASTA_FOTOS}${animal.id}.jpg`;
+    img.alt = `Fotografia de ${separar(get(animal.dados, 'ABCZ | NOME'))}`;
+    img.loading = 'lazy';
+    img.addEventListener('error', () => {
+      const aviso = el('div', 'touros-sem-foto', 'Fotografia não disponível');
+      img.replaceWith(aviso);
+    }, { once: true });
+    return img;
+  }
+  function detalheUrl(id) { return `ficha-touro.html?registro=${encodeURIComponent(id)}`; }
+  function campoPai(label, valor) {
+    const linha = el('div', 'touros-campo');
+    const titulo = el('dt', '', label);
+    const conteudo = el('dd', '', separar(valor));
+    linha.append(titulo, conteudo);
+    return linha;
+  }
+  function indicador(label, valor, top) {
+    const card = el('div', 'touros-indicador');
+    card.append(el('span', 'touros-indicador-rotulo', label), el('strong', 'touros-indicador-numero', formatar(valor)));
+    if (top !== undefined) card.append(el('small', '', valorPercentual(top)));
+    return card;
+  }
+  function construirCard(animal) {
+    const ob = animal.dados;
+    const card = el('article', 'touros-card');
+    const linkFoto = el('a', 'touros-foto-link');
+    linkFoto.href = detalheUrl(animal.id);
+    linkFoto.append(imagem(animal, 'touros-foto'));
+    const corpo = el('div', 'touros-card-corpo');
+    corpo.append(el('span', 'touros-registro', animal.id), el('h2', '', separar(get(ob, 'ABCZ | NOME'))));
+    corpo.append(el('p', 'touros-pequeno', `Nascimento: ${separar(get(ob, 'ABCZ | NASC'))}`));
+    const indicadores = el('div', 'touros-indicadores touros-indicadores-card');
+    indicadores.append(
+      indicador('MGTe', get(ob, 'ANCP | MGTe'), get(ob, 'ANCP | TOP_MGTe')),
+      indicador('IQG', get(ob, 'GENEPLUS | IQGg'), get(ob, 'GENEPLUS | Pt IQGg Básico')),
+      indicador('iABCZ', get(ob, 'ABCZ | iABCZg'), get(ob, 'ABCZ | P %'))
+    );
+    corpo.append(indicadores);
+    const botao = el('a', 'touros-botao', 'VER FICHA COMPLETA');
+    botao.href = detalheUrl(animal.id);
+    corpo.append(botao);
+    card.append(linkFoto, corpo);
+    return card;
+  }
+  function ordenar(animais, criterio) {
+    const list = [...animais];
+    const indicadores = { mgte: 'ANCP | MGTe', iqg: 'GENEPLUS | IQGg', iabcz: 'ABCZ | iABCZg' };
+    if (indicadores[criterio]) list.sort((a, b) => (numero(get(b.dados, indicadores[criterio])) ?? -Infinity) - (numero(get(a.dados, indicadores[criterio])) ?? -Infinity));
+    else list.sort((a, b) => separar(get(a.dados, 'ABCZ | NOME')).localeCompare(separar(get(b.dados, 'ABCZ | NOME')), 'pt-BR'));
+    return list;
+  }
+  function montarCatalogo(animais) {
+    const grade = document.querySelector('#touros-grade');
+    const campoPesquisa = document.querySelector('#touros-busca');
+    const campoOrdenacao = document.querySelector('#touros-ordenacao');
+    const contagem = document.querySelector('#touros-contagem');
+    if (!grade || !campoPesquisa || !campoOrdenacao) return;
+    function renderizar() {
+      const termo = campoPesquisa.value.trim().toLocaleLowerCase('pt-BR');
+      const lista = ordenar(animais.filter(a => `${get(a.dados, 'ABCZ | NOME')} ${a.id} ${get(a.dados, 'GENEPLUS | Central(is)')}`.toLocaleLowerCase('pt-BR').includes(termo)), campoOrdenacao.value);
+      grade.replaceChildren(...lista.map(construirCard));
+      if (!lista.length) grade.append(el('p', 'touros-vazio', 'Nenhum reprodutor corresponde à pesquisa.'));
+      if (contagem) contagem.textContent = `${lista.length} de ${animais.length} reprodutores`;
+    }
+    campoPesquisa.addEventListener('input', renderizar);
+    campoOrdenacao.addEventListener('change', renderizar);
+    renderizar();
+    status('Catálogo atualizado com a planilha publicada.');
+  }
+  function secaoTitulo(pai, titulo) {
+    const secao = el('section', 'touros-ficha-bloco');
+    secao.append(el('h2', '', titulo));
+    pai.append(secao);
+    return secao;
+  }
+  function tabelaDep(pai, programa, ob, configuracoes) {
+    const secao = secaoTitulo(pai, `Avaliações ${programa}`);
+    const area = el('div', 'touros-tabela-wrap');
+    const tabela = el('table', 'touros-tabela');
+    const cab = el('thead');const linhaCab = el('tr');
+    ['Características', 'Valor', 'AC', 'TOP %', ...(programa === 'PMGZ' ? ['DECA'] : [])].forEach(h => linhaCab.append(el('th', '', h)));
+    cab.append(linhaCab); tabela.append(cab);
+    const body = el('tbody');
+    let quant = 0;
+    for (const cfg of configuracoes) {
+      const [sigla, valor, ac, top, deca] = cfg;
+      const raw = get(ob, valor);
+      if (limpo(raw) === '' || raw === null) continue;
+      const linha = el('tr');
+      [sigla, formatar(raw), ac ? formatar(get(ob, ac),0) : '—', top ? valorPercentual(get(ob, top)) : '—', ...(programa === 'PMGZ' ? [separar(get(ob, deca))] : [])].forEach(v => linha.append(el('td', '', v)));
+      body.append(linha);quant++;
+    }
+    tabela.append(body);area.append(tabela);secao.append(area);
+    if (!quant) secao.append(el('p', '', 'Sem dados disponíveis neste programa.'));
+  }
+  function configuracoesABCZ() {
+    return ['PN-ED','PD-ED','PA-ED','PS-ED','PM-EM','IPP','STAY','PE-365','PSN','AOL','ACAB','MAR','E','P','M'].map(k => [k, `ABCZ | ${k}`, `ABCZ | AC % - ${k}`, `ABCZ | P % - ${k}`, `ABCZ | DECA - ${k}`]);
+  }
+  function configuracoesANCP() {
+    return ['D3P','DIPP','DPE365','DPE450','DIPM','DPG','DPN','MFPP','DFPP','DSTAY','DSTAY54','MP120','MP210','MTP210','DP120','DP210','DP365','DP450','DPA','DPAC','DCAR','DIMS','DGPR','DAOL','DACAB','DMAR','DMAC','DES','DPS','DMS','DFRAME','MGTe_CR','MGTe_RE','MGTe_CO','MGTe_F1'].map(k => [k,`ANCP | ${k}`,`ANCP | ACC_${k}`,`ANCP | TOP_${k}`]);
+  }
+  function configuracoesGeneplus() {
+    return ['PN','P120','TMM - P120','PD','TMD - PD','PS','GPD','CFD','CFS','HP/STAY','PES','IPP','PP30','RD','AOL','EGS','MAR','CAR'].map(k => [k,`GENEPLUS | ${k}`,`GENEPLUS | Acc - ${k}`,`GENEPLUS | Pt - ${k}`]);
+  }
+  function montarFicha(animais) {
+    const destino = document.querySelector('#touros-ficha-conteudo');
+    if (!destino) return;
+    const registro = limpo(new URLSearchParams(location.search).get('registro')).toUpperCase();
+    if (!registroValido(registro)) throw new Error('Registro inválido ou não informado.');
+    const animal = animais.find(a => a.id === registro);
+    if (!animal) throw new Error('Este registro não consta da planilha atual.');
+    const ob = animal.dados;
+    document.title = `${separar(get(ob, 'ABCZ | NOME'))} | Touros de Central EAO`;
+    const inicial = el('section', 'touros-ficha-topo');
+    const foto = el('div', 'touros-ficha-foto');foto.append(imagem(animal, 'touros-foto'));
+    const corpo = el('div');
+    corpo.append(el('span', 'touros-registro', animal.id),el('h1', '', separar(get(ob, 'ABCZ | NOME'))));
+    const descricao = el('dl', 'touros-dados-basicos');
+    [['Registro',animal.id],['Nascimento',get(ob,'ABCZ | NASC')],['Raça',get(ob,'ANCP | Raça')],['Central',get(ob,'GENEPLUS | Central(is)')]].forEach(([k,v])=>descricao.append(campoPai(k,v)));
+    corpo.append(descricao);
+    const ind = el('div', 'touros-indicadores');
+    ind.append(indicador('MGTe',get(ob,'ANCP | MGTe'),get(ob,'ANCP | TOP_MGTe')),
+      indicador('IQG',get(ob,'GENEPLUS | IQGg'),get(ob,'GENEPLUS | Pt IQGg Básico')),
+      indicador('iABCZ',get(ob,'ABCZ | iABCZg'),get(ob,'ABCZ | P %')));
+    corpo.append(ind);
+    inicial.append(foto,corpo);destino.append(inicial);
+    const genealogia = secaoTitulo(destino, 'Genealogia');
+    const arvore = el('dl', 'touros-genealogia');
+    [['Pai','ABCZ | PAI'],['Mãe','ABCZ | MÃE'],['Avô paterno','ABCZ | AVÔ PATERNO'],['Avó paterna','ABCZ | AVÓ PATERNA'],['Avô materno','ABCZ | AVÔ MATERNO'],['Avó materna','ABCZ | AVÓ MATERNA']].forEach(([nome,chave]) => arvore.append(campoPai(nome, get(ob,chave))));
+    genealogia.append(arvore);
+    tabelaDep(destino,'PMGZ',ob,configuracoesABCZ());
+    tabelaDep(destino,'ANCP',ob,configuracoesANCP());
+    tabelaDep(destino,'Geneplus',ob,configuracoesGeneplus());
+    status('Ficha atualizada com a planilha publicada.');
+  }
+  document.addEventListener('DOMContentLoaded', async () => {
+    if (!document.querySelector('#touros-grade') && !document.querySelector('#touros-ficha-conteudo')) return;
+    status('Carregando planilha de reprodutores...');
+    try {
+      const animais = await carregar();
+      if (document.querySelector('#touros-grade')) montarCatalogo(animais);
+      if (document.querySelector('#touros-ficha-conteudo')) montarFicha(animais);
+    } catch (erro) {
+      console.error('EAO Touros:',erro);
+      status(`Não foi possível carregar os dados: ${erro.message}`,true);
+    }
+  });
+})();
