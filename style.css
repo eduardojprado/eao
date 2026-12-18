@@ -1757,3 +1757,46 @@ main [id] {
 @media (max-width: 850px) { .touros-deps-grade { grid-template-columns: repeat(3,minmax(0,1fr)); } }
 @media (max-width: 600px) { .touros-deps-grade { grid-template-columns: repeat(2,minmax(0,1fr)); } }
 @media (max-width: 360px) { .touros-deps-grade { grid-template-columns: 1fr; } }
+
+/* Genealogia compacta: conexoes continuas entre as tres geracoes */
+.touros-ficha-bloco:has(.touros-genealogia-visual) { padding-top: 18px; padding-bottom: 17px; }
+.touros-ficha-bloco:has(.touros-genealogia-visual) > h2 { margin-bottom: 8px; }
+.touros-genealogia-visual {
+  --arvore-linha: #9fb9d0;
+  grid-template-columns: 1.08fr 1fr 1fr;
+  gap: 24px;
+  padding: 4px 2px;
+  align-items: center;
+  overflow: visible;
+}
+.touros-geracao { gap: 8px; }
+.touros-geracao-avos { grid-template-rows: repeat(4, 84px); }
+.touros-geracao-pais { grid-template-rows: repeat(2, 84px); gap: 100px; }
+.touros-geracao-animal { grid-template-rows: 84px; }
+.touros-no-genealogia { height: 84px; min-height: 84px; }
+/* Tronco entre o reprodutor e os pais */
+.touros-geracao-pais::before {
+  content: ''; position: absolute; left: -12px; top: 42px; bottom: 42px;
+  border-left: 2px solid var(--arvore-linha);
+}
+/* Troncos de cada par de avos */
+.touros-geracao-avos::before, .touros-geracao-avos::after {
+  content: ''; position: absolute; left: -12px; height: 92px;
+  border-left: 2px solid var(--arvore-linha);
+}
+.touros-geracao-avos::before { top: 42px; }
+.touros-geracao-avos::after { bottom: 42px; }
+.touros-geracao:not(:first-child) .touros-no-genealogia::before {
+  left: -24px; width: 24px; border-top: 2px solid var(--arvore-linha);
+}
+.touros-geracao-animal .touros-no-genealogia::after {
+  content: ''; position: absolute; right: -24px; width: 24px; top: 50%;
+  border-top: 2px solid var(--arvore-linha);
+}
+@media (max-width: 760px) {
+  .touros-genealogia-visual { grid-template-columns: 1fr; gap: 12px; padding: 4px 0; }
+  .touros-geracao-pais { grid-template-columns: repeat(2,minmax(0,1fr)); grid-template-rows: 84px; gap: 8px; }
+  .touros-geracao-avos { grid-template-columns: repeat(2,minmax(0,1fr)); grid-template-rows: repeat(2,84px); gap: 8px; }
+  .touros-geracao-pais::before, .touros-geracao-avos::before,
+  .touros-geracao-avos::after, .touros-geracao-animal .touros-no-genealogia::after { display: none; }
+}
