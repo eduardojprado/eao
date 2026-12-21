@@ -227,29 +227,86 @@
     card.append(linkFoto, corpo);
     return card;
   }
-  function ordenar(animais, criterio) {
+  const FILTROS_TECNICOS = {
+    fertilidade: { nome: 'Fertilidade / Precocidade Sexual', campos: {
+      mgte: ['D3P','DIPP','DSTAY','DPE365','DPE450'],
+      iqg: ['IPP','HP/STAY','PES'],
+      iabcz: ['STAY','IPP','PE-365'] } },
+    materna: { nome: 'Habilidade Materna', campos: {
+      mgte: ['MP120','MP210'], iqg: ['TMM - P120','TMD - PD'], iabcz: ['PM-EM'] } },
+    crescimento: { nome: 'Crescimento', campos: {
+      mgte: ['DP210','DP450'], iqg: ['PD','PS'], iabcz: ['PA-ED','PS-ED'] } }
+  };
+  const PREFIXO = {mgte:'ANCP | ', iqg:'GENEPLUS | ', iabcz:'ABCZ | '};
+  function ordenar(animais, criterio, campoTecnico) {
     const list = [...animais];
-    const indicadores = { mgte: 'ANCP | MGTe', iqg: 'GENEPLUS | IQGg', iabcz: 'ABCZ | iABCZg' };
-    if (indicadores[criterio]) list.sort((a, b) => (numero(get(b.dados, indicadores[criterio])) ?? -Infinity) - (numero(get(a.dados, indicadores[criterio])) ?? -Infinity));
-    else list.sort((a, b) => separar(get(a.dados, 'ABCZ | NOME')).localeCompare(separar(get(b.dados, 'ABCZ | NOME')), 'pt-BR'));
+    const principal = {mgte:'ANCP | MGTe',iqg:'GENEPLUS | IQGg',iabcz:'ABCZ | iABCZg'};
+    const chave = campoTecnico ? PREFIXO[criterio] + campoTecnico : principal[criterio];
+    if (chave) list.sort((a,b) => {
+      const va=numero(get(a.dados,chave)), vb=numero(get(b.dados,chave));
+      if (va === null && vb === null) return 0;
+      if (va === null) return 1;
+      if (vb === null) return -1;
+      return vb-va;
+    });
+    else list.sort((a,b) => separar(get(a.dados,'ABCZ | NOME')).localeCompare(separar(get(b.dados,'ABCZ | NOME')),'pt-BR'));
     return list;
   }
   function montarCatalogo(animais) {
-    const grade = document.querySelector('#touros-grade');
-    const campoPesquisa = document.querySelector('#touros-busca');
-    const campoOrdenacao = document.querySelector('#touros-ordenacao');
-    const contagem = document.querySelector('#touros-contagem');
-    if (!grade || !campoPesquisa || !campoOrdenacao) return;
-    function renderizar() {
-      const termo = campoPesquisa.value.trim().toLocaleLowerCase('pt-BR');
-      const lista = ordenar(animais.filter(a => `${get(a.dados, 'ABCZ | NOME')} ${a.id} ${get(a.dados, 'GENEPLUS | Central(is)')}`.toLocaleLowerCase('pt-BR').includes(termo)), campoOrdenacao.value);
+    const grade=document.querySelector('#touros-grade');
+    const busca=document.querySelector('#touros-busca');
+    const seletor=document.querySelector('#touros-ordenacao');
+    const contagem=document.querySelector('#touros-contagem');
+    if (!grade || !busca || !seletor) return;
+    const caixa=seletor.parentElement;
+    const painel=el('div','touros-filtros-novos');
+    const barra=el('div','touros-ordenacao-icones');
+    const opcoes=[['nome','Ordem alfabética','imagens/ordemalfabetica.png'],['mgte','ANCP','imagens/logo_ancp.png'],['iqg','Geneplus','imagens/logo_geneplus.png'],['iabcz','PMGZ','imagens/logo_pmgz.png']];
+    let programa=['mgte','iqg','iabcz'].includes(seletor.value)?seletor.value:'nome';
+    let categoria=''; let caracteristica='';
+    const botoes=new Map();
+    opcoes.forEach(([id,nome,src])=>{
+      const botao=el('button','touros-ordem-icone');botao.type='button';botao.title=nome;botao.setAttribute('aria-label',nome);
+      const imagem=el('img');imagem.src=src;imagem.alt=nome;
+      imagem.addEventListener('error',()=>{imagem.replaceWith(el('span','',nome));},{once:true});
+      botao.append(imagem);botao.addEventListener('click',()=>{programa=id;categoria='';caracteristica='';atualizar();});
+      botoes.set(id,botao);barra.append(botao);
+    });
+    const titulo=el('span','touros-ordenacao-titulo','Ordenar por');
+    const grupo=el('div','touros-filtros-categorias');
+    const escolha=el('div','touros-filtro-escolha');
+    const aviso=el('p','touros-filtros-aviso');
+    Object.entries(FILTROS_TECNICOS).forEach(([id,config])=>{
+      const botao=el('button','touros-filtro-categoria',config.nome);botao.type='button';
+      botao.addEventListener('click',()=>{if(programa==='nome')return;categoria=categoria===id?'':id;caracteristica='';atualizar();});
+      botao.dataset.categoria=id;grupo.append(botao);
+    });
+    painel.append(titulo,barra,grupo,escolha,aviso);
+    caixa.append(painel);
+    seletor.hidden=true;
+    const label=caixa.querySelector('label[for="touros-ordenacao"]');if(label)label.hidden=true;
+    function renderizar(){
+      const termo=busca.value.trim().toLocaleLowerCase('pt-BR');
+      const lista=ordenar(animais.filter(a=>`${get(a.dados,'ABCZ | NOME')} ${a.id} ${get(a.dados,'CENTRAL')} ${get(a.dados,'GENEPLUS | Central(is)')}`.toLocaleLowerCase('pt-BR').includes(termo)),programa,caracteristica);
       grade.replaceChildren(...lista.map(construirCard));
-      if (!lista.length) grade.append(el('p', 'touros-vazio', 'Nenhum reprodutor corresponde à pesquisa.'));
-      if (contagem) contagem.textContent = `${lista.length} de ${animais.length} reprodutores`;
+      if(!lista.length)grade.append(el('p','touros-vazio','Nenhum reprodutor corresponde à pesquisa.'));
+      if(contagem)contagem.textContent=`${lista.length} de ${animais.length} reprodutores`;
     }
-    campoPesquisa.addEventListener('input', renderizar);
-    campoOrdenacao.addEventListener('change', renderizar);
-    renderizar();
+    function atualizar(){
+      botoes.forEach((b,id)=>{b.classList.toggle('ativo',id===programa);b.setAttribute('aria-pressed',String(id===programa));});
+      grupo.querySelectorAll('button').forEach(b=>{b.disabled=programa==='nome';b.classList.toggle('ativo',b.dataset.categoria===categoria);});
+      escolha.replaceChildren();
+      if(categoria && programa!=='nome'){
+        const campos=FILTROS_TECNICOS[categoria].campos[programa];
+        escolha.append(el('strong','',`Ordenar por ${FILTROS_TECNICOS[categoria].nome}:`));
+        campos.forEach(c=>{const botao=el('button','touros-filtro-caracteristica',c);botao.type='button';botao.classList.toggle('ativo',c===caracteristica);botao.addEventListener('click',()=>{caracteristica=c===caracteristica?'':c;atualizar();});escolha.append(botao);});
+      }
+      aviso.textContent=programa==='nome'?'Selecione ANCP, Geneplus ou PMGZ para habilitar os filtros técnicos.':categoria?'Os animais são ordenados pelo valor da característica selecionada.':'Selecione um filtro técnico para refinar a ordenação.';
+      seletor.value=programa==='nome'?'nome':programa;
+      renderizar();
+    }
+    busca.addEventListener('input',renderizar);
+    atualizar();
     status('Catálogo atualizado com a planilha publicada.');
   }
   function secaoTitulo(pai, titulo) {
