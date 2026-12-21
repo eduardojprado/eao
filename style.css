@@ -2118,3 +2118,15 @@ main [id] {
 
 /* Data da avaliação: uma nota por programa, abaixo da última linha de DEPs */
 .touros-ficha .touros-data-avaliacao{margin:13px 0 0;padding:0 0 0 2px;font:700 12px/1.5 'Open Sans',sans-serif;color:#0b2545;}
+
+/* Agronegocio / Madeira: segunda foto (Teca), sem alterar desktop. */
+@media (max-width: 768px) {
+  #madeira > .container > img[src="imagens/madeira1.jpg"] {
+    display: block;
+    width: 100%;
+    max-width: 500px;
+    height: auto;
+    margin: 0 auto 18px;
+    object-fit: contain;
+  }
+}
