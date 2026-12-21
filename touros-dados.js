@@ -246,11 +246,11 @@
     }
     if (sigla === 'iABCZ') return [
       ['Valor', 'ABCZ | iABCZg', 'numero'],
-      ['AC', '', 'inteiro'],
+      ['AC%', '', 'inteiro'],
       ['DECA', 'ABCZ | DECA', 'texto'],
       ['P%', 'ABCZ | P %', 'percentual']];
     return [['Valor', `ABCZ | ${sigla}`, 'numero'],
-      ['AC', `ABCZ | AC % - ${sigla}`, 'inteiro'],
+      ['AC%', `ABCZ | AC % - ${sigla}`, 'inteiro'],
       ['DECA', `ABCZ | DECA - ${sigla}`, 'texto'],
       ['P%', `ABCZ | P % - ${sigla}`, 'percentual']];
   }
@@ -267,11 +267,15 @@
     const n = numero(get(ob, chave));
     return n !== null && n >= 0 && n <= 2;
   }
+  function destacarDeca(ob, chave) {
+    const valor = numero(get(ob, chave));
+    return valor !== null && Number.isFinite(valor) && valor >= 1 && valor <= 2;
+  }
   function indicadoresPrincipais(ob) {
     const grade = el('div', 'touros-indicadores');
     const dados = [
-      ['MGTe', 'ANCP | MGTe', [['TOP MGTe', 'ANCP | TOP_MGTe', 'percentual']]],
-      ['IQG', 'GENEPLUS | IQGg', [['Pt', 'GENEPLUS | Pt IQGg Básico', 'percentual']]],
+      ['MGTe', 'ANCP | MGTe', [['ACC', 'ANCP | ACC_MGTe', 'inteiro'], ['TOP', 'ANCP | TOP_MGTe', 'percentual']]],
+      ['IQG', 'GENEPLUS | IQGg', [['TOP', 'GENEPLUS | Pt IQGg Básico', 'percentual'], ['Classe', 'GENEPLUS | Classe IQGg', 'texto']]],
       ['iABCZ', 'ABCZ | iABCZg', [['DECA', 'ABCZ | DECA', 'texto'], ['P%', 'ABCZ | P %', 'percentual'], ['F%', 'ABCZ | F %', 'percentual']]]
     ];
     dados.forEach(([rotulo, chave, complementos]) => {
@@ -280,7 +284,7 @@
         const linha = el('small', 'touros-indicador-detalhe');
         linha.append(el('span', '', titulo + ': '));
         const valor = el('span', '', exibirCampo(ob, coluna, tipo));
-        if (tipo === 'percentual' && destacarPercentual(ob, coluna)) valor.classList.add('touros-percentual-destaque');
+        if ((tipo === 'percentual' && destacarPercentual(ob, coluna)) || (titulo === 'DECA' && destacarDeca(ob, coluna))) valor.classList.add('touros-percentual-destaque');
         linha.append(valor); cartao.append(linha);
       });
       grade.append(cartao);
@@ -322,7 +326,7 @@
               coluna.append(el('strong', '', sigla));
               camposAvaliacao(programa, sigla).forEach(([rotulo, chave, tipo]) => {
                 const celula = el('span', '', exibirCampo(ob, chave, tipo));
-                if (tipo === 'percentual' && destacarPercentual(ob, chave)) celula.classList.add('touros-percentual-destaque');
+                if ((tipo === 'percentual' && destacarPercentual(ob, chave)) || (rotulo === 'DECA' && destacarDeca(ob, chave))) celula.classList.add('touros-percentual-destaque');
                 coluna.append(celula);
               });
               tabela.append(coluna);
@@ -459,7 +463,7 @@
         cartao.append(el('h3', 'touros-dep-nome', sigla));
         camposAvaliacao(codigo, sigla).forEach(([rotulo, chave, tipo]) => {
           const celula = el('span', 'touros-dep-valor', exibirCampo(ob, chave, tipo));
-          if (tipo === 'percentual' && destacarPercentual(ob, chave)) celula.classList.add('touros-dep-top-destaque');
+          if ((tipo === 'percentual' && destacarPercentual(ob, chave)) || (rotulo === 'DECA' && destacarDeca(ob, chave))) celula.classList.add('touros-dep-top-destaque');
           cartao.append(celula);
         });
         grade.append(cartao);
