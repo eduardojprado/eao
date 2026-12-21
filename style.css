@@ -2088,3 +2088,5 @@ main [id] {
 .touros-imprimir{border:0;border-radius:7px;background:#14528b;color:white;font-weight:700;padding:12px 18px;cursor:pointer;font:inherit;font-weight:700}
 .touros-imprimir:hover,.touros-imprimir:focus-visible{background:#0c3154}
 @media(max-width:600px){.touros-cabecalho-acoes{align-items:stretch}.touros-imprimir{font-size:13px}}
+
+.touros-cabecalho-catalogo{width:100%!important;display:flex!important;justify-content:space-between!important;align-items:center!important}.touros-cabecalho-catalogo .touros-imprimir{margin-left:auto!important}
