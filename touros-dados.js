@@ -172,7 +172,16 @@
       const achado=candidatos.find(([chave])=>new RegExp('\\b'+tipo+'\\b').test(normalizar(chave)));
       return achado ? separar(achado[1]) : '';
     });
-    return campos.filter(x=>x && x!=='-').join(' ');
+    const [serie, rgd, rgn] = campos.map(v => String(v || '').trim());
+    const partes = [];
+    if (rgd && rgd !== '-') {
+      // O RGD pode vir completo (ex.: REMC 3462), incluindo a SERIE.
+      // Nessa situacao, nao repetir a SERIE antes dele.
+      const rgdCompleto = serie && rgd.toUpperCase().startsWith(serie.toUpperCase() + ' ');
+      partes.push(rgdCompleto ? rgd : [serie, rgd].filter(Boolean).join(' '));
+    } else if (serie && serie !== '-') partes.push(serie);
+    if (rgn && rgn !== '-' && !partes.some(p => p.toUpperCase() === rgn.toUpperCase())) partes.push(rgn);
+    return partes.join(' | ');
   }
   function caixaGenealogia(nome, rotulo, registro) {
     const caixa = el('div','touros-no-genealogia');
