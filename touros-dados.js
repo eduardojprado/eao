@@ -396,7 +396,40 @@
     const descricao = el('dl', 'touros-dados-basicos');
     [['Registro',animal.id],['Nascimento',get(ob,'ABCZ | NASC')],['Raça',get(ob,'ANCP | Raça')],['Central',get(ob,'CENTRAL')]].forEach(([k,v])=>descricao.append(campoPai(k,v)));
     corpo.append(descricao);
-    // Reservado para CENTRAL e LINK CENTRAL. Não exibir ligação enquanto as colunas estiverem vazias.
+    // Central e link sao lidos diretamente da planilha, sem cadastro manual.
+    const central = limpo(get(ob, 'CENTRAL'));
+    const linkCentral = limpo(get(ob, 'LINK CENTRAL'));
+    if (central || linkCentral) {
+      const faixa = el('div', 'touros-central-faixa');
+      if (central) {
+        const logo = el('img', 'touros-central-logo');
+        logo.alt = `Logo ${central}`;
+        logo.loading = 'lazy';
+        const base = central.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[^a-z0-9_-]/g, '');
+        const tentativas = [...new Set([`imagens/logo_${base}.png`, `imagens/${base}.png`, `imagens/logo_${base}.jpg`, `imagens/${base}.jpg`, `imagens/${central}.png`])];
+        let pos = 0;
+        logo.addEventListener('error', () => {
+          pos++;
+          if (pos < tentativas.length) logo.src = tentativas[pos];
+          else logo.replaceWith(el('strong', 'touros-central-nome', central));
+        });
+        logo.src = tentativas[0];
+        faixa.append(logo);
+      }
+      if (linkCentral) {
+        try {
+          const url = new URL(linkCentral);
+          if (url.protocol === 'https:' || url.protocol === 'http:') {
+            const link = el('a', 'touros-central-link', 'VER NA CENTRAL');
+            link.href = url.href;
+            link.target = '_blank';
+            link.rel = 'noopener noreferrer';
+            faixa.append(link);
+          }
+        } catch (_) { /* URL invalida: nao criar link */ }
+      }
+      corpo.append(faixa);
+    }
     const ind = el('div', 'touros-indicadores');
     ind.append(indicador('MGTe',get(ob,'ANCP | MGTe'),get(ob,'ANCP | TOP_MGTe')),
       indicador('IQG',get(ob,'GENEPLUS | IQGg'),get(ob,'GENEPLUS | Pt IQGg Básico')),
