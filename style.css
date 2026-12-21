@@ -2090,3 +2090,9 @@ main [id] {
 @media(max-width:600px){.touros-cabecalho-acoes{align-items:stretch}.touros-imprimir{font-size:13px}}
 
 .touros-cabecalho-catalogo{width:100%!important;display:flex!important;justify-content:space-between!important;align-items:center!important}.touros-cabecalho-catalogo .touros-imprimir{margin-left:auto!important}
+
+/* Cabecalho do catalogo: titulo a esquerda, impressao na borda direita */
+.touros-catalogo .touros-cabecalho-catalogo{display:flex!important;align-items:flex-start!important;justify-content:space-between!important;width:100%!important;max-width:none!important;gap:20px;margin-bottom:18px}
+.touros-catalogo .touros-cabecalho-catalogo .touros-intro{margin:0;max-width:none;flex:1;min-width:0}
+.touros-catalogo .touros-cabecalho-catalogo .touros-imprimir{margin-left:auto!important;flex-shrink:0}
+@media(max-width:600px){.touros-catalogo .touros-cabecalho-catalogo{flex-wrap:wrap}.touros-catalogo .touros-cabecalho-catalogo .touros-imprimir{margin-left:auto!important}}
