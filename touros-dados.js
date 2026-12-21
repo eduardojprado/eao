@@ -385,12 +385,49 @@
     else list.sort((a,b) => separar(get(a.dados,'ABCZ | NOME')).localeCompare(separar(get(b.dados,'ABCZ | NOME')),'pt-BR'));
     return list;
   }
+
+  // Geracao de PDF via impressao do navegador (Salvar como PDF).
+  // O conteudo e montado a partir dos mesmos elementos e dados exibidos na tela.
+  function abrirImpressao(tipo, elementos) {
+    if (!elementos.length) { window.alert('Nenhum animal para imprimir.'); return; }
+    const janela = window.open('', '_blank');
+    if (!janela) { window.alert('Permita janelas pop-up para imprimir o PDF.'); return; }
+    const titulo = tipo === 'catalogo' ? 'TOUROS DE CENTRAL' : 'FICHA DE AVALIAÇÃO GENÉTICA INDIVIDUAL';
+    const origem = new URL('.', location.href).href;
+    const folhas = tipo === 'catalogo'
+      ? Array.from({length: Math.ceil(elementos.length / 4)}, (_, i) => elementos.slice(i*4, i*4+4))
+      : [elementos];
+    const paginas = folhas.map(grupo => {
+      const cards = grupo.map(node => {
+        const clone = node.cloneNode(true);
+        clone.querySelectorAll('button, .touros-botao, .touros-voltar-topo, .touros-imprimir, .touros-ver-ficha').forEach(n => n.remove());
+        return clone.outerHTML;
+      }).join('');
+      return `<section class="folha"><header class="cab"><img src="${origem}imagens/logo.png" alt="EAO" onerror="this.style.display='none'"><h1>${titulo}</h1></header><div class="conteudo ${tipo}">${cards}</div></section>`;
+    }).join('');
+    const css = `@page{size:A4 portrait;margin:10mm}*{box-sizing:border-box}html,body{margin:0;padding:0;color:#08294c;font-family:Arial,sans-serif;-webkit-print-color-adjust:exact;print-color-adjust:exact}.folha{height:277mm;page-break-after:always;break-after:page;overflow:hidden}.folha:last-child{page-break-after:auto;break-after:auto}.cab{height:20mm;display:flex;align-items:center;gap:10mm;border-bottom:1px solid #cbd9e7;margin-bottom:4mm}.cab img{width:28mm;max-height:16mm;object-fit:contain}.cab h1{font-size:17pt;margin:0;color:#092b4d}.conteudo.catalogo{height:249mm;display:grid;grid-template-columns:1fr 1fr;grid-template-rows:1fr 1fr;gap:3mm}.conteudo.catalogo>.touros-card{height:100%;overflow:hidden;min-width:0;border:1px solid #d2e0ee;border-radius:3mm;display:flex;flex-direction:column}.catalogo .touros-card img.touros-foto{width:100%;height:54mm;object-fit:cover}.catalogo .touros-card :is(h2,h3){font-size:11pt;margin:2mm 0}.catalogo .touros-card p{margin:1mm 0;font-size:8pt}.catalogo .touros-card :is(.touros-indicadores,.touros-logos){display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1mm}.catalogo .touros-card .touros-indicadores>*{background:#eef4fb;padding:1mm;text-align:center;font-size:8pt;min-width:0}.catalogo .touros-card .touros-logos img{max-width:100%;height:10mm;object-fit:contain}.catalogo .touros-card .touros-genealogia-resumo{font-size:8pt}.conteudo.ficha{height:249mm;overflow:hidden}.ficha>.touros-ficha-topo{display:grid;grid-template-columns:38% 1fr;gap:4mm}.ficha .touros-ficha-foto img{width:100%;height:50mm;object-fit:cover}.ficha h1{font-size:17pt;margin:1mm 0}.ficha h2{font-size:11pt;margin:2mm 0}.ficha :is(p,dt,dd,span,small){font-size:8pt}.ficha .touros-dados-basicos{display:grid;grid-template-columns:1fr 1fr;gap:2mm}.ficha .touros-indicadores,.ficha .touros-logos{display:grid;grid-template-columns:repeat(3,1fr);gap:1mm}.ficha .touros-logos img{height:10mm;max-width:100%;object-fit:contain}.ficha .touros-arvore{max-height:40mm;overflow:hidden}.ficha .touros-deps-grade{display:grid!important;grid-template-columns:40px repeat(10,minmax(0,1fr))!important;gap:1px!important;width:100%!important;min-width:0!important}.ficha .touros-deps-grade>*{min-width:0!important;padding:1px!important;font-size:6pt!important}.ficha .touros-deps-grade :is(span,h3){font-size:6pt!important}.touros-percentual-destaque,.touros-dep-top-destaque,.touros-dep-deca-destaque{background:#fff1ac!important}.ficha section{margin:1mm 0!important;padding:1mm!important}.ficha .touros-deps-linha-grupo{overflow:visible!important}`;
+    janela.document.open();
+    janela.document.write(`<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><base href="${origem}"><title>${titulo}</title><link rel="stylesheet" href="${origem}style.css"><style>${css}</style></head><body>${paginas}<script>window.addEventListener('load',()=>{Promise.all(Array.from(document.images).map(i=>i.complete?Promise.resolve():new Promise(r=>{i.onload=r;i.onerror=r}))).then(()=>setTimeout(()=>window.print(),450))});<\/script></body></html>`);
+    janela.document.close();
+  }
+  function botaoImprimir(rotulo, acao) {
+    const b=el('button','touros-imprimir',rotulo);b.type='button';b.addEventListener('click',acao);return b;
+  }
+  function inserirBotaoCatalogo(grade) {
+    const titulo=Array.from(document.querySelectorAll('h1,h2')).find(h=>h.textContent.trim().toLocaleLowerCase('pt-BR')==='catálogo de reprodutores');
+    if (!titulo || document.querySelector('#touros-imprimir-catalogo')) return;
+    const faixa=el('div','touros-cabecalho-acoes');titulo.parentNode.insertBefore(faixa,titulo);faixa.append(titulo);
+    const b=botaoImprimir('IMPRIMIR CATÁLOGO',()=>abrirImpressao('catalogo',Array.from(grade.children).filter(n=>n.classList.contains('touros-card'))));
+    b.id='touros-imprimir-catalogo';faixa.append(b);
+  }
+
   function montarCatalogo(animais) {
     const grade=document.querySelector('#touros-grade');
     const busca=document.querySelector('#touros-busca');
     const seletor=document.querySelector('#touros-ordenacao');
     const contagem=document.querySelector('#touros-contagem');
     if (!grade || !busca || !seletor) return;
+    inserirBotaoCatalogo(grade);
     const caixa=seletor.closest('.touros-filtros');
     const labelOrdenacao=seletor.closest('label');
     const painel=el('div','touros-filtros-novos');
@@ -511,7 +548,9 @@
     document.querySelectorAll('.touros-migalhas').forEach(n => n.remove());
     const voltar = el('a', 'touros-voltar-topo', '← VOLTAR AO CATÁLOGO');
     voltar.href = 'touros.html';
-    destino.append(voltar);
+    const acoes = el('div','touros-cabecalho-acoes');
+    const imprimir = botaoImprimir('IMPRIMIR FICHA',()=>abrirImpressao('ficha',Array.from(destino.children).filter(n=>n !== acoes)));
+    acoes.append(voltar,imprimir); destino.append(acoes);
     const inicial = el('section', 'touros-ficha-topo');
     const foto = el('div', 'touros-ficha-foto');foto.append(imagem(animal, 'touros-foto'));
     const corpo = el('div');
