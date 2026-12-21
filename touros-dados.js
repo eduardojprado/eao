@@ -379,7 +379,7 @@
     let ultimaQuantidade = 0;
     function tamanhoGrupo() {
       const largura = window.innerWidth;
-      return largura < 600 ? 2 : largura < 900 ? 3 : largura < 1200 ? 5 : 8;
+      return 10; // Dez caracteristicas por grupo em qualquer largura
     }
     function montarGrupos() {
       const quantidade = tamanhoGrupo();
@@ -401,7 +401,15 @@
           ac ? formatar(get(ob, ac), 0) : '-',
           top ? percentualSemTop(get(ob, top)) : '-'];
         if (programa === 'PMGZ') valores.push(deca ? separar(get(ob, deca)) : '-');
-        valores.forEach(valorLinha => cartao.append(el('span', 'touros-dep-valor', valorLinha)));
+        valores.forEach((valorLinha, indiceLinha) => {
+          const celula = el('span', 'touros-dep-valor', valorLinha);
+          if (indiceLinha === 2 && top) {
+            const bruto = String(get(ob, top) ?? '').trim().replace(/^TOP\s*/i, '').replace(/%/g, '').replace(/\s/g, '');
+            const n = Number(bruto.replace(',', '.'));
+            if (bruto && Number.isFinite(n) && n >= 0 && n <= 2) celula.classList.add('touros-dep-top-destaque');
+          }
+          cartao.append(celula);
+        });
         grade.append(cartao);
       }
       grupo.append(grade); painel.append(grupo);

@@ -2038,3 +2038,29 @@ main [id] {
 .touros-card-deps-coluna span {font-weight:400;}
 .touros-card-deps-legenda span {font-size:9px;color:#315777;}
 .touros-card-deps-coluna.ativo {border:2px solid #1766b5;background:#e4f1ff;}
+
+/* Ficha individual: dez caracteristicas por linha, sem rolagem horizontal. */
+.touros-ficha .touros-deps-painel,
+.touros-ficha .touros-deps-linha-grupo { width:100%; min-width:0; max-width:100%; overflow:visible; }
+.touros-ficha .touros-deps-grade.touros-deps-q10 {
+  display:grid; width:100%; min-width:0; max-width:100%;
+  grid-template-columns:minmax(36px,.72fr) repeat(10,minmax(0,1fr));
+  gap:2px; overflow:visible;
+}
+.touros-ficha .touros-deps-q10 .touros-dep-card {min-width:0; padding:3px 1px; overflow:hidden;}
+.touros-ficha .touros-deps-q10 .touros-dep-nome,
+.touros-ficha .touros-deps-q10 .touros-dep-valor {
+  min-width:0; padding:4px 1px; margin:0; text-align:center;
+  font-size:clamp(8px,.88vw,13px); line-height:1.25;
+  overflow-wrap:anywhere; word-break:normal;
+}
+.touros-ficha .touros-deps-q10 .touros-dep-coluna .touros-dep-valor {font-weight:400;}
+.touros-ficha .touros-deps-q10 .touros-dep-legenda .touros-dep-valor,
+.touros-ficha .touros-deps-q10 .touros-dep-nome {font-weight:700;}
+.touros-ficha .touros-deps-q10 .touros-dep-top-destaque {background:#fff2b3; border-radius:3px;}
+@media(max-width:600px) {
+ .touros-ficha .touros-deps-grade.touros-deps-q10 {grid-template-columns:minmax(29px,.72fr) repeat(10,minmax(0,1fr));gap:1px;}
+ .touros-ficha .touros-deps-q10 .touros-dep-card {padding:2px 0;}
+ .touros-ficha .touros-deps-q10 .touros-dep-nome,
+ .touros-ficha .touros-deps-q10 .touros-dep-valor {font-size:7px;padding:3px 0;letter-spacing:-.15px;}
+}
