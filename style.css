@@ -2011,3 +2011,7 @@ main [id] {
  .touros-dados-basicos { grid-template-columns:repeat(2,minmax(0,1fr)); gap:2px 12px; }
  .touros-dados-basicos .touros-campo:last-child dd { flex-wrap:wrap; gap:5px; }
 }
+
+/* Retorno ao catalogo no inicio da ficha */
+.touros-voltar-topo { display:inline-flex; align-items:center; justify-content:center; margin:0 0 14px; padding:13px 18px; border-radius:7px; background:#195993; color:#fff; font:700 13px/1.2 'Montserrat',sans-serif; text-decoration:none; }
+.touros-voltar-topo:hover,.touros-voltar-topo:focus-visible { background:#0c3158; color:#fff; }

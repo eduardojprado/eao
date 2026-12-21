@@ -407,6 +407,9 @@
     if (!animal) throw new Error('Este registro não consta da planilha atual.');
     const ob = animal.dados;
     document.title = `${separar(get(ob, 'ABCZ | NOME'))} | Touros de Central EAO`;
+    const voltar = el('a', 'touros-voltar-topo', '← VOLTAR AO CATÁLOGO');
+    voltar.href = 'touros.html';
+    destino.append(voltar);
     const inicial = el('section', 'touros-ficha-topo');
     const foto = el('div', 'touros-ficha-foto');foto.append(imagem(animal, 'touros-foto'));
     const corpo = el('div');
@@ -453,9 +456,9 @@
     inicial.append(foto,corpo);destino.append(inicial);
     const genealogia = secaoTitulo(destino, 'Genealogia');
     genealogia.append(arvoreGenealogica(animal));
-    tabelaDep(destino,'PMGZ',ob,configuracoesABCZ());
     tabelaDep(destino,'ANCP',ob,configuracoesANCP());
     tabelaDep(destino,'Geneplus',ob,configuracoesGeneplus());
+    tabelaDep(destino,'PMGZ',ob,configuracoesABCZ());
     status('');
   }
   document.addEventListener('DOMContentLoaded', async () => {
