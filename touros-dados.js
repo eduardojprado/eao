@@ -284,7 +284,7 @@
       botao.addEventListener('click',()=>{if(programa==='nome')return;categoria=categoria===id?'':id;caracteristica='';atualizar();});
       botao.dataset.categoria=id;grupo.append(botao);
     });
-    painel.append(titulo,barra,grupo,escolha,aviso);
+    painel.append(titulo,barra,grupo,escolha);
     caixa.append(painel);
     if (labelOrdenacao) labelOrdenacao.hidden = true;
     function renderizar(){

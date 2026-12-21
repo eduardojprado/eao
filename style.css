@@ -1943,3 +1943,19 @@ main [id] {
 .touros-filtro-categoria { padding:8px 10px; font-size:13px; }
 #touros-estado[hidden] { display:none !important; }
 @media(max-width:800px) { .touros-filtros {grid-template-columns:1fr;} }
+
+/* Refinamento: filtros tecnicos abaixo da faixa de logotipos */
+.touros-filtros { grid-template-columns:1fr; gap:14px; }
+.touros-filtros > label[for="touros-busca"] { width:100%; }
+.touros-filtros-novos { display:grid; grid-template-columns:1fr; gap:9px; }
+.touros-ordenacao-icones { justify-content:flex-start; gap:9px; }
+.touros-filtros-categorias { display:flex; flex-wrap:wrap; align-items:center; gap:8px; margin-top:4px; }
+.touros-filtro-categoria { padding:9px 12px; }
+.touros-filtro-escolha { padding-top:6px; }
+.touros-filtros-aviso { display:none; }
+@media(max-width:640px){
+ .touros-filtros {grid-template-columns:1fr;}
+ .touros-ordenacao-icones {grid-template-columns:repeat(4,minmax(0,1fr));}
+ .touros-filtros-categorias {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));}
+ .touros-filtro-categoria {min-width:0;white-space:normal;}
+}
