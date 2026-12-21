@@ -263,27 +263,6 @@
 </footer>
 
 
-<script>
-const menuToggle = document.querySelector('.menu-mobile-toggle');
-const menuPrincipal = document.getElementById('menu-principal');
-if (menuToggle && menuPrincipal) {
-    function fecharMenu() {
-        menuPrincipal.classList.remove('is-open');
-        menuToggle.setAttribute('aria-expanded', 'false');
-        menuToggle.setAttribute('aria-label', 'Abrir menu');
-    }
-    menuToggle.addEventListener('click', () => {
-        const aberto = menuPrincipal.classList.toggle('is-open');
-        menuToggle.setAttribute('aria-expanded', String(aberto));
-        menuToggle.setAttribute('aria-label', aberto ? 'Fechar menu' : 'Abrir menu');
-    });
-    menuPrincipal.addEventListener('click', event => {
-        if (event.target.closest('a')) fecharMenu();
-    });
-    document.addEventListener('keydown', event => {
-        if (event.key === 'Escape') fecharMenu();
-    });
-}
-</script>
+<script defer src="menu.js"></script>
 </body>
 </html>

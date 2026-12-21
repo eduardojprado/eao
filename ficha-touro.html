@@ -46,15 +46,5 @@
   </div>
   <a class="footer-whatsapp" href="https://wa.me/5534999649107" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp: (34) 99964-9107"><i class="fa-brands fa-whatsapp"></i><span>(34) 99964-9107</span></a>
 </div></footer>
-<script>
-(() => {
-  const toggle = document.querySelector('.menu-mobile-toggle');
-  const menu = document.getElementById('menu-principal');
-  if (!toggle || !menu) return;
-  const fechar = () => { menu.classList.remove('is-open'); toggle.setAttribute('aria-expanded','false'); toggle.setAttribute('aria-label','Abrir menu'); };
-  toggle.addEventListener('click', () => { const aberto = menu.classList.toggle('is-open'); toggle.setAttribute('aria-expanded',String(aberto)); toggle.setAttribute('aria-label',aberto?'Fechar menu':'Abrir menu'); });
-  menu.addEventListener('click', e => { if(e.target.closest('a')) fechar(); });
-  document.addEventListener('keydown', e => { if(e.key==='Escape') fechar(); });
-})();
-</script>
+<script defer src="menu.js"></script>
 </body></html>

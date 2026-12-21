@@ -42,7 +42,7 @@
 
   function status(mensagem, erro = false) {
     const box = document.querySelector('#touros-estado');
-    if (box) { box.textContent = mensagem; box.classList.toggle('touros-erro', erro); }
+    if (box) { box.textContent = mensagem; box.classList.toggle('touros-erro', erro); if (mensagem) box.hidden = false; }
   }
   async function carregar() {
     if (!window.XLSX || typeof window.XLSX.read !== 'function') {
@@ -447,21 +447,20 @@
       const col=(chave,titulo)=>`<div class="no"><b>${htmlSeguro(get(ob,chave))}</b>${titulo !== 'REPRODUTOR' && identificacaoAncestral(ob,titulo) ? `<span class="registro">${htmlSeguro(identificacaoAncestral(ob,titulo))}</span>` : ''}<small>${titulo}</small></div>`;
       return `<div class="arvore"><div class="geracao animal">${col('ABCZ | NOME','REPRODUTOR')}</div><div class="geracao pais">${col('ABCZ | PAI','PAI')}${col('ABCZ | MÃE','MÃE')}</div><div class="geracao avos">${col('ABCZ | AVÔ PATERNO','AVÔ PATERNO')}${col('ABCZ | AVÓ PATERNA','AVÓ PATERNA')}${col('ABCZ | AVÔ MATERNO','AVÔ MATERNO')}${col('ABCZ | AVÓ MATERNA','AVÓ MATERNA')}</div></div>`;
     }
-    function tabelaRelatorio(titulo,codigo,config) {
+    function tabelaRelatorio(titulo,codigo,config,ob) {
       const linhas=[];
       for(let i=0;i<config.length;i+=10){
         const lote=config.slice(i,i+10).map(x=>x[0]);
         const rotulos=camposAvaliacao(codigo,lote[0]).map(x=>x[0]);
-        linhas.push(`<table class="deps"><thead><tr><th></th>${lote.map(x=>`<th>${htmlSeguro(x)}</th>`).join('')}</tr></thead><tbody>${rotulos.map((r,j)=>`<tr><th>${r}</th>${lote.map(sigla=>{const [rot,chave,tipo]=camposAvaliacao(codigo,sigla)[j];const marca=(rot==='DECA'&&destacarDeca(window.__relatorioOb,chave))||(tipo==='percentual'&&destacarPercentual(window.__relatorioOb,chave));return `<td class="${marca?'amarelo':''}">${valorRelatorio(window.__relatorioOb,chave,tipo)}</td>`;}).join('')}</tr>`).join('')}</tbody></table>`);
+        linhas.push(`<table class="deps"><thead><tr><th></th>${lote.map(x=>`<th>${htmlSeguro(x)}</th>`).join('')}</tr></thead><tbody>${rotulos.map((r,j)=>`<tr><th>${r}</th>${lote.map(sigla=>{const [rot,chave,tipo]=camposAvaliacao(codigo,sigla)[j];const marca=(rot==='DECA'&&destacarDeca(ob,chave))||(tipo==='percentual'&&destacarPercentual(ob,chave));return `<td class="${marca?'amarelo':''}">${valorRelatorio(ob,chave,tipo)}</td>`;}).join('')}</tr>`).join('')}</tbody></table>`);
       }
       const programa = codigo === 'mgte' ? 'ANCP' : codigo === 'iqg' ? 'Geneplus' : 'PMGZ';
-      const data = rodapeAvaliacao(programa, window.__relatorioOb);
+      const data = rodapeAvaliacao(programa, ob);
       return `<section class="avaliacao"><h3>${titulo}</h3>${linhas.join('')}${data ? `<p class="data-avaliacao-pdf">${htmlSeguro(data)}</p>` : ''}</section>`;
     }
     function fichaRelatorio(animal){
       const ob=animal.dados;
-      window.__relatorioOb=ob;
-      return `<section class="pagina ficha">${cabecalhoRelatorio('FICHA DE AVALIAÇÃO GENÉTICA INDIVIDUAL')}<div class="topo"><div class="topo-foto">${imgRelatorio(animal)}</div><div class="topo-dados"><small>${htmlSeguro(animal.id)}</small><h2>${htmlSeguro(get(ob,'ABCZ | NOME'))}</h2><div class="dados"><span><b>Registro</b>${htmlSeguro(animal.id)}</span><span><b>Nascimento</b>${htmlSeguro(get(ob,'ABCZ | NASC'))}</span><span><b>Raça</b>${htmlSeguro(get(ob,'ANCP | Raça'))}</span><span><b>Central</b>${htmlSeguro(get(ob,'CENTRAL'))}</span></div>${indicesRelatorio(ob)}</div></div><h3 class="titulo-secao">Genealogia</h3>${arvoreRelatorio(animal)}${tabelaRelatorio('Avaliações ANCP','mgte',configuracoesANCP())}${tabelaRelatorio('Avaliações Geneplus','iqg',configuracoesGeneplus())}${tabelaRelatorio('Avaliações PMGZ','iabcz',configuracoesABCZ())}</section>`;
+      return `<section class="pagina ficha">${cabecalhoRelatorio('FICHA DE AVALIAÇÃO GENÉTICA INDIVIDUAL')}<div class="topo"><div class="topo-foto">${imgRelatorio(animal)}</div><div class="topo-dados"><small>${htmlSeguro(animal.id)}</small><h2>${htmlSeguro(get(ob,'ABCZ | NOME'))}</h2><div class="dados"><span><b>Registro</b>${htmlSeguro(animal.id)}</span><span><b>Nascimento</b>${htmlSeguro(get(ob,'ABCZ | NASC'))}</span><span><b>Raça</b>${htmlSeguro(get(ob,'ANCP | Raça'))}</span><span><b>Central</b>${htmlSeguro(get(ob,'CENTRAL'))}</span></div>${indicesRelatorio(ob)}</div></div><h3 class="titulo-secao">Genealogia</h3>${arvoreRelatorio(animal)}${tabelaRelatorio('Avaliações ANCP','mgte',configuracoesANCP(),ob)}${tabelaRelatorio('Avaliações Geneplus','iqg',configuracoesGeneplus(),ob)}${tabelaRelatorio('Avaliações PMGZ','iabcz',configuracoesABCZ(),ob)}</section>`;
     }
     function abrirImpressao(tipo, animais) {
       if(!animais.length){alert('Nenhum animal para imprimir.');return;}
@@ -473,7 +472,7 @@
       janela.document.open();
       janela.document.write(`<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><base href="${origem}"><title>${tipo==='ficha'?'Ficha individual':'Touros de Central'}</title><style>${css}</style></head><body>${paginas}<script>document.querySelectorAll('img[data-alternativas]').forEach(img=>{const urls=img.dataset.alternativas.split('|');let i=0;img.onerror=()=>{i++;if(i<urls.length)img.src=urls[i];else img.style.visibility='hidden'}});window.addEventListener('load',()=>{Promise.all([...document.images].map(i=>i.complete?Promise.resolve():new Promise(r=>{i.onload=r;i.onerror=r}))).then(()=>setTimeout(()=>window.print(),350))});<\/script></body></html>`);
       janela.document.close();
-      delete window.__relatorioOb;
+
     }
   function botaoImprimir(rotulo, acao) {
     const b=el('button','touros-imprimir',rotulo);b.type='button';b.addEventListener('click',acao);return b;
