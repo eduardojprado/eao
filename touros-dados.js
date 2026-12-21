@@ -26,6 +26,7 @@
     return n === null ? '-' : n.toLocaleString('pt-BR', { minimumFractionDigits: casas, maximumFractionDigits: casas });
   };
   const separar = (v) => limpo(v) || '-';
+    const percentualSemTop = (v) => { const n = numero(v); return n === null ? '-' : `${formatar(n, Number.isInteger(n) ? 0 : 1)}%`; };
   const valorPercentual = (v) => {
     const n = numero(v);
     return n === null ? '-' : `TOP ${formatar(n, Number.isInteger(n) ? 0 : 1)}%`;
@@ -239,6 +240,27 @@
       indicador('iABCZ', get(ob, 'ABCZ | iABCZg'), get(ob, 'ABCZ | P %'))
     );
     corpo.append(logosAvaliacoes(), indicadores);
+      if (categoria && programa !== 'nome' && FILTROS_TECNICOS[categoria]) {
+        const siglas = FILTROS_TECNICOS[categoria].campos[programa] || [];
+        if (siglas.length) {
+          const tabela = el('div', 'touros-card-deps-tabela');
+          tabela.style.gridTemplateColumns = `42px repeat(${siglas.length}, minmax(0,1fr))`;
+          const legenda = el('div', 'touros-card-deps-coluna touros-card-deps-legenda');
+          ['','Valor','AC','TOP %'].forEach(t => legenda.append(el('span', '', t)));
+          tabela.append(legenda);
+          siglas.forEach(sigla => {
+            const coluna = el('div', 'touros-card-deps-coluna');
+            if (sigla === caracteristica) coluna.classList.add('ativo');
+            const prefixo = PREFIXO[programa];
+            const chaveValor = prefixo + sigla;
+            const chaveAC = programa === 'mgte' ? prefixo + 'ACC_' + sigla : programa === 'iqg' ? prefixo + 'Acc - ' + sigla : prefixo + 'AC % - ' + sigla;
+            const chaveTOP = programa === 'mgte' ? prefixo + 'TOP_' + sigla : programa === 'iqg' ? prefixo + 'Pt - ' + sigla : prefixo + 'P % - ' + sigla;
+            coluna.append(el('strong', '', sigla), el('span', '', formatar(get(ob, chaveValor))), el('span', '', formatar(get(ob, chaveAC), 0)), el('span', '', percentualSemTop(get(ob, chaveTOP))));
+            tabela.append(coluna);
+          });
+          corpo.append(tabela);
+        }
+      }
     const botao = el('a', 'touros-botao', 'VER FICHA COMPLETA');
     botao.href = detalheUrl(animal.id);
     corpo.append(botao);
@@ -377,7 +399,7 @@
         cartao.append(el('h3', 'touros-dep-nome', sigla));
         const valores = [formatar(get(ob, valor)),
           ac ? formatar(get(ob, ac), 0) : '-',
-          top ? valorPercentual(get(ob, top)) : '-'];
+          top ? percentualSemTop(get(ob, top)) : '-'];
         if (programa === 'PMGZ') valores.push(deca ? separar(get(ob, deca)) : '-');
         valores.forEach(valorLinha => cartao.append(el('span', 'touros-dep-valor', valorLinha)));
         grade.append(cartao);

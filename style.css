@@ -2025,3 +2025,16 @@ main [id] {
 
 /* Breadcrumb substituido pelo botao de retorno na ficha */
 .touros-ficha .touros-migalhas { display:none !important; }
+
+/* Avaliacoes individuais: negrito apenas nos titulos */
+.touros-ficha .touros-dep-coluna .touros-dep-valor {font-weight:400;}
+.touros-ficha .touros-dep-legenda .touros-dep-valor {font-weight:700;}
+.touros-ficha .touros-dep-nome {font-weight:800;}
+/* DEPs do filtro no catalogo, em colunas alinhadas */
+.touros-card-deps-tabela {display:grid;grid-template-columns:42px repeat(5,minmax(0,1fr));gap:3px;overflow-x:auto;width:100%;margin:4px 0;}
+.touros-card-deps-coluna {display:grid;grid-template-rows:30px repeat(3,29px);min-width:0;background:#f4f8fd;border:1px solid #d5e1ee;border-radius:5px;text-align:center;}
+.touros-card-deps-coluna > * {display:flex;align-items:center;justify-content:center;font-size:10px;line-height:1.15;overflow-wrap:anywhere;padding:2px;}
+.touros-card-deps-coluna strong {font-weight:700;}
+.touros-card-deps-coluna span {font-weight:400;}
+.touros-card-deps-legenda span {font-size:9px;color:#315777;}
+.touros-card-deps-coluna.ativo {border:2px solid #1766b5;background:#e4f1ff;}
