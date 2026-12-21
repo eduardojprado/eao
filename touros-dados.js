@@ -235,7 +235,9 @@
     materna: { nome: 'Habilidade Materna', campos: {
       mgte: ['MP120','MP210'], iqg: ['TMM - P120','TMD - PD'], iabcz: ['PM-EM'] } },
     crescimento: { nome: 'Crescimento', campos: {
-      mgte: ['DP210','DP450'], iqg: ['PD','PS'], iabcz: ['PA-ED','PS-ED'] } }
+      mgte: ['DP210','DP450'], iqg: ['PD','PS'], iabcz: ['PA-ED','PS-ED'] } },
+    carcaca: { nome: 'Carcaça', campos: {
+      mgte: ['DAOL','DACAB'], iqg: ['AOL','EGS'], iabcz: ['AOL','ACAB'] } }
   };
   const PREFIXO = {mgte:'ANCP | ', iqg:'GENEPLUS | ', iabcz:'ABCZ | '};
   function ordenar(animais, criterio, campoTecnico) {
@@ -258,7 +260,8 @@
     const seletor=document.querySelector('#touros-ordenacao');
     const contagem=document.querySelector('#touros-contagem');
     if (!grade || !busca || !seletor) return;
-    const caixa=seletor.parentElement;
+    const caixa=seletor.closest('.touros-filtros');
+    const labelOrdenacao=seletor.closest('label');
     const painel=el('div','touros-filtros-novos');
     const barra=el('div','touros-ordenacao-icones');
     const opcoes=[['nome','Ordem alfabética','imagens/ordemalfabetica.png'],['mgte','ANCP','imagens/logo_ancp.png'],['iqg','Geneplus','imagens/logo_geneplus.png'],['iabcz','PMGZ','imagens/logo_pmgz.png']];
@@ -283,8 +286,7 @@
     });
     painel.append(titulo,barra,grupo,escolha,aviso);
     caixa.append(painel);
-    seletor.hidden=true;
-    const label=caixa.querySelector('label[for="touros-ordenacao"]');if(label)label.hidden=true;
+    if (labelOrdenacao) labelOrdenacao.hidden = true;
     function renderizar(){
       const termo=busca.value.trim().toLocaleLowerCase('pt-BR');
       const lista=ordenar(animais.filter(a=>`${get(a.dados,'ABCZ | NOME')} ${a.id} ${get(a.dados,'CENTRAL')} ${get(a.dados,'GENEPLUS | Central(is)')}`.toLocaleLowerCase('pt-BR').includes(termo)),programa,caracteristica);
@@ -307,7 +309,7 @@
     }
     busca.addEventListener('input',renderizar);
     atualizar();
-    status('Catálogo atualizado com a planilha publicada.');
+    status('');
   }
   function secaoTitulo(pai, titulo) {
     const secao = el('section', 'touros-ficha-bloco');
@@ -406,11 +408,11 @@
     tabelaDep(destino,'PMGZ',ob,configuracoesABCZ());
     tabelaDep(destino,'ANCP',ob,configuracoesANCP());
     tabelaDep(destino,'Geneplus',ob,configuracoesGeneplus());
-    status('Ficha atualizada com a planilha publicada.');
+    status('');
   }
   document.addEventListener('DOMContentLoaded', async () => {
     if (!document.querySelector('#touros-grade') && !document.querySelector('#touros-ficha-conteudo')) return;
-    status('Carregando planilha de reprodutores...');
+    status('');
     try {
       const animais = await carregar();
       if (document.querySelector('#touros-grade')) montarCatalogo(animais);

@@ -1931,3 +1931,15 @@ main [id] {
 .touros-filtro-escolha:empty{display:none}
 .touros-filtros-aviso{font-size:13px;margin:0;color:#56708d}
 @media(max-width:640px){.touros-ordenacao-icones{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:5px}.touros-ordem-icone{min-width:0;padding:5px}.touros-ordem-icone img{max-width:100%;max-height:36px}.touros-filtro-categoria{flex:1 1 100%}}
+
+/* Refinamento do catalogo: controles compactos e sem titulo duplicado */
+.touros-filtros { align-items:start; grid-template-columns:minmax(0,1fr) minmax(310px, 400px); gap:18px; }
+.touros-filtros > label[for="touros-busca"] { align-self:start; }
+.touros-filtros > label[for="touros-ordenacao"][hidden] { display:none !important; }
+.touros-filtros-novos { margin-top:0; min-width:0; }
+.touros-ordenacao-icones { gap:8px; }
+.touros-ordem-icone { min-width:74px; height:56px; }
+.touros-filtros-categorias { gap:7px; }
+.touros-filtro-categoria { padding:8px 10px; font-size:13px; }
+#touros-estado[hidden] { display:none !important; }
+@media(max-width:800px) { .touros-filtros {grid-template-columns:1fr;} }
