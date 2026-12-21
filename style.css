@@ -1966,3 +1966,16 @@ main [id] {
 
 .eao-politicas-rodape{display:flex;flex-wrap:wrap;gap:16px;justify-content:center;width:100%;padding:12px}.eao-politicas-rodape a{color:#fff;text-decoration:underline;text-underline-offset:3px;font-size:13px}
 .eao-video-consentimento{width:100%;height:100%;min-height:240px;background:#0b2545;color:white;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;padding:22px;text-align:center}.eao-video-consentimento p{color:#fff;font-size:15px;margin:0}.eao-video-consentimento button{background:#2b7de9}
+
+/* Seletor de idiomas EAO: interface de orientação à tradução do navegador. */
+.eao-idiomas{position:relative;flex:0 0 auto;z-index:1100;color:#0b2545}
+.eao-idiomas-abrir{display:flex;align-items:center;gap:5px;padding:7px;border:1px solid #a4bcd5;border-radius:6px;background:transparent;color:#fff;cursor:pointer;min-height:40px}
+.eao-idiomas img{width:28px;height:19px;object-fit:cover;display:block;border-radius:2px}
+.eao-idiomas-opcoes{position:absolute;right:0;top:calc(100% + 6px);min-width:165px;background:#fff;border:1px solid #c9d6e4;border-radius:8px;box-shadow:0 9px 22px #0003;padding:6px;z-index:1200}
+.eao-idiomas-opcoes[hidden],.eao-idiomas-instrucao[hidden]{display:none!important}
+.eao-idiomas-opcoes button{display:flex;align-items:center;gap:10px;width:100%;padding:9px;border:0;background:#fff;color:#0b2545;font:600 13px 'Open Sans',sans-serif;text-align:left;cursor:pointer;border-radius:5px}
+.eao-idiomas-opcoes button:hover,.eao-idiomas-opcoes button:focus-visible{background:#eaf2fb}
+.eao-idiomas-abrir:focus-visible{outline:3px solid #60a5fa;outline-offset:2px}
+.eao-idiomas-instrucao{position:absolute;right:0;top:calc(100% + 6px);width:min(290px,calc(100vw - 32px));padding:13px;background:#fff;color:#0b2545;border:1px solid #b7c9dd;border-radius:8px;box-shadow:0 8px 22px #0003;font-size:13px;line-height:1.5;z-index:1200}
+@media(max-width:1360px){.navbar .nav-container .eao-idiomas{margin-left:0}.navbar .nav-container .menu-mobile-toggle{margin-left:auto}}
+@media(max-width:420px){.navbar .nav-container{gap:8px}.eao-idiomas-abrir{padding:5px}.eao-idiomas img{width:26px;height:18px}}
