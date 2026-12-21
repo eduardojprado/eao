@@ -1956,3 +1956,13 @@ main [id] {
     object-fit: contain;
   }
 }
+
+/* Adicionar ao final de style.css depois de validar. */
+.eao-politica{max-width:900px;margin:48px auto;padding:24px;color:#0b2545;font-family:Arial,sans-serif;line-height:1.7}
+.eao-politica h1,.eao-politica h2{color:#0b2545}.eao-politica section{margin:24px 0}.eao-politica-status{padding:14px;border-left:4px solid #bc8123;background:#fff7e7}.eao-politica a{color:#14518b}
+.eao-cookie-aviso{position:fixed;z-index:9999;bottom:12px;left:12px;right:12px;max-width:920px;margin:auto;background:#fff;color:#0b2545;border:1px solid #bfd0e0;box-shadow:0 8px 28px #0003;border-radius:12px;padding:18px;font:15px/1.5 Arial,sans-serif}
+.eao-cookie-acoes{display:flex;flex-wrap:wrap;gap:8px}.eao-cookie-botao,.eao-cookie-reabrir{cursor:pointer;border:1px solid #1d568b;background:#1d568b;color:#fff;padding:10px 14px;border-radius:7px;font:inherit}.eao-cookie-botao:focus-visible,.eao-cookie-reabrir:focus-visible{outline:3px solid #f2b843;outline-offset:2px}.eao-cookie-links{margin:12px 0 0}.eao-cookie-links a{color:#14518b;margin-right:12px}.eao-cookie-detalhes{padding:12px 0;display:flex;flex-wrap:wrap;gap:12px;align-items:center}.eao-cookie-reabrir{margin:10px;background:transparent;color:#fff}
+@media(max-width:480px){.eao-politica{margin:12px auto;padding:18px}.eao-cookie-aviso{bottom:6px;left:6px;right:6px;padding:12px;font-size:14px}.eao-cookie-acoes{display:grid}.eao-cookie-botao{width:100%}}
+
+.eao-politicas-rodape{display:flex;flex-wrap:wrap;gap:16px;justify-content:center;width:100%;padding:12px}.eao-politicas-rodape a{color:#fff;text-decoration:underline;text-underline-offset:3px;font-size:13px}
+.eao-video-consentimento{width:100%;height:100%;min-height:240px;background:#0b2545;color:white;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;padding:22px;text-align:center}.eao-video-consentimento p{color:#fff;font-size:15px;margin:0}.eao-video-consentimento button{background:#2b7de9}
