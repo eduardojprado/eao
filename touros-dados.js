@@ -5,6 +5,7 @@
   'use strict';
   const URL_PLANILHA = 'docs/touros_de_central.xlsx';
   const PASTA_FOTOS = 'imagens/tourosdecentral/';
+  let listaImpressao = [];
   const el = (tag, cls, text) => {
     const x = document.createElement(tag);
     if (cls) x.className = cls;
@@ -402,7 +403,7 @@
       ];
       return `<div class="indices">${grupos.map(([nome,chave,extras])=>`<div class="indice"><b>${nome}</b><strong>${valorRelatorio(ob,chave,'numero')}</strong>${extras.map(([t,k,ty])=>`<span>${t}: <em class="${t==='DECA'&&destacarDeca(ob,k)||ty==='percentual'&&destacarPercentual(ob,k)?'amarelo':''}">${valorRelatorio(ob,k,ty)}</em></span>`).join('')}</div>`).join('')}</div>`;
     }
-    function cabecalhoRelatorio(titulo) { return `<header class="cab"><img src="imagens/logo_eao.png" alt="EAO"><h1>${titulo}</h1></header>`; }
+    function cabecalhoRelatorio(titulo) { return `<header class="cab"><img src="imagens/logo_eao_azul.png" alt="EAO"><h1>${titulo}</h1></header>`; }
     function miniAnimal(animal) {
       const ob=animal.dados;
       return `<article class="mini"><div class="mini-foto">${imgRelatorio(animal)}</div><div class="mini-corpo"><small>${htmlSeguro(animal.id)}</small><h2>${htmlSeguro(get(ob,'ABCZ | NOME'))}</h2><p>Nascimento: ${htmlSeguro(get(ob,'ABCZ | NASC'))}</p><div class="parentes"><span><b>PAI</b>${htmlSeguro(get(ob,'ABCZ | PAI'))}</span><span><b>MÃE</b>${htmlSeguro(get(ob,'ABCZ | MÃE'))}</span><span class="avo"><b>AVÔ MATERNO</b>${htmlSeguro(get(ob,'ABCZ | AVÔ MATERNO'))}</span></div>${indicesRelatorio(ob)}</div></article>`;
@@ -486,6 +487,7 @@
     function renderizar(){
       const termo=busca.value.trim().toLocaleLowerCase('pt-BR');
       const lista=ordenar(animais.filter(a=>`${get(a.dados,'ABCZ | NOME')} ${a.id} ${get(a.dados,'CENTRAL')} ${get(a.dados,'GENEPLUS | Central(is)')}`.toLocaleLowerCase('pt-BR').includes(termo)),programa,caracteristica);
+      listaImpressao = lista;
       grade.replaceChildren(...lista.map(a => construirCard(a, programa, categoria, caracteristica)));
       if(!lista.length)grade.append(el('p','touros-vazio','Nenhum reprodutor corresponde à pesquisa.'));
       if(contagem)contagem.textContent=`${lista.length} de ${animais.length} reprodutores`;
