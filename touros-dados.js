@@ -30,7 +30,12 @@
     const n = numero(v);
     return n === null ? '-' : `TOP ${formatar(n, Number.isInteger(n) ? 0 : 1)}%`;
   };
-  const get = (ob, chave) => ob[chave] ?? '';
+  const normalizarChave = (chave) => String(chave).normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/\s+/g, ' ').trim().toUpperCase();
+  const get = (ob, chave) => {
+    if (Object.prototype.hasOwnProperty.call(ob, chave)) return ob[chave] ?? '';
+    const encontrada = Object.keys(ob).find(k => normalizarChave(k) === normalizarChave(chave));
+    return encontrada === undefined ? '' : ob[encontrada] ?? '';
+  };
   const registroValido = (r) => /^[A-Za-z0-9_-]{2,40}$/.test(r);
 
   function status(mensagem, erro = false) {
@@ -48,6 +53,19 @@
     const aba = workbook.Sheets['Planilha1'] || workbook.Sheets[workbook.SheetNames[0]];
     if (!aba) throw new Error('A planilha não possui nenhuma aba de dados.');
     const registros = window.XLSX.utils.sheet_to_json(aba, { defval: '', raw: true });
+    // Recupera URLs que estejam armazenadas como hyperlinks no Excel.
+    const intervalo = window.XLSX.utils.decode_range(aba['!ref']);
+    const cabecalhos = {};
+    for (let col = intervalo.s.c; col <= intervalo.e.c; col++) {
+      const cel = aba[window.XLSX.utils.encode_cell({r: intervalo.s.r, c: col})];
+      if (cel) cabecalhos[normalizarChave(cel.v)] = col;
+    }
+    const colLink = cabecalhos['LINK CENTRAL'];
+    if (colLink !== undefined) registros.forEach((linha, i) => {
+      const cel = aba[window.XLSX.utils.encode_cell({r: intervalo.s.r + i + 1, c: colLink})];
+      const valor = String(get(linha, 'LINK CENTRAL') || '').trim();
+      if (!valor && cel?.l?.Target) linha['LINK CENTRAL'] = cel.l.Target;
+    });
     if (!registros.length) throw new Error('A planilha está vazia.');
     const obrigatorias = ['ABCZ | REGISTRO', 'ABCZ | NOME', 'ABCZ | NASC'];
     for (const coluna of obrigatorias) {
