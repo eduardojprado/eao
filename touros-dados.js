@@ -67,13 +67,26 @@
   }
   function imagem(animal, classe) {
     const img = el('img', classe);
-    img.src = `${PASTA_FOTOS}${animal.id}.jpg`;
+    const id = animal.id;
+    // O servidor diferencia maiusculas e minusculas: tentar variantes reais do nome.
+    const nomes = [...new Set([
+      `${id}.jpg`, `${id.toLowerCase()}.jpg`,
+      `${id}.JPG`, `${id.toLowerCase()}.JPG`,
+      `${id}.jpeg`, `${id.toLowerCase()}.jpeg`,
+      `${id}.png`, `${id.toLowerCase()}.png`
+    ])];
+    let tentativa = 0;
     img.alt = `Fotografia de ${separar(get(animal.dados, 'ABCZ | NOME'))}`;
     img.loading = 'lazy';
     img.addEventListener('error', () => {
-      const aviso = el('div', 'touros-sem-foto', '-');
-      img.replaceWith(aviso);
-    }, { once: true });
+      tentativa += 1;
+      if (tentativa < nomes.length) {
+        img.src = `${PASTA_FOTOS}${nomes[tentativa]}`;
+      } else {
+        img.replaceWith(el('div', 'touros-sem-foto', '-'));
+      }
+    });
+    img.src = `${PASTA_FOTOS}${nomes[0]}`;
     return img;
   }
   function detalheUrl(id) { return `ficha-touro.html?registro=${encodeURIComponent(id)}`; }
