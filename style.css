@@ -1959,3 +1959,28 @@ main [id] {
  .touros-filtros-categorias {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));}
  .touros-filtro-categoria {min-width:0;white-space:normal;}
 }
+
+/* Catalogo: ordenacao e filtros na mesma faixa, conforme referencia */
+.touros-filtros-novos {
+  display:grid;
+  grid-template-columns:max-content minmax(0,1fr);
+  column-gap:18px;
+  row-gap:7px;
+  align-items:center;
+}
+.touros-ordenacao-titulo { grid-column:1 / -1; }
+.touros-ordenacao-icones { grid-column:1; display:flex; flex-wrap:nowrap; gap:8px; }
+.touros-filtros-categorias { grid-column:2; display:flex; flex-wrap:wrap; align-items:center; gap:8px; margin:0; }
+.touros-filtro-escolha { grid-column:2; display:flex; flex-wrap:wrap; align-items:center; gap:8px; padding:0; }
+.touros-filtro-escolha strong { margin-right:3px; }
+.touros-filtro-categoria { white-space:nowrap; }
+@media(max-width:1000px) {
+  .touros-filtros-novos { grid-template-columns:1fr; }
+  .touros-ordenacao-titulo,.touros-ordenacao-icones,.touros-filtros-categorias,.touros-filtro-escolha { grid-column:1; }
+  .touros-ordenacao-icones { justify-content:flex-start; }
+}
+@media(max-width:640px) {
+  .touros-ordenacao-icones { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); }
+  .touros-filtros-categorias { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); }
+  .touros-filtro-categoria { white-space:normal; }
+}
