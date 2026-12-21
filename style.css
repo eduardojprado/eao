@@ -2064,3 +2064,20 @@ main [id] {
  .touros-ficha .touros-deps-q10 .touros-dep-nome,
  .touros-ficha .touros-deps-q10 .touros-dep-valor {font-size:7px;padding:3px 0;letter-spacing:-.15px;}
 }
+
+/* Correcao de campos por programa: ficha e catalogo */
+.touros-indicador-detalhe {display:flex;justify-content:center;align-items:center;gap:3px;flex-wrap:wrap;font-size:10px;line-height:1.25;color:#355b82;}
+.touros-percentual-destaque,
+.touros-ficha .touros-deps-q10 .touros-dep-top-destaque,
+.touros-card-deps-coluna .touros-percentual-destaque {background:#fff2b3;border-radius:3px;padding:1px 3px;}
+.touros-ficha .touros-deps-q10 .touros-dep-top-destaque {padding:3px 0;}
+.touros-card-deps-coluna {grid-template-rows:30px repeat(4,29px);}
+.touros-card-deps-tabela.touros-card-deps-linhas-3 .touros-card-deps-coluna {grid-template-rows:30px repeat(3,29px);}
+.touros-card-deps-tabela.touros-card-deps-linhas-4 .touros-card-deps-coluna {grid-template-rows:30px repeat(4,29px);}
+.touros-ficha .touros-deps-q10 .touros-dep-card {grid-template-rows:38px repeat(4,minmax(27px,auto));}
+.touros-ficha .touros-deps-q10 .touros-dep-card:has(.touros-dep-valor:nth-child(4):last-child) {grid-template-rows:38px repeat(3,minmax(27px,auto));}
+.touros-ficha .touros-deps-grade.touros-deps-q10 {grid-template-columns:minmax(36px,.72fr) repeat(10,minmax(0,1fr));}
+@media(max-width:600px){
+ .touros-ficha .touros-deps-q10 .touros-dep-card {grid-template-rows:35px repeat(4,minmax(24px,auto));}
+ .touros-ficha .touros-deps-q10 .touros-dep-card:has(.touros-dep-valor:nth-child(4):last-child) {grid-template-rows:35px repeat(3,minmax(24px,auto));}
+}

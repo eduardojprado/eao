@@ -217,6 +217,76 @@
     window.addEventListener('resize',reagendar,{passive:true});
     reagendar();
   }
+  // Os nomes das colunas são mantidos exatamente como na planilha.
+  function camposAvaliacao(programa, sigla) {
+    if (programa === 'mgte') return [
+      ['Valor', `ANCP | ${sigla}`, 'numero'],
+      ['ACC', `ANCP | ACC_${sigla}`, 'inteiro'],
+      ['TOP', `ANCP | TOP_${sigla}`, 'percentual']];
+    if (programa === 'iqg') {
+      if (sigla === 'TMM - P120') return [
+        ['Valor', 'GENEPLUS | TMM - P120', 'numero'],
+        ['ACC', '', 'inteiro'],
+        ['TOP', 'GENEPLUS | TMM Pt - P120', 'percentual'],
+        ['Classe', 'GENEPLUS | TMM Classe - P120', 'texto']];
+      if (sigla === 'TMD - PD') return [
+        ['Valor', 'GENEPLUS | TMD - PD', 'numero'],
+        ['ACC', '', 'inteiro'],
+        ['TOP', 'GENEPLUS | TMD Pt - PD', 'percentual'],
+        ['Classe', 'GENEPLUS | TMD Classe - PD', 'texto']];
+      if (sigla === 'IQG') return [
+        ['Valor', 'GENEPLUS | IQGg', 'numero'],
+        ['ACC', '', 'inteiro'],
+        ['TOP', 'GENEPLUS | Pt IQGg Básico', 'percentual'],
+        ['Classe', 'GENEPLUS | Classe IQGg', 'texto']];
+      return [['Valor', `GENEPLUS | ${sigla}`, 'numero'],
+        ['ACC', `GENEPLUS | Acc - ${sigla}`, 'inteiro'],
+        ['TOP', `GENEPLUS | Pt - ${sigla}`, 'percentual'],
+        ['Classe', `GENEPLUS | Classe - ${sigla}`, 'texto']];
+    }
+    if (sigla === 'iABCZ') return [
+      ['Valor', 'ABCZ | iABCZg', 'numero'],
+      ['AC', '', 'inteiro'],
+      ['DECA', 'ABCZ | DECA', 'texto'],
+      ['P%', 'ABCZ | P %', 'percentual']];
+    return [['Valor', `ABCZ | ${sigla}`, 'numero'],
+      ['AC', `ABCZ | AC % - ${sigla}`, 'inteiro'],
+      ['DECA', `ABCZ | DECA - ${sigla}`, 'texto'],
+      ['P%', `ABCZ | P % - ${sigla}`, 'percentual']];
+  }
+  function exibirCampo(ob, chave, tipo) {
+    if (!chave) return '-';
+    const valor = get(ob, chave);
+    if (tipo === 'percentual') return percentualSemTop(valor);
+    if (tipo === 'numero') return formatar(valor);
+    if (tipo === 'inteiro') return formatar(valor, 0);
+    return separar(valor);
+  }
+  function destacarPercentual(ob, chave) {
+    if (!chave) return false;
+    const n = numero(get(ob, chave));
+    return n !== null && n >= 0 && n <= 2;
+  }
+  function indicadoresPrincipais(ob) {
+    const grade = el('div', 'touros-indicadores');
+    const dados = [
+      ['MGTe', 'ANCP | MGTe', [['TOP MGTe', 'ANCP | TOP_MGTe', 'percentual']]],
+      ['IQG', 'GENEPLUS | IQGg', [['Pt', 'GENEPLUS | Pt IQGg Básico', 'percentual']]],
+      ['iABCZ', 'ABCZ | iABCZg', [['DECA', 'ABCZ | DECA', 'texto'], ['P%', 'ABCZ | P %', 'percentual'], ['F%', 'ABCZ | F %', 'percentual']]]
+    ];
+    dados.forEach(([rotulo, chave, complementos]) => {
+      const cartao = indicador(rotulo, get(ob, chave));
+      complementos.forEach(([titulo, coluna, tipo]) => {
+        const linha = el('small', 'touros-indicador-detalhe');
+        linha.append(el('span', '', titulo + ': '));
+        const valor = el('span', '', exibirCampo(ob, coluna, tipo));
+        if (tipo === 'percentual' && destacarPercentual(ob, coluna)) valor.classList.add('touros-percentual-destaque');
+        linha.append(valor); cartao.append(linha);
+      });
+      grade.append(cartao);
+    });
+    return grade;
+  }
   function construirCard(animal, programa, categoria, caracteristica) {
     const ob = animal.dados;
     const card = el('article', 'touros-card');
@@ -233,31 +303,30 @@
       parentes.append(campo);
     });
     corpo.append(parentes);
-    const indicadores = el('div', 'touros-indicadores touros-indicadores-card');
-    indicadores.append(
-      indicador('MGTe', get(ob, 'ANCP | MGTe'), get(ob, 'ANCP | TOP_MGTe')),
-      indicador('IQG', get(ob, 'GENEPLUS | IQGg'), get(ob, 'GENEPLUS | Pt IQGg Básico')),
-      indicador('iABCZ', get(ob, 'ABCZ | iABCZg'), get(ob, 'ABCZ | P %'))
-    );
+    const indicadores = indicadoresPrincipais(ob);
+    indicadores.classList.add('touros-indicadores-card');
     corpo.append(logosAvaliacoes(), indicadores);
       if (categoria && programa !== 'nome' && FILTROS_TECNICOS[categoria]) {
         const siglas = FILTROS_TECNICOS[categoria].campos[programa] || [];
         if (siglas.length) {
           const tabela = el('div', 'touros-card-deps-tabela');
           tabela.style.gridTemplateColumns = `42px repeat(${siglas.length}, minmax(0,1fr))`;
+            const rotulos = camposAvaliacao(programa, siglas[0]).map(c => c[0]);
+            tabela.classList.add('touros-card-deps-linhas-' + rotulos.length);
           const legenda = el('div', 'touros-card-deps-coluna touros-card-deps-legenda');
-          ['','Valor','AC','TOP %'].forEach(t => legenda.append(el('span', '', t)));
-          tabela.append(legenda);
-          siglas.forEach(sigla => {
-            const coluna = el('div', 'touros-card-deps-coluna');
-            if (sigla === caracteristica) coluna.classList.add('ativo');
-            const prefixo = PREFIXO[programa];
-            const chaveValor = prefixo + sigla;
-            const chaveAC = programa === 'mgte' ? prefixo + 'ACC_' + sigla : programa === 'iqg' ? prefixo + 'Acc - ' + sigla : prefixo + 'AC % - ' + sigla;
-            const chaveTOP = programa === 'mgte' ? prefixo + 'TOP_' + sigla : programa === 'iqg' ? prefixo + 'Pt - ' + sigla : prefixo + 'P % - ' + sigla;
-            coluna.append(el('strong', '', sigla), el('span', '', formatar(get(ob, chaveValor))), el('span', '', formatar(get(ob, chaveAC), 0)), el('span', '', percentualSemTop(get(ob, chaveTOP))));
-            tabela.append(coluna);
-          });
+            ['', ...rotulos].forEach(t => legenda.append(el('span', '', t)));
+            tabela.append(legenda);
+            siglas.forEach(sigla => {
+              const coluna = el('div', 'touros-card-deps-coluna');
+              if (sigla === caracteristica) coluna.classList.add('ativo');
+              coluna.append(el('strong', '', sigla));
+              camposAvaliacao(programa, sigla).forEach(([rotulo, chave, tipo]) => {
+                const celula = el('span', '', exibirCampo(ob, chave, tipo));
+                if (tipo === 'percentual' && destacarPercentual(ob, chave)) celula.classList.add('touros-percentual-destaque');
+                coluna.append(celula);
+              });
+              tabela.append(coluna);
+            });
           corpo.append(tabela);
         }
       }
@@ -374,49 +443,29 @@
       cabecalho.prepend(logo);
     }
     const lista = configuracoes;
-    const rotulos = ['Valor', 'AC', 'TOP %', ...(programa === 'PMGZ' ? ['DECA'] : [])];
+    const codigo = programa === 'ANCP' ? 'mgte' : programa === 'Geneplus' ? 'iqg' : 'iabcz';
+    const rotulos = camposAvaliacao(codigo, lista[0][0]).map(c => c[0]);
     const painel = el('div', 'touros-deps-painel');
-    let ultimaQuantidade = 0;
-    function tamanhoGrupo() {
-      const largura = window.innerWidth;
-      return 10; // Dez caracteristicas por grupo em qualquer largura
-    }
-    function montarGrupos() {
-      const quantidade = tamanhoGrupo();
-      if (quantidade === ultimaQuantidade) return;
-      ultimaQuantidade = quantidade;
-      painel.replaceChildren();
+    const quantidade = 10;
     for (let inicio = 0; inicio < lista.length; inicio += quantidade) {
       const grupo = el('div', 'touros-deps-linha-grupo');
-      const grade = el('div', 'touros-deps-grade');
-      grade.classList.add(`touros-deps-q${quantidade}`);
-      const colunaRotulos = el('div', 'touros-dep-card touros-dep-legenda');
-      colunaRotulos.append(el('span', 'touros-dep-nome', ' '));
-      for (const rotulo of rotulos) colunaRotulos.append(el('span', 'touros-dep-valor', rotulo));
-      grade.append(colunaRotulos);
-      for (const [sigla, valor, ac, top, deca] of lista.slice(inicio, inicio + quantidade)) {
+      const grade = el('div', 'touros-deps-grade touros-deps-q10');
+      const legenda = el('div', 'touros-dep-card touros-dep-legenda');
+      legenda.append(el('span', 'touros-dep-nome', ' '));
+      rotulos.forEach(rotulo => legenda.append(el('span', 'touros-dep-valor', rotulo)));
+      grade.append(legenda);
+      for (const [sigla] of lista.slice(inicio, inicio + quantidade)) {
         const cartao = el('article', 'touros-dep-card touros-dep-coluna');
         cartao.append(el('h3', 'touros-dep-nome', sigla));
-        const valores = [formatar(get(ob, valor)),
-          ac ? formatar(get(ob, ac), 0) : '-',
-          top ? percentualSemTop(get(ob, top)) : '-'];
-        if (programa === 'PMGZ') valores.push(deca ? separar(get(ob, deca)) : '-');
-        valores.forEach((valorLinha, indiceLinha) => {
-          const celula = el('span', 'touros-dep-valor', valorLinha);
-          if (indiceLinha === 2 && top) {
-            const bruto = String(get(ob, top) ?? '').trim().replace(/^TOP\s*/i, '').replace(/%/g, '').replace(/\s/g, '');
-            const n = Number(bruto.replace(',', '.'));
-            if (bruto && Number.isFinite(n) && n >= 0 && n <= 2) celula.classList.add('touros-dep-top-destaque');
-          }
+        camposAvaliacao(codigo, sigla).forEach(([rotulo, chave, tipo]) => {
+          const celula = el('span', 'touros-dep-valor', exibirCampo(ob, chave, tipo));
+          if (tipo === 'percentual' && destacarPercentual(ob, chave)) celula.classList.add('touros-dep-top-destaque');
           cartao.append(celula);
         });
         grade.append(cartao);
       }
       grupo.append(grade); painel.append(grupo);
     }
-    }
-    montarGrupos();
-    window.addEventListener('resize', montarGrupos, {passive:true});
     secao.append(painel);
   }
   function configuracoesABCZ() {
@@ -479,10 +528,7 @@
     }
     descricao.append(campoCentral);
     corpo.append(descricao);
-    const ind = el('div', 'touros-indicadores');
-    ind.append(indicador('MGTe',get(ob,'ANCP | MGTe'),get(ob,'ANCP | TOP_MGTe')),
-      indicador('IQG',get(ob,'GENEPLUS | IQGg'),get(ob,'GENEPLUS | Pt IQGg Básico')),
-      indicador('iABCZ',get(ob,'ABCZ | iABCZg'),get(ob,'ABCZ | P %')));
+      const ind = indicadoresPrincipais(ob);
     corpo.append(logosAvaliacoes(), ind);
     inicial.append(foto,corpo);destino.append(inicial);
     const genealogia = secaoTitulo(destino, 'Genealogia');
