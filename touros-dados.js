@@ -263,13 +263,13 @@
     return separar(valor);
   }
   function destacarPercentual(ob, chave) {
-    if (!chave) return false;
+    if (!chave || chave.startsWith('ABCZ | ')) return false;
     const n = numero(get(ob, chave));
     return n !== null && n >= 0 && n <= 2;
   }
   function destacarDeca(ob, chave) {
     const valor = numero(get(ob, chave));
-    return valor !== null && Number.isFinite(valor) && valor >= 1 && valor <= 2;
+    return valor !== null && Number.isFinite(valor) && valor >= 1 && valor < 2;
   }
   function indicadoresPrincipais(ob) {
     const grade = el('div', 'touros-indicadores');
