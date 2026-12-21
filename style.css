@@ -1986,9 +1986,9 @@ main [id] {
 }
 
 /* Central de inseminacao na ficha individual */
-.touros-central-faixa { display:flex; flex-wrap:wrap; align-items:center; gap:18px; margin:16px 0; padding:14px 18px; border:1px solid #d2e0ed; border-radius:10px; background:#f3f7fb; }
-.touros-central-logo { max-width:190px; max-height:72px; width:auto; height:auto; object-fit:contain; }
-.touros-central-nome { color:#0c3158; font-size:18px; }
-.touros-central-link { display:inline-block; padding:12px 18px; border-radius:7px; background:#0c3158; color:white; text-decoration:none; font-weight:700; }
-.touros-central-link:hover,.touros-central-link:focus-visible { background:#155b97; color:white; }
-@media(max-width:640px) { .touros-central-faixa {justify-content:center;text-align:center;} }
+
+/* Logo da central no campo de dados basicos da ficha */
+.touros-central-hiperlink { display:inline-flex; align-items:center; max-width:100%; text-decoration:none; border-radius:4px; }
+.touros-central-hiperlink:focus-visible { outline:2px solid #145c9e; outline-offset:3px; }
+.touros-central-logo-campo { display:block; width:auto; max-width:150px; height:auto; max-height:46px; object-fit:contain; }
+@media(max-width:640px) { .touros-central-logo-campo { max-width:125px; max-height:40px; } }

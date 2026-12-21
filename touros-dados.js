@@ -49,10 +49,10 @@
     const resposta = await fetch(URL_PLANILHA, { cache: 'no-store' });
     if (!resposta.ok) throw new Error(`Não foi possível abrir ${URL_PLANILHA} (HTTP ${resposta.status}).`);
     const bytes = await resposta.arrayBuffer();
-    const workbook = window.XLSX.read(bytes, { type: 'array', cellDates: false });
+    const workbook = window.XLSX.read(bytes, { type: 'array', cellDates: false, cellText: true });
     const aba = workbook.Sheets['Planilha1'] || workbook.Sheets[workbook.SheetNames[0]];
     if (!aba) throw new Error('A planilha não possui nenhuma aba de dados.');
-    const registros = window.XLSX.utils.sheet_to_json(aba, { defval: '', raw: true });
+    const registros = window.XLSX.utils.sheet_to_json(aba, { defval: '', raw: false, dateNF: 'dd/mm/yyyy' });
     // Recupera URLs que estejam armazenadas como hyperlinks no Excel.
     const intervalo = window.XLSX.utils.decode_range(aba['!ref']);
     const cabecalhos = {};
@@ -412,42 +412,35 @@
     const corpo = el('div');
     corpo.append(el('span', 'touros-registro', animal.id),el('h1', '', separar(get(ob, 'ABCZ | NOME'))));
     const descricao = el('dl', 'touros-dados-basicos');
-    [['Registro',animal.id],['Nascimento',get(ob,'ABCZ | NASC')],['Raça',get(ob,'ANCP | Raça')],['Central',get(ob,'CENTRAL')]].forEach(([k,v])=>descricao.append(campoPai(k,v)));
-    corpo.append(descricao);
-    // Central e link sao lidos diretamente da planilha, sem cadastro manual.
+    [['Registro',animal.id],['Nascimento',get(ob,'ABCZ | NASC')],['Raça',get(ob,'ANCP | Raça')]].forEach(([k,v])=>descricao.append(campoPai(k,v)));
     const central = limpo(get(ob, 'CENTRAL'));
     const linkCentral = limpo(get(ob, 'LINK CENTRAL'));
-    if (central || linkCentral) {
-      const faixa = el('div', 'touros-central-faixa');
-      if (central) {
-        const logo = el('img', 'touros-central-logo');
-        logo.alt = `Logo ${central}`;
-        logo.loading = 'lazy';
-        const base = central.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[^a-z0-9_-]/g, '');
-        const tentativas = [...new Set([`imagens/logo_${base}.png`, `imagens/${base}.png`, `imagens/logo_${base}.jpg`, `imagens/${base}.jpg`, `imagens/${central}.png`])];
-        let pos = 0;
-        logo.addEventListener('error', () => {
-          pos++;
-          if (pos < tentativas.length) logo.src = tentativas[pos];
-          else logo.replaceWith(el('strong', 'touros-central-nome', central));
-        });
-        logo.src = tentativas[0];
-        faixa.append(logo);
-      }
-      if (linkCentral) {
-        try {
-          const url = new URL(linkCentral);
-          if (url.protocol === 'https:' || url.protocol === 'http:') {
-            const link = el('a', 'touros-central-link', 'VER NA CENTRAL');
-            link.href = url.href;
-            link.target = '_blank';
-            link.rel = 'noopener noreferrer';
-            faixa.append(link);
-          }
-        } catch (_) { /* URL invalida: nao criar link */ }
-      }
-      corpo.append(faixa);
+    const campoCentral = campoPai('Central', '-');
+    const valorCentral = campoCentral.querySelector('dd');
+    if (central) {
+      const nomes = { SEMEX:'logosemex.jpg', CRVLAGOA:'logocrvlagoa.jpg', ALTA:'logoalta.jpg', GENEX:'logogenex.jpg' };
+      const chave = central.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toUpperCase().replace(/[^A-Z0-9]/g,'');
+      const logo = el('img', 'touros-central-logo-campo');
+      logo.src = `imagens/${nomes[chave] || `logo${chave.toLowerCase()}.jpg`}`;
+      logo.alt = central;
+      const fallback = el('span', '', central);
+      let destinoLogo = valorCentral;
+      try {
+        const url = new URL(linkCentral);
+        if (['https:', 'http:'].includes(url.protocol)) {
+          const link = el('a', 'touros-central-hiperlink');
+          link.href = url.href;
+          link.target = '_blank';
+          link.rel = 'noopener noreferrer';
+          valorCentral.replaceChildren(link);
+          destinoLogo = link;
+        } else valorCentral.replaceChildren();
+      } catch (_) { valorCentral.replaceChildren(); }
+      logo.addEventListener('error', () => logo.replaceWith(fallback), {once:true});
+      destinoLogo.append(logo);
     }
+    descricao.append(campoCentral);
+    corpo.append(descricao);
     const ind = el('div', 'touros-indicadores');
     ind.append(indicador('MGTe',get(ob,'ANCP | MGTe'),get(ob,'ANCP | TOP_MGTe')),
       indicador('IQG',get(ob,'GENEPLUS | IQGg'),get(ob,'GENEPLUS | Pt IQGg Básico')),
