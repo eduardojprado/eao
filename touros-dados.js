@@ -438,6 +438,10 @@
       } catch (_) { valorCentral.replaceChildren(); }
       logo.addEventListener('error', () => logo.replaceWith(fallback), {once:true});
       destinoLogo.append(logo);
+      if (destinoLogo.tagName === 'A') {
+        const aviso = el('small', 'touros-central-observacao', 'Clique no logo para acessar os dados da central.');
+        valorCentral.prepend(aviso);
+      }
     }
     descricao.append(campoCentral);
     corpo.append(descricao);

@@ -1992,3 +1992,22 @@ main [id] {
 .touros-central-hiperlink:focus-visible { outline:2px solid #145c9e; outline-offset:3px; }
 .touros-central-logo-campo { display:block; width:auto; max-width:150px; height:auto; max-height:46px; object-fit:contain; }
 @media(max-width:640px) { .touros-central-logo-campo { max-width:125px; max-height:40px; } }
+
+/* Ficha compacta: dados basicos, foto e logo da central */
+.touros-ficha-topo { gap:16px; padding:16px 24px; align-items:start; }
+.touros-ficha-topo h1 { margin:2px 0 6px; line-height:1.12; }
+.touros-dados-basicos { gap:0 22px; margin:0 0 7px; }
+.touros-campo { padding:5px 0 6px; }
+.touros-campo dt { margin-bottom:2px; }
+.touros-ficha-topo .touros-campo dd { font-size:23px; font-weight:600; line-height:1.2; }
+.touros-ficha-topo .touros-logos-avaliacoes { margin:8px 0 8px; }
+.touros-ficha-topo .touros-logo-avaliacao { height:44px; }
+.touros-central-observacao { display:block; font-size:11px; font-weight:400; line-height:1.25; max-width:135px; color:#56708b; }
+.touros-dados-basicos .touros-campo:last-child dd { display:flex; align-items:center; gap:12px; }
+.touros-central-logo-campo { max-height:46px; max-width:145px; }
+@media(max-width:760px) {
+ .touros-ficha-topo { padding:16px; gap:12px; }
+ .touros-ficha-topo .touros-campo dd { font-size:19px; }
+ .touros-dados-basicos { grid-template-columns:repeat(2,minmax(0,1fr)); gap:2px 12px; }
+ .touros-dados-basicos .touros-campo:last-child dd { flex-wrap:wrap; gap:5px; }
+}
