@@ -160,28 +160,39 @@
     });
     return faixa;
   }
+  function identificacaoCampos(serie, rgd, rgn) {
+    const limpar = v => String(v == null ? '' : v).trim();
+    const [s, d, n] = [serie, rgd, rgn].map(limpar);
+    const valido = v => v && v !== '-';
+    const partes = [];
+    if (valido(s)) partes.push(s);
+    if (valido(d) && (!valido(s) || d.toUpperCase() !== s.toUpperCase())) {
+      const resto = valido(s) && d.toUpperCase().startsWith(s.toUpperCase() + ' ')
+        ? d.slice(s.length).trim() : d;
+      if (resto) partes.push(resto);
+    }
+    if (valido(n) && !partes.some(v => v.toUpperCase() === n.toUpperCase())) partes.push(n);
+    return partes.join(' - ');
+  }
   function identificacaoAncestral(ob, parentesco) {
-    // Aceita cabeçalhos como "ABCZ | PAI | SERIE", "ABCZ | SERIE PAI", etc.
     const normalizar = v => String(v).normalize('NFD').replace(/[\u0300-\u036f]/g,'').toUpperCase().replace(/[^A-Z0-9]+/g,' ').trim();
-    const papel=normalizar(parentesco);
-    const candidatos=Object.entries(ob).filter(([chave])=>{
-      const k=normalizar(chave);
+    const papel = normalizar(parentesco);
+    const candidatos = Object.entries(ob).filter(([chave]) => {
+      const k = normalizar(chave);
       return k.includes(papel) && /\b(SERIE|RGD|RGN)\b/.test(k);
     });
-    const campos=['SERIE','RGD','RGN'].map(tipo=>{
-      const achado=candidatos.find(([chave])=>new RegExp('\\b'+tipo+'\\b').test(normalizar(chave)));
-      return achado ? separar(achado[1]) : '';
-    });
-    const [serie, rgd, rgn] = campos.map(v => String(v || '').trim());
-    const partes = [];
-    if (rgd && rgd !== '-') {
-      // O RGD pode vir completo (ex.: REMC 3462), incluindo a SERIE.
-      // Nessa situacao, nao repetir a SERIE antes dele.
-      const rgdCompleto = serie && rgd.toUpperCase().startsWith(serie.toUpperCase() + ' ');
-      partes.push(rgdCompleto ? rgd : [serie, rgd].filter(Boolean).join(' '));
-    } else if (serie && serie !== '-') partes.push(serie);
-    if (rgn && rgn !== '-' && !partes.some(p => p.toUpperCase() === rgn.toUpperCase())) partes.push(rgn);
-    return partes.join(' | ');
+    const campo = tipo => {
+      const item = candidatos.find(([chave]) => new RegExp('\\b' + tipo + '\\b').test(normalizar(chave)));
+      return item ? separar(item[1]) : '';
+    };
+    return identificacaoCampos(campo('SERIE'), campo('RGD'), campo('RGN'));
+  }
+  function identificacaoReprodutor(ob, animal) {
+    const serie = get(ob, 'ABCZ | SERIE / RGD') || get(ob, 'ABCZ | SERIE') || '';
+    const rgd = get(ob, 'ABCZ | RGD') || '';
+    const rgn = get(ob, 'ABCZ | RGN') || '';
+    const id = identificacaoCampos(serie, rgd, rgn);
+    return id || animal.id;
   }
   function caixaGenealogia(nome, rotulo, registro) {
     const caixa = el('div','touros-no-genealogia');
@@ -195,7 +206,7 @@
     const area = el('div','touros-genealogia-visual');
     area.setAttribute('aria-label','Genealogia em três gerações');
     const col1=el('div','touros-geracao touros-geracao-animal');
-    col1.append(caixaGenealogia(get(ob,'ABCZ | NOME'),'REPRODUTOR',animal.id));
+    col1.append(caixaGenealogia(get(ob,'ABCZ | NOME'),'REPRODUTOR',identificacaoReprodutor(ob,animal)));
     const col2=el('div','touros-geracao touros-geracao-pais');
     col2.append(caixaGenealogia(get(ob,'ABCZ | PAI'),'PAI',identificacaoAncestral(ob,'PAI')), caixaGenealogia(get(ob,'ABCZ | MÃE'),'MÃE',identificacaoAncestral(ob,'MÃE')));
     const col3=el('div','touros-geracao touros-geracao-avos');
