@@ -2015,3 +2015,13 @@ main [id] {
 /* Retorno ao catalogo no inicio da ficha */
 .touros-voltar-topo { display:inline-flex; align-items:center; justify-content:center; margin:0 0 14px; padding:13px 18px; border-radius:7px; background:#195993; color:#fff; font:700 13px/1.2 'Montserrat',sans-serif; text-decoration:none; }
 .touros-voltar-topo:hover,.touros-voltar-topo:focus-visible { background:#0c3158; color:#fff; }
+
+/* DEP dos filtros nos cartoes */
+.touros-card-deps { display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px; }
+.touros-card-dep { display:flex;flex-direction:column;align-items:center;gap:3px;padding:8px 4px;background:#f4f8fd;border:1px solid #dbe6f1;border-radius:7px;text-align:center;min-width:0; }
+.touros-card-dep span { font:700 11px/1.3 'Montserrat',sans-serif;color:#41678d;overflow-wrap:anywhere; }
+.touros-card-dep strong { font:800 15px/1.3 'Montserrat',sans-serif;color:#0b2545; }
+.touros-card-dep.ativo { border:2px solid #1766b5;background:#e4f1ff; }
+
+/* Breadcrumb substituido pelo botao de retorno na ficha */
+.touros-ficha .touros-migalhas { display:none !important; }

@@ -216,7 +216,7 @@
     window.addEventListener('resize',reagendar,{passive:true});
     reagendar();
   }
-  function construirCard(animal) {
+  function construirCard(animal, programa, categoria, caracteristica) {
     const ob = animal.dados;
     const card = el('article', 'touros-card');
     const linkFoto = el('a', 'touros-foto-link');
@@ -308,7 +308,7 @@
     function renderizar(){
       const termo=busca.value.trim().toLocaleLowerCase('pt-BR');
       const lista=ordenar(animais.filter(a=>`${get(a.dados,'ABCZ | NOME')} ${a.id} ${get(a.dados,'CENTRAL')} ${get(a.dados,'GENEPLUS | Central(is)')}`.toLocaleLowerCase('pt-BR').includes(termo)),programa,caracteristica);
-      grade.replaceChildren(...lista.map(construirCard));
+      grade.replaceChildren(...lista.map(a => construirCard(a, programa, categoria, caracteristica)));
       if(!lista.length)grade.append(el('p','touros-vazio','Nenhum reprodutor corresponde à pesquisa.'));
       if(contagem)contagem.textContent=`${lista.length} de ${animais.length} reprodutores`;
     }
@@ -407,6 +407,7 @@
     if (!animal) throw new Error('Este registro não consta da planilha atual.');
     const ob = animal.dados;
     document.title = `${separar(get(ob, 'ABCZ | NOME'))} | Touros de Central EAO`;
+    document.querySelectorAll('.touros-migalhas').forEach(n => n.remove());
     const voltar = el('a', 'touros-voltar-topo', '← VOLTAR AO CATÁLOGO');
     voltar.href = 'touros.html';
     destino.append(voltar);
