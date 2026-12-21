@@ -61,6 +61,24 @@
       const cel = aba[window.XLSX.utils.encode_cell({r: intervalo.s.r, c: col})];
       if (cel) cabecalhos[normalizarChave(cel.v)] = col;
     }
+    // Datas: usar o valor real da celula, nunca sua mascara visual (m/d/yy ou d/m/yy).
+    const colNascimento = cabecalhos['ABCZ | NASC'];
+    if (colNascimento !== undefined) registros.forEach((linha, i) => {
+      const cel = aba[window.XLSX.utils.encode_cell({ r: intervalo.s.r + i + 1, c: colNascimento })];
+      if (!cel) return;
+      let partes = null;
+      if (typeof cel.v === 'number' && Number.isFinite(cel.v)) {
+        partes = window.XLSX.SSF.parse_date_code(cel.v, { date1904: !!workbook.Workbook?.WBProps?.date1904 });
+      } else if (cel.v instanceof Date && !Number.isNaN(cel.v.getTime())) {
+        partes = { y: cel.v.getUTCFullYear(), m: cel.v.getUTCMonth() + 1, d: cel.v.getUTCDate() };
+      } else if (typeof cel.v === 'string') {
+        const m = cel.v.trim().match(/^(\d{1,2})\/(\d{1,2})\/(\d{4})$/);
+        if (m) partes = { d: Number(m[1]), m: Number(m[2]), y: Number(m[3]) };
+      }
+      if (partes && partes.y >= 1900 && partes.m >= 1 && partes.m <= 12 && partes.d >= 1 && partes.d <= 31) {
+        linha['ABCZ | NASC'] = `${String(partes.d).padStart(2, '0')}/${String(partes.m).padStart(2, '0')}/${partes.y}`;
+      }
+    });
     const colLink = cabecalhos['LINK CENTRAL'];
     if (colLink !== undefined) registros.forEach((linha, i) => {
       const cel = aba[window.XLSX.utils.encode_cell({r: intervalo.s.r + i + 1, c: colLink})];
