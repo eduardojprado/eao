@@ -2096,3 +2096,22 @@ main [id] {
 .touros-catalogo .touros-cabecalho-catalogo .touros-intro{margin:0;max-width:none;flex:1;min-width:0}
 .touros-catalogo .touros-cabecalho-catalogo .touros-imprimir{margin-left:auto!important;flex-shrink:0}
 @media(max-width:600px){.touros-catalogo .touros-cabecalho-catalogo{flex-wrap:wrap}.touros-catalogo .touros-cabecalho-catalogo .touros-imprimir{margin-left:auto!important}}
+
+/* Ajuda das DEPs ANCP - somente na ficha em tela, nunca no PDF */
+.touros-ajuda-titulo-faixa{display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap;margin-bottom:18px}
+.touros-ajuda-titulo-faixa .touros-titulo-avaliacao{margin:0}
+.touros-ajuda-botao{border:1px solid #1766b5;border-radius:6px;background:#f2f7fd;color:#14528b;padding:10px 13px;font:600 13px/1.4 'Open Sans',sans-serif;cursor:pointer}
+.touros-ajuda-botao:hover,.touros-ajuda-botao:focus-visible{background:#e3f0ff;outline:2px solid #1766b5;outline-offset:2px}
+.touros-ajuda-overlay{position:fixed;inset:0;z-index:3000;background:rgba(4,18,36,.65);display:flex;align-items:center;justify-content:center;padding:16px}
+.touros-ajuda-dialogo{width:min(760px,100%);max-height:min(88vh,950px);background:#fff;border-radius:8px;box-shadow:0 20px 60px rgba(0,0,0,.25);display:flex;flex-direction:column;overflow:hidden;color:#18304a}
+.touros-ajuda-cabecalho{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:17px 22px;border-bottom:1px solid #dce6ef;flex-shrink:0}
+.touros-ajuda-cabecalho h2{font:700 clamp(18px,2vw,24px)/1.3 'Montserrat',sans-serif;margin:0;color:#0b2545}
+.touros-ajuda-fechar{background:transparent;border:0;color:#516579;font-size:28px;line-height:1;cursor:pointer;padding:4px 9px}
+.touros-ajuda-fechar:focus-visible{outline:2px solid #1766b5}
+.touros-ajuda-conteudo{overflow-y:auto;overscroll-behavior:contain;padding:18px 28px 26px;line-height:1.6;font-size:15px}
+.touros-ajuda-logo{display:block;max-width:180px;max-height:95px;object-fit:contain;margin:0 auto 18px}
+.touros-ajuda-item{margin-bottom:27px}
+.touros-ajuda-item h3{font-size:21px;line-height:1.35;margin:0 0 8px;color:#0b2545}
+.touros-ajuda-item p{margin:0 0 4px}
+.touros-ajuda-item p:nth-child(2){margin-bottom:16px}
+@media(max-width:600px){.touros-ajuda-dialogo{max-height:92vh}.touros-ajuda-conteudo{padding:16px}.touros-ajuda-item h3{font-size:18px}.touros-ajuda-cabecalho{padding:12px 15px}}
